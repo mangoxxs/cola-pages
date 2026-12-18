@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网宇 AI 视觉质检轻量化产品 · 完整路径与方案</title>
+<style>
+:root{
+  --ink:#16203a; --ink2:#42506b; --ink3:#6b7892;
+  --line:rgba(22,32,58,.10);
+  --c1:#2f6bff; --c2:#7a3cff; --c3:#00b3a4;
+  --card:rgba(255,255,255,.74);
+  --warn:#ff9f1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0 24px 140px;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); font-size:15.5px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(1100px 700px at 10% -8%, #e6eeff 0%, transparent 58%),
+    radial-gradient(900px 620px at 94% 4%, #f1e8ff 0%, transparent 55%),
+    radial-gradient(1000px 700px at 50% 108%, #e4fbf5 0%, transparent 60%),
+    linear-gradient(180deg,#fbfdff 0%,#f2f6fc 55%,#eef3fa 100%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(66px);opacity:.40;z-index:-1;pointer-events:none;animation:float 24s ease-in-out infinite}
+.o1{width:420px;height:420px;left:-120px;top:5%;background:#9fc2ff}
+.o2{width:360px;height:360px;right:-100px;top:24%;background:#d4b8ff;animation-delay:-8s}
+.o3{width:320px;height:320px;left:40%;bottom:-150px;background:#9ff0e2;animation-delay:-16s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(26px,-34px,0) scale(1.06)}}
+
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;align-items:start;padding-top:36px}
+.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:20px 18px;
+  background:var(--card);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.78);border-radius:18px;
+  box-shadow:0 16px 44px -24px rgba(28,48,96,.28)}
+.toc-title{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 12px;text-transform:uppercase}
+.toc a{display:block;padding:5px 8px;margin:1px 0;border-radius:8px;color:var(--ink2);text-decoration:none;
+  font-size:13.2px;line-height:1.5;border-left:2px solid transparent;transition:all .16s}
+.toc a.lvl3{padding-left:20px;font-size:12.6px;color:var(--ink3)}
+.toc a:hover{background:rgba(47,107,255,.08);color:var(--c1);border-left-color:var(--c1)}
+
+.card{background:var(--card);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.78);border-radius:24px;padding:44px 46px;
+  box-shadow:0 22px 58px -26px rgba(28,48,96,.30), 0 2px 10px rgba(28,48,96,.04)}
+
+h1{font-size:31px;line-height:1.34;margin:0 0 10px;letter-spacing:-.4px;font-weight:800;
+  background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px;margin:52px 0 16px;padding-left:14px;position:relative;font-weight:760;letter-spacing:-.2px;scroll-margin-top:24px}
+h2::before{content:"";position:absolute;left:0;top:.26em;bottom:.26em;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--c1),var(--c2))}
+h3{font-size:17px;margin:32px 0 10px;font-weight:720;color:#1b2b4b;scroll-margin-top:24px}
+h4{font-size:15.5px;margin:22px 0 8px;font-weight:700;color:#2a3a5c}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent);margin:36px 0}
+p{margin:11px 0}
+a{color:var(--c1);text-decoration:none;border-bottom:1px solid rgba(47,107,255,.25);word-break:break-all}
+a:hover{color:var(--c2);border-bottom-color:rgba(122,60,255,.4)}
+strong{font-weight:760;color:#0f1a33}
+ul,ol{padding-left:23px;margin:11px 0}
+li{margin:6px 0}
+code{background:rgba(47,107,255,.08);color:#26409a;padding:1.5px 6px;border-radius:6px;font-size:.9em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:rgba(16,26,48,.045);border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;margin:18px 0}
+pre code{background:none;color:#1f2b48;padding:0;font-size:13.4px;line-height:1.7}
+blockquote{margin:18px 0;padding:15px 19px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(47,107,255,.07),rgba(122,60,255,.05));
+  border-left:3px solid var(--c1);color:var(--ink2)}
+blockquote p{margin:5px 0}
+.tw{overflow-x:auto;margin:18px 0;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.66)}
+table{border-collapse:collapse;width:100%;font-size:13.9px;min-width:560px}
+th{background:linear-gradient(180deg,#eef3fd,#e7eefb);color:#1d2c4d;font-weight:700;text-align:left;
+  padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid rgba(22,32,58,.06);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(47,107,255,.035)}
+@media(max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;display:none}
+}
+@media(max-width:720px){
+  body{padding:0 10px 80px;font-size:15px}
+  .card{padding:26px 20px;border-radius:18px}
+  h1{font-size:24px} h2{font-size:19px} h3{font-size:16px}
+  table{font-size:13px}
+}
+@media print{
+  body::before,.orb,.toc{display:none}
+  .layout{display:block;max-width:none}
+  .card{box-shadow:none;border:1px solid #ddd;background:#fff;padding:0}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="layout">
+<nav class="toc"><div class="toc-title">目录</div><a class="lvl2" href="#0-结论摘要-先看这一页">0. 结论摘要（先看这一页）</a><a class="lvl2" href="#1-赛道判断-机会窗口为什么是现在">1. 赛道判断：机会窗口为什么是现在</a><a class="lvl2" href="#2-需求侧-东莞的盘子-痛点与付费能力">2. 需求侧：东莞的盘子、痛点与付费能力</a><a class="lvl3" href="#2-1-产业盘子">2.1 产业盘子</a><a class="lvl3" href="#2-2-质检人力成本-roi-模型的分子">2.2 质检人力成本（ROI 模型的分子）</a><a class="lvl3" href="#2-3-本地已验证案例">2.3 本地已验证案例</a><a class="lvl3" href="#2-4-政策弹药与时间窗口-关键">2.4 政策弹药与时间窗口（关键）</a><a class="lvl3" href="#2-5-客户付费能力的真实刻度-官方公示">2.5 客户付费能力的真实刻度（官方公示）</a><a class="lvl2" href="#3-供给侧-竞争格局与价格锚点">3. 供给侧：竞争格局与价格锚点</a><a class="lvl3" href="#3-1-谁在做什么">3.1 谁在做什么</a><a class="lvl3" href="#3-2-价格锚点-均为公开-媒体-服务商口径-非成交价">3.2 价格锚点（均为公开/媒体/服务商口径，非成交价）</a><a class="lvl3" href="#3-3-交付周期对标">3.3 交付周期对标</a><a class="lvl3" href="#3-4-失败教训-产品设计必须规避">3.4 失败教训（产品设计必须规避）</a><a class="lvl2" href="#4-技术现实-冷水与可行路线">4. 技术现实：冷水与可行路线</a><a class="lvl3" href="#4-1-先接受三个事实">4.1 先接受三个事实</a><a class="lvl3" href="#4-2-2026-年的技术拐点-免训练记忆库">4.2 2026 年的技术拐点：免训练记忆库</a><a class="lvl3" href="#4-3-硬件与-bom-公开挂牌价-非批量采购价">4.3 硬件与 BOM（公开挂牌价，非批量采购价）</a><a class="lvl3" href="#4-4-数据合规-设计前提-不是加分项">4.4 数据合规（设计前提，不是加分项）</a><a class="lvl2" href="#5-场景收敛-做什么-不做什么">5. 场景收敛：做什么、不做什么</a><a class="lvl3" href="#5-1-候选场景打分">5.1 候选场景打分</a><a class="lvl3" href="#5-2-首发-sku-定义">5.2 首发 SKU 定义</a><a class="lvl3" href="#5-3-明确不做">5.3 明确不做</a><a class="lvl2" href="#6-产品方案-形态-配置与架构">6. 产品方案：形态、配置与架构</a><a class="lvl3" href="#6-1-产品形态">6.1 产品形态</a><a class="lvl3" href="#6-2-三档配置-标准选型表-不做自由组合">6.2 三档配置（标准选型表，不做自由组合）</a><a class="lvl3" href="#6-3-软件架构-沿用既有选型结论">6.3 软件架构（沿用既有选型结论）</a><a class="lvl3" href="#6-4-与网宇现有能力的衔接">6.4 与网宇现有能力的衔接</a><a class="lvl2" href="#7-定价与-roi">7. 定价与 ROI</a><a class="lvl3" href="#7-1-定价策略">7.1 定价策略</a><a class="lvl3" href="#7-2-roi-模型-必须用客户数据重算">7.2 ROI 模型（必须用客户数据重算）</a><a class="lvl2" href="#8-交付-sop-与验收">8. 交付 SOP 与验收</a><a class="lvl3" href="#8-1-售前-5-条-gate-命中不到-4-条不接单">8.1 售前 5 条 Gate（命中不到 4 条不接单）</a><a class="lvl3" href="#8-2-标准交付-3-天-sop">8.2 标准交付 3 天 SOP</a><a class="lvl3" href="#8-3-合同必须写死的内容">8.3 合同必须写死的内容</a><a class="lvl3" href="#8-4-验收指标参考-注意-无国标强制值">8.4 验收指标参考（注意：无国标强制值）</a><a class="lvl3" href="#8-5-部署必测项">8.5 部署必测项</a><a class="lvl2" href="#9-渠道与获客-网宇的独特杠杆">9. 渠道与获客：网宇的独特杠杆</a><a class="lvl3" href="#9-1-四条获客路径">9.1 四条获客路径</a><a class="lvl3" href="#9-2-政策打包-网宇独有的竞争力">9.2 政策打包（网宇独有的竞争力）</a><a class="lvl3" href="#9-3-渠道政策设计">9.3 渠道政策设计</a><a class="lvl2" href="#10-里程碑-资源与-go-no-go">10. 里程碑、资源与 Go/No-Go</a><a class="lvl3" href="#10-1-12-个月路线">10.1 12 个月路线</a><a class="lvl3" href="#10-2-资源与预算">10.2 资源与预算</a><a class="lvl3" href="#10-3-go-no-go-判据-m4-末">10.3 Go/No-Go 判据（M4 末）</a><a class="lvl2" href="#11-风险与红线">11. 风险与红线</a><a class="lvl2" href="#12-需要你拍板的五个决策点">12. 需要你拍板的五个决策点</a><a class="lvl2" href="#13-未来-30-天动作清单">13. 未来 30 天动作清单</a><a class="lvl2" href="#附录-a-主要来源">附录 A：主要来源</a><a class="lvl2" href="#附录-b-未核实-存疑项-诚实声明">附录 B：未核实 / 存疑项（诚实声明）</a></nav>
+<main class="card">
+<h1 id="网宇-ai-视觉质检轻量化产品-从调研到落地的完整路径与方案">网宇 AI 视觉质检轻量化产品：从调研到落地的完整路径与方案</h1>
+<blockquote>
+<p>版本：v1.0｜2026-12-08<br />
+编制依据：三路并行公开调研（需求侧 / 供给侧 / 技术与交付）+ 2026-09-15 既有开源质检选型调研<br />
+数据口径：所有关键数字标注来源与日期；官方统计、媒体口径、推算值分开标注；查不到的明确写"未查到"。</p>
+</blockquote>
+<hr />
+<h2 id="0-结论摘要-先看这一页">0. 结论摘要（先看这一页）</h2>
+<p><strong>一句话判断：这个位置是真空的，但不是因为没人想做，而是因为难做——难在光学、难在换型、难在验收，而不是难在算法。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>依据</th>
+<th>证据等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5 万–20 万"明码标价 + 有验收承诺"的标准化 AI 质检产品，国内几乎没有玩家</strong></td>
+<td>&lt;5 万只有边缘盒/智能相机/免费算法拼装（无验收承诺）；5–20 万是集成商非标项目（无标准品、无交付周期承诺）；&gt;30 万是头部厂商行业专机。<strong>中国市场没有一家公开标价的标准化 AI 质检一体机</strong>，海外已有（Overview.ai $4,450–13,450、Hemihex $745）</td>
+<td>供给侧调研，多来源</td>
+</tr>
+<tr>
+<td><strong>不能卖"通用质检模型"，只能卖"限定场景的标准工位"</strong></td>
+<td>MVTec AD 2 上最好方法像素级 SegF1 仅约 57%（VAND 4.0 冠军 57.42%）；零样本/VLM 路线落后约 15 个点；真实产线数据集上学术模型大幅退化（PatchCore 在 VAD 88.0、SimpleNet 69.7、DRAEM 57.7）；<strong>几何漂移（传送带跑偏、相机位移）下所有方法 AUROC≈0.53，接近随机</strong></td>
+<td>技术侧调研，论文级</td>
+</tr>
+<tr>
+<td><strong>首发场景应选"装配完整性与 SOP 防错"，而不是表面划痕</strong></td>
+<td>该场景不需要高精度光学、不受"最小缺陷仅占 1.8 像素"这类物理墙限制、误报代价低、验收无争议（缺件就是缺件）、传统 AOI 完全不覆盖；海康 2026-07 才发同类产品</td>
+<td>供给侧 + 技术侧交叉</td>
+</tr>
+<tr>
+<td><strong>客户付费能力就卡在 3 万–8 万</strong></td>
+<td>东莞省级试点（纺织服装鞋帽/食品饮料）2025 年第三批 14 个项目认定投入 2.77 万–8.41 万元；电子信息类项目户均投入约百万级（推算）</td>
+<td>需求侧调研，官方公示</td>
+</tr>
+<tr>
+<td><strong>东莞制造业在降本周期，不在扩张周期</strong></td>
+<td>2025 年规上工业利润总额 1209.16 亿元、<strong>同比 −13.4%</strong>，营业收入利润率仅 <strong>4.1%</strong>；服装产量 −11.8%、鞋 −15.6%</td>
+<td>需求侧调研，统计公报</td>
+</tr>
+<tr>
+<td><strong>网宇的护城河不在算法，在"政策申报 + 边缘算力 + 政企渠道 + 交付管理"</strong></td>
+<td>省级试点 30%/20 万、智能移动终端 15%/50 万、技改 10%、边端智算节点 30%/100 万；东莞 2026 年免费数字化诊断面向 2000 家规上企业；拟改造企业名单已累计 1320 家</td>
+<td>需求侧调研，官方文件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>必须先解决的三个决策点</strong>（见 §12）：算力是否必须国产化（昇腾路线缺免训练方案的公开适配证据）、是否接受"硬件一次性 + 软件订阅"的收入结构、12 月底政策到期前能锁几个试点。</p>
+<hr />
+<h2 id="1-赛道判断-机会窗口为什么是现在">1. 赛道判断：机会窗口为什么是现在</h2>
+<p><strong>需求侧三个信号叠加：</strong></p>
+<ol>
+<li><strong>政府已经把需求清单整理好了。</strong> 国家人工智能应用中试基地（东莞滨海湾）2026-04-29 发布覆盖 <strong>241 家企业、10 大行业、128 个真实 AI 应用场景需求</strong>，视觉质检类典型需求原文包括：精密结构件外观 AI 视觉质检、PCB 电路板焊接虚焊漏焊 AI 识别、钣金外壳外观划痕变形检测、动力电池极片外观检测。共创项目已拉上华贝科技、奥海科技、奕东电子、杰德特、东莞徐记、东华机械。<a href="https://pub.timedg.com/a/2026-04/29/AP69f181c5e4b0abff8d16feb0.html">东莞+ 2026-04-29</a></li>
+<li><strong>补贴直接补到"买设备+软件"，且明确排除实施费。</strong> 省级试点核定投入包含软件与云服务、网关/路由/传感器/<strong>大模型一体机</strong>/工业控制系统/防火墙等设备支出，<strong>不包括实施费、定制费、培训费、维保费</strong>。这条对网宇是硬约束：<strong>产品越标准，能申报的部分越多。</strong></li>
+<li><strong>技术拐点出现在 2026 年。</strong> VAND 4.0（CVPR 2026）总结论文明确指出工业赛道"DINOv3 骨干明显主导"，趋势从复杂 AD 架构转向"极强通用视觉表征 + 简单异常打分"；冠军方案 SuperADD 完全免训练、跨 8 类共用同一架构与超参。这意味着<strong>换型成本第一次有了工程上可实现的低值</strong>。</li>
+</ol>
+<p><strong>供给侧的空隙（供给侧调研结论）：</strong></p>
+<ul>
+<li><strong>5 万–20 万标准品区间几乎真空</strong>（详见摘要表）。</li>
+<li><strong>"换型时间"是可验证的差异化指标，但目前全是厂商宣称</strong>——华为小时级上线、海康分钟级注册、达明 1–2 周导入、联想秒级混检，都绑在自家平台且无第三方验证。<strong>能把"换型时间"写进合同 SLA 的产品目前没有。</strong></li>
+<li><strong>"存量设备 AI 升级盒"形态几乎无人做</strong>：云质变 SKU174（¥9,800/工位）、喜为 Manas（¥5,000/套）都是小玩家；珠三角大量老产线有相机无 AI。</li>
+<li><strong>按检测量/按效付费在国内基本没有可信玩家</strong>（腾讯云 2025-08 才提硬件租赁；阿丘验证了软件订阅）。</li>
+<li><strong>渠道侧有强烈合作需求</strong>：东莞本地集成商普遍无算法能力、靠组装集成、毛利被压到个位数、账期压力大。奥普特、汇萃智能、Overview.ai 都在招募渠道，说明"标准品 + 渠道分成 + 不与集成商抢终端"的模式已被验证。</li>
+</ul>
+<hr />
+<h2 id="2-需求侧-东莞的盘子-痛点与付费能力">2. 需求侧：东莞的盘子、痛点与付费能力</h2>
+<h3 id="2-1-产业盘子">2.1 产业盘子</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>2025 年数据</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地区生产总值</td>
+<td>12760.20 亿元，+4.0%</td>
+<td><a href="http://tjj.dg.gov.cn/gkmlpt/content/4/4537/mpost_4537415.html">2025 年东莞市统计公报</a>（2026-05-12）</td>
+</tr>
+<tr>
+<td>规上工业总产值</td>
+<td>超 2.6 万亿元，全省第 2</td>
+<td><a href="https://www.dg.gov.cn/gkmlpt/content/4/4504/mpost_4504105.html">2026 年市政府工作报告</a>（2026-02-04）</td>
+</tr>
+<tr>
+<td>规上工业企业数 / 全部工业企业</td>
+<td>超 1.4 万家 / 22 万家（90% 以上为中小企业）</td>
+<td>同上；<a href="https://tv.cctv.com/2026/07/18/VIDERXV0l3FJiwpunVIj9c0F260718.shtml">央视新闻 2026-07-18</a></td>
+</tr>
+<tr>
+<td><strong>规上工业利润总额</strong></td>
+<td><strong>1209.16 亿元，同比 −13.4%</strong></td>
+<td>统计公报</td>
+</tr>
+<tr>
+<td><strong>规上工业营业收入利润率</strong></td>
+<td><strong>4.1%</strong>（每百元营收成本 84.91 元）</td>
+<td>统计公报</td>
+</tr>
+<tr>
+<td>先进制造业增加值占规上工业</td>
+<td>52.2%</td>
+<td>2026 政府工作报告</td>
+</tr>
+<tr>
+<td>规上企业数字化转型比例</td>
+<td>七成（近万家），全省第 1</td>
+<td>2026 政府工作报告；<a href="http://www.jingjiribao.cn/static/detail.jsp?id=629505">经济日报 2025-12-30</a></td>
+</tr>
+<tr>
+<td>技改投资</td>
+<td>2025 年增长超 50%，"十四五"累计 3366 亿元</td>
+<td>2026 政府工作报告</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>产业集群</strong>：新一代电子信息万亿级（2025 年规上总产值 11395.7 亿元）、高端装备制造超 5000 亿元、新材料千亿、半导体 600 亿、新能源 800 亿；传统产业 2027 年目标：食品饮料 1600 亿、造纸 1150 亿、化工 800 亿、家具 430 亿、包装印刷 380 亿、模具 360 亿、玩具 330 亿、纺织服装 750 亿。</p>
+<p><strong>镇街抓手（2025 年 GDP）</strong>：长安 1106.7 亿元（全国第 6 个千亿镇，智能终端+五金模具）、虎门 788.11 亿元（超 3000 家制衣厂）、厚街 516.56 亿元（家具/鞋业/会展）、大朗 473.74 亿元（毛织）、横沥 240.73 亿元（模具）、茶山 229.66 亿元（食品/包装）、石龙 140.13 亿元（电子）。</p>
+<h3 id="2-2-质检人力成本-roi-模型的分子">2.2 质检人力成本（ROI 模型的分子）</h3>
+<p>广东省人社厅《珠三角地区制造业热门技能人才典型岗位平均招聘薪酬分位数（2025 年第一季度）》，元/月（<a href="https://hrss.gd.gov.cn/gkmlpt/content/4/4735/post_4735541.html">官方原文</a>，2025-06-30）：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>岗位</th>
+<th>10 分位</th>
+<th>25 分位</th>
+<th>50 分位</th>
+<th>75 分位</th>
+<th>90 分位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>质检员</td>
+<td>6000</td>
+<td>7000</td>
+<td><strong>8700</strong></td>
+<td>10500</td>
+<td>11000</td>
+</tr>
+<tr>
+<td>检测员</td>
+<td>5000</td>
+<td>6500</td>
+<td>7500</td>
+<td>9500</td>
+<td>12500</td>
+</tr>
+<tr>
+<td>注塑工</td>
+<td>5500</td>
+<td>6500</td>
+<td>7000</td>
+<td>9000</td>
+<td>13000</td>
+</tr>
+</tbody>
+</table></div>
+<p>口径提醒：这是<strong>招聘薪酬</strong>（非实发）、<strong>珠三角</strong>（非东莞专属）。东莞本地商业平台口径为 5250–6500 元/月（2026-10，非官方）。</p>
+<p><strong>推算</strong>：1 条产线 3 人 × 2 班 = 6 人 → 年工资约 <strong>40 万元</strong>（东莞商业口径）至 <strong>62.6 万元</strong>（珠三角中位口径），不含社保、管理与招聘成本。<strong>实际 ROI 必须用客户自己的工资单重算，不许用我们的数。</strong></p>
+<h3 id="2-3-本地已验证案例">2.3 本地已验证案例</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>量化结果</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>奥普特（松山湖）动力电池极片/极耳计数</td>
+<td>漏检率降至十万分之一，质检人员减少 30% 以上</td>
+<td><a href="https://news.ycwb.com/ikimvkbtjl/content_54297747.htm">羊城晚报 2026-09-17</a></td>
+</tr>
+<tr>
+<td>旺盈环保包装（东莞）</td>
+<td>准确率提升至 99%，漏检率降至 0.5% 以下</td>
+<td><a href="https://pub.timedg.com/s/2025-06/28/AP685fc717e4b081bb72e82fee.html">东莞+ 2025-06-28</a></td>
+</tr>
+<tr>
+<td>新途动力（东莞）</td>
+<td>单日检测量突破 2 万件，漏检率下降 30%</td>
+<td><a href="https://www.21jingji.com/article/20260609/herald/8989408edc77f2c73ddc199ef7aa8fc5.html">21 世纪经济报道 2026-06-09</a></td>
+</tr>
+<tr>
+<td>虎门"云机—花布 AI 质检一体机"</td>
+<td>0.5 秒检出花布瑕疵，面向超 3000 家制衣厂</td>
+<td><a href="https://www.163.com/dy/article/KTEEJT3805129QAF.html">南都 2026-05-21</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-4-政策弹药与时间窗口-关键">2.4 政策弹药与时间窗口（关键）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>政策</th>
+<th>额度</th>
+<th>能否用于 AI 质检</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中小企业数字化转型城市试点（国家级，智能移动终端）</td>
+<td>中央 ≤15%、最高 50 万；各级累计 ≤50%、最高 150 万</td>
+<td>✅ 软件/云服务/大模型一体机/工控设备均可</td>
+<td>须列入拟改造企业名单（累计 1320 家，2026-08-28 第九批）；改造后数字化水平评测达二级及以上</td>
+</tr>
+<tr>
+<td>省级试点（纺织服装鞋帽、食品饮料）</td>
+<td>≤30%、最高 20 万</td>
+<td>✅ 同上，<strong>明确鼓励"视觉检测"场景</strong></td>
+<td>政策已延长至 <strong>2026-12-31</strong></td>
+</tr>
+<tr>
+<td>技改（2026 版细则，征求意见稿附件）</td>
+<td>新设备购置额 ≤10%，单项目最高 1000 万；含配套软件</td>
+<td>✅</td>
+<td>正式发布版本需再核</td>
+</tr>
+<tr>
+<td>边端智算节点（东府〔2025〕1 号）</td>
+<td>≤投入额 30%、最高 100 万</td>
+<td>✅ 可覆盖边缘推理盒</td>
+<td>要求企业已是"数字化转型程度较高"的智能工厂/车间</td>
+</tr>
+<tr>
+<td>数字化转型若干措施（2026-04 征求意见稿）</td>
+<td>改造最高 30%/30 万，传统行业 40%；"小快轻准"SaaS 最高 50%、每家 1 万（传统行业 1.5 万）</td>
+<td>✅✅ 最匹配轻量化产品</td>
+<td><strong>尚未正式印发</strong></td>
+</tr>
+<tr>
+<td>模型券 / AI+ 示范场景 / 典型案例</td>
+<td>最高 100 万 / 最高 3 亿 / 最高 100 万</td>
+<td>部分</td>
+<td>到 2027 年 200 个"两高"工业小模型、100 个示范场景</td>
+</tr>
+<tr>
+<td><strong>算力券</strong></td>
+<td>租用智算资源 ≤50%、每年最高 100 万</td>
+<td>❌ <strong>只能补算力租用费，不能买设备/软件/实施</strong>；且起付门槛 5 万元</td>
+<td>对单工位小产品基本用不上</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ <strong>最强时间约束</strong>：国家级与省级试点专项资金均于 <strong>2026-12-31 到期（即本月）</strong>，接续政策《进一步促进我市企业数字化转型的若干措施》截至检索时仍为征求意见稿。定价与销售节奏不能长期依赖补贴，12 月内能签的试点要抢。</p>
+</blockquote>
+<h3 id="2-5-客户付费能力的真实刻度-官方公示">2.5 客户付费能力的真实刻度（官方公示）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>批次/行业</th>
+<th>项目数</th>
+<th>认定投入</th>
+<th>资助</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 第三批·纺织服装鞋帽/食品饮料</td>
+<td>14</td>
+<td><strong>2.77 万–8.41 万元</strong>，合计 63.04 万</td>
+<td>合计 18.85 万（30%）</td>
+</tr>
+<tr>
+<td>2025 第五六批（拨付）</td>
+<td>48</td>
+<td>单例：冠荣商标（桥头）认定 69.25 万</td>
+<td>合计 329.79 万</td>
+</tr>
+<tr>
+<td>2025 第六批·智能移动终端</td>
+<td>215</td>
+<td>未公示明细</td>
+<td>拟资助 9464.80 万（按 15% 反推户均投入约 293 万，<strong>推算非官方</strong>）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论：东莞存在两个价格带——小微 3–8 万、电子信息类百万级。轻量化标准品瞄准前者，不去和奥普特抢百万级项目。</strong></p>
+<hr />
+<h2 id="3-供给侧-竞争格局与价格锚点">3. 供给侧：竞争格局与价格锚点</h2>
+<h3 id="3-1-谁在做什么">3.1 谁在做什么</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>阵营</th>
+<th>代表</th>
+<th>标准化程度</th>
+<th>对我们的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部件级标准品</td>
+<td>海康机器人、基恩士、康耐视、奥普特</td>
+<td>高，但不做整机交付</td>
+<td>可采购其相机/镜头/光源，不与之正面竞争</td>
+</tr>
+<tr>
+<td>开箱即用一体机</td>
+<td>华为（昇腾+鲲鹏，明确"轻量软硬一体、商业市场量身打造"）、海康威视 SOP 训推一体机（2026-07）、联想轮胎专机、达明工作站</td>
+<td>高</td>
+<td>赛道被大厂认可，但重心不在东莞中小厂碎片场景</td>
+</tr>
+<tr>
+<td>行业专机（名义一体机）</td>
+<td>思谋（官网自述"高度定制化设计"，30–45 天出货）</td>
+<td>低</td>
+<td>证明"叫一体机≠标准品"</td>
+</tr>
+<tr>
+<td>项目制/整线</td>
+<td>凌云光、天准、精测、创新奇智</td>
+<td>低</td>
+<td>不是我们的战场</td>
+</tr>
+<tr>
+<td>纯软件平台</td>
+<td>阿丘 AIDI（订阅制，1 万+套）、腾讯云 TI-AOI、阿里云工业视觉、华汉伟业</td>
+<td>高（软件）</td>
+<td>可作为算法/平台供应方，也可被我们集成</td>
+</tr>
+<tr>
+<td>低价 AI 盒子</td>
+<td>云质变（¥9,800/工位）、喜为 Manas（¥5,000/套）</td>
+<td>中</td>
+<td>价格锚点，但无验收承诺</td>
+</tr>
+<tr>
+<td>本地集成商</td>
+<td>东莞计算机视觉典型企业 30 家（注册资金 1000 万以上 17 家）；广东全省供应商超 1000 家</td>
+<td>低</td>
+<td><strong>渠道伙伴，不是对手</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>东莞全市机器视觉产业营收占全国市场约十分之一；松山湖聚集机器人及智能装备企业约 500 家。</p>
+<h3 id="3-2-价格锚点-均为公开-媒体-服务商口径-非成交价">3.2 价格锚点（均为公开/媒体/服务商口径，非成交价）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>价格</th>
+<th>来源性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>国产基础检测工位（相机+镜头+光源+边缘盒/工控机）</td>
+<td>1.5 万–5 万元/工位</td>
+<td>行业媒体</td>
+</tr>
+<tr>
+<td>AI 盒子</td>
+<td>BOM 约 2000–8000 元，售价 8000–30000 元，毛利 50%–65%</td>
+<td>行业分析</td>
+</tr>
+<tr>
+<td>存量设备 AI 质检升级盒</td>
+<td>¥9,800/工位（接现有相机视频流+光源适配+剔除信号）</td>
+<td>厂商页面</td>
+</tr>
+<tr>
+<td>集成商整机</td>
+<td>5 万–40 万元（招标级 110 万以上）</td>
+<td>行业媒体 + 招标公示</td>
+</tr>
+<tr>
+<td>软件订阅</td>
+<td>一年几千到几万；算法平台授权 1–5 万/年</td>
+<td>行业媒体</td>
+</tr>
+<tr>
+<td>实施成本</td>
+<td>通常占（硬件+软件）的 30%–50%</td>
+<td>服务商</td>
+</tr>
+<tr>
+<td>完整 AOI 系统</td>
+<td>50 万–150 万，回收期 18–24 个月</td>
+<td>包装行业自媒体</td>
+</tr>
+<tr>
+<td>东莞本地"外观质检按产线"</td>
+<td>15 万–40 万/产线</td>
+<td>商业页面</td>
+</tr>
+<tr>
+<td>海外一体式智能相机</td>
+<td>Overview.ai $4,450 / $9,450 / $13,450</td>
+<td>官方公开价</td>
+</tr>
+<tr>
+<td><strong>真实落地总投入</strong></td>
+<td><strong>≈ 合同金额 × 1.8–2.5</strong>（例：55 万签约 → 178 万落地）</td>
+<td>服务商复盘</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>内部成本警告：<strong>"合同额 ×1.8–2.5"是给我们的成本控制红线，不是给客户加价的理由。</strong> 超支项通常来自机台改造、样本采集标注、算法第二轮、PLC/MES 联调、上线 3 个月迭代、相机换型。</p>
+</blockquote>
+<h3 id="3-3-交付周期对标">3.3 交付周期对标</h3>
+<p>海康 SOP 一体机：基础场景当天投产、分钟级注册新模型；华为：小时级上线新产品场景；达明：新产品导入 6–8 周 → 1–2 周，单名工程师可完成；思谋：30–45 天整机出货；阿丘（Type-C 连接器 9 工位）：15 天左右迭代，过检降至 5% 以下、漏检 0.3%；海外 3D Infotech 6 周、Mettler Toledo LightningBuild 4 周。</p>
+<p><strong>我们的目标：标准工位 3 天部署上线，新增 SKU ≤30 分钟。</strong></p>
+<h3 id="3-4-失败教训-产品设计必须规避">3.4 失败教训（产品设计必须规避）</h3>
+<p><strong>A. 实验室指标 vs 产线现实</strong><br />
+- 常州精密冲压厂：实验室准确率 99%，上产线头一天漏检率窜到三成多。<br />
+- 某汽车零部件厂：供应商承诺 99%+、替代 80% 人工，上线后误检率 20%+（高反光、油污、粉尘、角度变化）。<br />
+- 玻璃反光被当缺陷，12% 误报率，每年 120 万片需人工复检。</p>
+<p><strong>B. 换型失效（最贵的坑）</strong><br />
+- 某厂前三个月准确率 95%，换型后"AI 直接瞎了"，花 20 万重新训练。<br />
+- 常州液压件厂 46 万试点准确率 98.7%，复制到 14 条线要 480 万，<strong>预算未批</strong>——财务总监三问：98.7 是在多少件样品上测出（3200 件）？最细那类缺陷有多少个（<strong>11 个</strong>）？换一批棒料还是 98.7 吗（<strong>没测过</strong>）？上线 5 个月准确率掉 4 个百分点。物理根因：曝光 800μs × 线速 1.2m/s → 运动模糊 0.96mm；NTP 对时误差 60ms；最小缺陷在图像上仅占 <strong>1.8 个像素</strong>；推理延迟 180ms vs PLC 扫描周期 2ms。</p>
+<p><strong>C. 误报导致工人绕过</strong><br />
+- 某电子元器件企业端子检测首月误报率 15%，操作工基本不看报警、直接手工全检。<br />
+- "被偷偷拔电的 AI"：多家企业投入千万部署的系统被一线工人悄悄关闭——不信任、怕出错、怕被追责。<br />
+- 东莞汽车内饰注塑件厂：20 万装两套，"客户来参观时开着，平时根本不用"。<br />
+- 传统 AOI 误报率长期 15%–30%；环旭电子 SMT 引入深度学习后厂内平均误报改善率 90%。</p>
+<p><strong>D. 数据与验收</strong><br />
+- 工业 AI 项目工作量 <strong>20% 工程 / 80% 数据</strong>；99% 受访者报告至少一个 CV 项目因训练数据不足被无限期取消。<br />
+- 训练/测试集泄漏：同序列帧同时进训练和测试，模型记住背景纹理、夹具位置、静态阴影；相机移动两英寸或新批次原料到来即失效。<br />
+- 司法案例（可核证）：台湾高等法院 96 年度智上字第 2 号——合约约定缺陷辨识率 99%，验收仅 70–80%，买方改回人工目视；西安核发机电 vs 广州西克传感器——司法鉴定不达技术协议，卖方退还已付款；乐清鑫友紧固件要求 100% 检出率，法院认为"过于严苛且明显高于合同验收要求"，驳回解除。</p>
+<p><strong>归纳成七条产品硬要求</strong>：① 合同写死可测指标 + 边界样本封存签字；② 光学先于算法（曝光×线速=运动模糊，模糊必须 &lt; 缺陷尺寸一半；&gt;0.3–0.5m/s 必须全局快门；真正有意义的是<strong>物方像元尺寸</strong>而非像素数）；③ 不承诺"一套系统检全品类"；④ 必须设<strong>影子运行期</strong>；⑤ 必须有人工复判通道 + 置信度分级，复判结果回流训练；⑥ 必须有漂移监控与重训 SLA（一般 3–6 个月一次）；⑦ 工人信任机制——明确<strong>不因"配合 AI 出错"追责</strong>。</p>
+<hr />
+<h2 id="4-技术现实-冷水与可行路线">4. 技术现实：冷水与可行路线</h2>
+<h3 id="4-1-先接受三个事实">4.1 先接受三个事实</h3>
+<ol>
+<li><strong>不存在开箱即用的工业质检通用模型。</strong> MVTec AD 2（2025-03 发布，8004 图/8 类）上，严格指标 AU-PRO0.05 下 EfficientAD 仅 30.8、PatchCore 28.8；VAND 4.0（CVPR 2026）工业赛道冠军 SuperADD 的 SegF1 为 62.61%(pub) / <strong>57.42%(priv)</strong> / 54.35%(priv_mix)，零样本赛道落后常规方法约 15 个点。</li>
+<li><strong>学术榜单与真实产线脱节。</strong> Intel+Valeo 的 CVPRW 2025 论文横评 11 个 SOTA：MVTec AD 上 99.9% 的模型在真实产线数据集大幅退化——PatchCore 在 VAD 88.0、SimpleNet 69.7、DRAEM 57.7。该论文同时指出 center-crop 与"用测试集做 early stopping"是普遍评估作弊。</li>
+<li><strong>光照与几何漂移是当前方法的能力盲区。</strong> 光照混合集上 EfficientAD 从 30.8 掉到 19.2、MSFlow 从 24.3 掉到 11.9；几何漂移协议（MTD-Geo）下所有方法 AUROC≈0.53（DINOSaur 0.532、IUF 0.525）。<strong>这意味着机械定位与相机刚性固定比换算法更关键。</strong></li>
+</ol>
+<h3 id="4-2-2026-年的技术拐点-免训练记忆库">4.2 2026 年的技术拐点：免训练记忆库</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>骨干</th>
+<th>训练</th>
+<th>端侧性能</th>
+<th>换型</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SuperADD</strong>（VAND 4.0 冠军，开源）</td>
+<td>DINOv3-ViT-H+/16（8.4 亿参数）</td>
+<td><strong>完全免训练</strong></td>
+<td>数据中心级</td>
+<td>跨 8 类共用同一架构与超参</td>
+<td>640×640 重叠切片（最小重叠 128）；阈值由训练集异常图 95 分位 × 1.3–1.5 自动确定</td>
+</tr>
+<tr>
+<td><strong>DINOSaur</strong></td>
+<td>冻结 DINOv3 ViT-S/16（21.6M 参数）+ coreset 记忆库</td>
+<td>免训练</td>
+<td>Jetson Orin Nano <strong>91.6 ms/图（10.9 FPS）</strong></td>
+<td><strong>端侧自适应 &lt;30 秒</strong>，结构上零遗忘</td>
+<td>MVTec-AD image-AUROC 0.963</td>
+</tr>
+<tr>
+<td>PatchCore（anomalib）</td>
+<td>ResNet18</td>
+<td>免训练（建库）</td>
+<td>Jetson Orin Nano 119 ms</td>
+<td>重建记忆库</td>
+<td>⚠️ 像素 F1 仅 3.7——异常图按整个数据集归一化导致阈值过高，<strong>必须改为仅用良品估计阈值</strong></td>
+</tr>
+<tr>
+<td>EfficientAD</td>
+<td>师生蒸馏</td>
+<td>需训练</td>
+<td>Jetson Orin Nano 34.7 ms</td>
+<td>需重训</td>
+<td>🔴 <strong>已申请专利，商用潜力高度受限</strong>（专利号与条款未查到，须法务核实）——<strong>从选型中排除</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>我们的技术主线：冻结 DINOv3 类骨干 + 免训练记忆库（SuperADD/DINOSaur 路线）</strong>，保留 PatchCore 作单品类兜底。这条路线天然支持"换型=重建记忆库、跨品类共用超参、零遗忘"，正是"换型 ≤30 分钟"这个卖点的工程基础。</p>
+<h3 id="4-3-硬件与-bom-公开挂牌价-非批量采购价">4.3 硬件与 BOM（公开挂牌价，非批量采购价）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>算力</th>
+<th>公开价格</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA Jetson Orin Nano Super 开发套件</td>
+<td>67 TOPS</td>
+<td><strong>$249</strong></td>
+<td>默认边缘方案；<strong>无 NVENC</strong>，录像需 CPU 编码</td>
+</tr>
+<tr>
+<td>Jetson Orin NX 模组</td>
+<td>—</td>
+<td>约 $186</td>
+<td>四路 4K 实测吞吐 78 FPS、端到端 P95 335ms（对比 Nano 58.8 FPS / 1108ms）</td>
+</tr>
+<tr>
+<td>华为昇腾 Atlas 200I A2</td>
+<td>20 TOPS INT8</td>
+<td>核心板 ¥5,582；开发套件 ¥2,949–5,583；全爱 Atlas-Pi ¥2,599</td>
+<td>⚠️ <strong>未查到 DINOv3/免训练方案在 Ascend 310B 上的公开适配与性能数据</strong></td>
+</tr>
+<tr>
+<td>x86 工控机</td>
+<td>—</td>
+<td>低配 $500–1,000；研华 AIIS-1240 ¥8,010、AIIS-3410P ¥11,648</td>
+<td>免 GPU、OpenVINO 路线</td>
+</tr>
+<tr>
+<td>工业相机</td>
+<td>200 万 GigE 面阵</td>
+<td>国产 ¥500–1,500 / 进口 ¥2,000–5,000</td>
+<td>500 万：国产 ¥1,500–4,000</td>
+</tr>
+<tr>
+<td>镜头</td>
+<td>标准定焦 C 口（500 万级）</td>
+<td>国产 ¥150–500；远心镜头国产 ¥3,000–12,000</td>
+<td>远心国产化率仅约 30%</td>
+</tr>
+<tr>
+<td>光源</td>
+<td>LED 环形 / 同轴 / 频闪控制器</td>
+<td>¥200–800 / ¥600–3,000 / ¥500–3,000</td>
+<td>光源寿命 1–2 年，按消耗品管理</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单工位 BOM 推导（非报价）</strong>：1 台 500 万像素 GigE 相机 + 1 支定焦镜头 + 1–2 组光源 + 1 台边缘算力盒 + 结构件 + 触发（无剔除机构）≈ <strong>¥1.5 万–5 万</strong>；加光学打样、集成、标注与首年运维，单工位首次交付总成本约 <strong>¥8 万–25 万</strong>。该区间为部件价格叠加推算，<strong>无公开招标成交价交叉验证</strong>。</p>
+<p><strong>光学选型硬规则</strong>：像素数 ≈ 视场宽度 ÷ 最小特征尺寸 × 2（奈奎斯特）；产线速度 &gt;200 mm/s 必须全局快门；单色相机比同分辨率彩色清晰度高约 30%；光源非均匀度 &lt;5%；GigE 软件触发延迟 1–10ms 不适合精密触发，精密触发需硬件触发（&lt;500ns）。</p>
+<h3 id="4-4-数据合规-设计前提-不是加分项">4.4 数据合规（设计前提，不是加分项）</h3>
+<ul>
+<li>良品率曲线、缺陷特征库、工艺参数是制造企业核心机密，<strong>"数据留在厂里"是采购先决条件</strong>。</li>
+<li>红线：模具型腔、图纸属核心涉密资产，<strong>禁止原始图像上传公有云</strong>。</li>
+<li>法规框架：《数据安全法》第 21 条数据分类分级、《工业和信息化领域数据安全管理办法（试行）》、《工业数据分类分级指南（试行）》、GB/T 43697、GB/T 35273；产线画面若含人脸/工牌轨迹则触发《个人信息保护法》。</li>
+<li><strong>我们的默认架构</strong>：边缘推理 + 厂内私有化训练/更新，只回传脱敏统计指标（缺陷计数、良率、置信度分布），<strong>不传原始图像</strong>；断网可运行、无外网依赖作为标准交付特性；现场工人画面加装遮蔽或采集后即时裁切；合同明确<strong>模型权重权属与使用范围</strong>。</li>
+</ul>
+<hr />
+<h2 id="5-场景收敛-做什么-不做什么">5. 场景收敛：做什么、不做什么</h2>
+<h3 id="5-1-候选场景打分">5.1 候选场景打分</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>场景</th>
+<th>客户密度</th>
+<th>可标准化</th>
+<th>光学难度</th>
+<th>验收争议</th>
+<th>补贴匹配</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>装配完整性 / SOP 防错</strong>（漏装、错装、漏打螺钉、标签错贴、工序跳步）</td>
+<td>高（3C 装配、虎门服装后整、厚街家具鞋业装配）</td>
+<td><strong>高</strong></td>
+<td><strong>低</strong>（普通 200–500 万像素 + 环形光即可）</td>
+<td><strong>低</strong>（缺件就是缺件）</td>
+<td>中</td>
+<td>🥇 <strong>首发</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>印刷字符 / 条码 / 标签校验</strong>（OCR、缺印错印、套印偏差）</td>
+<td>高（包装印刷 380 亿、食品饮料 1600 亿、茶山/水乡）</td>
+<td><strong>高</strong></td>
+<td>低–中</td>
+<td>低</td>
+<td>高（省级试点行业）</td>
+<td>🥈 <strong>第二</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>表面缺陷</strong>（注塑件毛刺缺料、五金冲压件划痕变形）</td>
+<td>高（长安五金模具、横沥模具）</td>
+<td>中（治具/光源需按件定制）</td>
+<td><strong>高</strong>（高反光、微小缺陷、运动模糊）</td>
+<td><strong>高</strong>（"这算不算划痕"）</td>
+<td>中</td>
+<td>🥉 <strong>第三，严格限定条件</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>PCB 焊接虚焊/漏焊</td>
+<td>高</td>
+<td>高</td>
+<td>极高（常需 X-ray/3D）</td>
+<td>中</td>
+<td>中</td>
+<td>❌ 东莞已有神州视觉等 AOI 厂商与奥普特等强敌</td>
+</tr>
+<tr>
+<td>5</td>
+<td>动力电池极片/极耳计数</td>
+<td>低（龙头客户，门槛高）</td>
+<td>高</td>
+<td>高（高速）</td>
+<td>极高（安全件）</td>
+<td>低</td>
+<td>❌ 不适合轻量起步</td>
+</tr>
+<tr>
+<td>6</td>
+<td>面料/花布瑕疵</td>
+<td>极高（虎门 3000+ 制衣厂）</td>
+<td>高（已有云机一体机验证）</td>
+<td>中高（纹理+色差对光照敏感）</td>
+<td>中</td>
+<td><strong>最高</strong>（省级试点 30%→新政 40%）</td>
+<td>⚠️ 行业在收缩（服装 −11.8%、鞋 −15.6%），且已有本地专机，<strong>作观察</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>家具外观、鞋业箱包外观</td>
+<td>中</td>
+<td>低（件型散、定制强）</td>
+<td>中</td>
+<td>中</td>
+<td>中</td>
+<td>❌ 不建议</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-2-首发-sku-定义">5.2 首发 SKU 定义</h3>
+<p><strong>SKU-A｜装配完整性与 SOP 防错标准工位</strong>（首发）</p>
+<ul>
+<li><strong>检测内容</strong>：零件漏装/错装/漏打螺钉、导热垫/风扇等配件漏放或反装、标签错贴漏贴、工序顺序校验（跳步/错序预警）、到位检测。</li>
+<li><strong>为什么是它</strong>：</li>
+<li>不需要高精度光学，不受"缺陷仅 1.8 像素"物理墙限制，硬件成本低；</li>
+<li>样本要求低（每 SKU 3–20 张标准件图 + 圈定检测点位），<strong>换型可写成合同 SLA</strong>；</li>
+<li>误报代价低，工人不会因为"AI 老报警"而绕过系统；</li>
+<li>验收无争议——缺件是二值事实，没有"这算不算划痕"的拉扯；</li>
+<li>传统 AOI 完全不覆盖，竞品（海康 SOP 一体机）2026-07 才发布，窗口仍在。</li>
+<li><strong>技术实现</strong>：模板比对 + 关键点位有监督检测（<strong>不是无监督异常检测</strong>——学术上无监督方法对缺件、漏装这类逻辑性缺陷明确不可靠，SuperADD 论文自述"缺件、极细划痕经常无法可靠识别"）。</li>
+<li><strong>不承诺</strong>：跨产线零样本迁移（A 线模型搬到 B 线误报率会爆，必须重新采正常样本）；"一套系统检全品类"。</li>
+</ul>
+<p><strong>SKU-B｜印刷字符与条码校验工位</strong>（M5 立项）</p>
+<p>OCR + 条码/二维码 + 缺印错印 + 套印偏差。技术成熟度最高、误报最低，可做规则+OCR 混合；客户集中在包装印刷与食品饮料，正好是省级试点行业。</p>
+<p><strong>SKU-C｜表面缺陷工位（限定版）</strong>（M9 观察，谨慎）</p>
+<p>仅接<strong>单缺陷类型、样本条件好、静止或低速（&lt;0.3m/s）、光照可控</strong>的工位。必须先过售前 5 条 gate（见 §8.1）。</p>
+<h3 id="5-3-明确不做">5.3 明确不做</h3>
+<ul>
+<li>不做 PCB 虚焊、电池极片等需要 X-ray/3D/高速线阵的场景；</li>
+<li>不做跨产线零样本迁移的承诺；</li>
+<li>不做"全品类通用质检模型"；</li>
+<li>不自研底层算法（用开源 + 采购部件，护城河在交付与政策）；</li>
+<li>不做无验收承诺的低价盒子（那会掉进东莞低端价格战，设备故障率高达 30% 的那一档）。</li>
+</ul>
+<hr />
+<h2 id="6-产品方案-形态-配置与架构">6. 产品方案：形态、配置与架构</h2>
+<h3 id="6-1-产品形态">6.1 产品形态</h3>
+<p><strong>不是"一台机器"，而是"标准工位包 + 订阅 + SLA"。</strong></p>
+<pre><code>标准工位包（明码标价）
+├── 硬件：边缘算力盒（预装算法与工具链）
+│        + 相机/镜头/光源（按 3 档标准配置表选型，不做自由组合）
+│        + 结构件模板（铝型材标准件，非临时搭建）
+│        + 触发与 IO 模块（编码器/光电触发，NG 输出）
+├── 软件（本地私有化，断网可运行）
+│        + 厂内训练/换型工具（新增 SKU ≤30 分钟）
+│        + 复判工作台（置信度分级，低置信推人工）
+│        + 质检看板与报表（良率、缺陷分布、漂移趋势）
+│        + 影子运行模式（不影响产线处置）
+└── 服务
+         + 3 天标准交付 SOP
+         + 验收基线封存与盲测
+         + 漂移监控 + 年度重训次数包
+         + 备件与耗材（光源/镜头按消耗品）
+</code></pre>
+<h3 id="6-2-三档配置-标准选型表-不做自由组合">6.2 三档配置（标准选型表，不做自由组合）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>相机</th>
+<th>算力</th>
+<th>适用</th>
+<th>目标 BOM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基础版</strong></td>
+<td>200 万像素单色 GigE + 定焦镜头 + 环形光</td>
+<td>Jetson Orin Nano 级</td>
+<td>装配完整性、到位检测、标签有无</td>
+<td>约 0.8–1.2 万</td>
+</tr>
+<tr>
+<td><strong>标准版</strong></td>
+<td>500 万像素单色全局快门 + 远心镜头 + 同轴/环形光</td>
+<td>Orin NX 级</td>
+<td>OCR/条码、装配 + 简单外观</td>
+<td>约 1.5–2.5 万</td>
+</tr>
+<tr>
+<td><strong>高速版</strong></td>
+<td>500 万以上全局快门 + 频闪光源 + 硬件触发</td>
+<td>AGX Orin / 多盒</td>
+<td>节拍 &lt;50ms 的高速工位</td>
+<td>约 3–5 万</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-3-软件架构-沿用既有选型结论">6.3 软件架构（沿用既有选型结论）</h3>
+<pre><code>客户现场（边缘，断网可运行）
+相机/触发 ──► 采集与预处理 ──► 特征提取（DINOv3 冻结骨干）
+                                  │
+                                  ▼
+                        记忆库检索（coreset）+ 模板比对/点位检测
+                                  │
+                                  ▼
+                    阈值判定（良品验证集 95 分位 × 1.3–1.5）
+                                  │
+                    ┌─────────────┼─────────────┐
+                    ▼             ▼             ▼
+              高置信自动放行   灰区→人工复判   NG→剔除/声光报警
+                    │             │             │
+                    └─────────────┴─────────────┘
+                                  ▼
+                    结果落库 + 复判回流训练 + 漂移监控
+                                  ▼
+              PLC/MES 联动（Modbus TCP 优先，OPC UA 对接 MES）
+                                  ▲
+              脱敏统计指标（缺陷计数/良率/置信度分布）──► 网宇云端看板
+              原始图像不出厂
+</code></pre>
+<p><strong>组件选型（全部可闭源商用）</strong>：算法层 anomalib（Apache-2.0）+ SuperADD/DINOSaur 路线；推理运行时 OpenVINO（Apache-2.0，x86/CPU 免 GPU）或 ONNX Runtime（MIT）；标注用 CVAT（MIT，内部）或 X-AnyLabeling（GPL-3.0，仅内部独立使用，不进交付物）；数据总线 EMQX CE（Apache 核心）；PLC 接入 PLC4X（Apache-2.0）；业务层 FastAPI + PostgreSQL；看板 Next.js（自有，差异化所在）。</p>
+<p><strong>🔴 合规红线（从 2026-09 选型结论中修订）</strong><br />
+- <strong>排除 Ultralytics YOLO</strong>（AGPL-3.0，闭源交付须买企业许可）→ 需要检测/分类时用 PaddleDetection（Apache-2.0）或 RT-DETR 类实现。<br />
+- <strong>排除 EfficientAD</strong>（已申请专利，商用受限，专利条款须法务核实）。<br />
+- <strong>MVTec AD / AD 2 / VisA 均为 CC BY-NC-SA 4.0 非商用</strong> → 只用于内部评估；对外演示一律用客户现场数据或自制样本，PPT 注明数据来源。<br />
+- Dify 仅限单租户私有化且保留 LOGO；n8n 仅自用不进交付物。<br />
+- 每份交付附<strong>开源组件与 License 声明（SBOM）</strong>，签约前跑一次 syft/trivy。</p>
+<h3 id="6-4-与网宇现有能力的衔接">6.4 与网宇现有能力的衔接</h3>
+<ul>
+<li><strong>边缘算力底座</strong>：吉快边缘云 800+ 节点可承接边缘盒的批量部署与远程运维（需评估工业现场网络隔离要求）。</li>
+<li><strong>"云、网、算、智、安"打包</strong>：质检工位可与工厂网络改造、工业安全、算力服务打包成整体方案，提高客单价与竞争壁垒。</li>
+<li><strong>政企渠道与交付管理</strong>：网宇在东莞政企与运营商体系的关系，是拿"数字化诊断服务商"资格和进 1320 家名单的关键。</li>
+</ul>
+<hr />
+<h2 id="7-定价与-roi">7. 定价与 ROI</h2>
+<h3 id="7-1-定价策略">7.1 定价策略</h3>
+<p><strong>核心决策：明码标价。</strong> 中国市场没有一家公开标价的标准化 AI 质检一体机，这是最明确的空隙；明码标价同时也是筛选渠道、降低售前成本的工具。</p>
+<p><strong>SKU-A 装配完整性标准工位（基础版）建议定价</strong>：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>金额</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬件（边缘盒 + 相机镜头光源 + 结构件 + 触发 IO）</td>
+<td>2.2 万元</td>
+<td>按标准选型表配置</td>
+</tr>
+<tr>
+<td>首年软件订阅</td>
+<td>1.5 万元</td>
+<td>含厂内训练/换型工具、复判工作台、看板、4 次换型重训、漂移监控</td>
+</tr>
+<tr>
+<td>标准交付（3 天）</td>
+<td>1.28 万元</td>
+<td>勘察、装机、采图、训练、影子运行、验收基线封存</td>
+</tr>
+<tr>
+<td><strong>合计首年</strong></td>
+<td><strong>4.98 万元/工位</strong></td>
+<td>落在省级试点 30% 补贴后客户实付约 3.5 万</td>
+</tr>
+<tr>
+<td>续订</td>
+<td>1.2–1.5 万元/年/工位</td>
+<td>含备件（光源/镜头）、4 次换型、季度漂移复检</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么定在这个位置</strong>：<br />
+- 客户既有投入区间是 2.77 万–8.41 万元（省级试点公示），4.98 万落在正中；<br />
+- 低于集成商 5 万–40 万的起步价，也高于 ¥9,800 的无服务盒子——<strong>用"有验收承诺"换溢价，而不是用低价换订单</strong>；<br />
+- 硬件毛利参考行业 50%–65%（AI 盒子口径），软件订阅毛利更高，混合毛利目标 ≥55%。</p>
+<p><strong>可选模式（M6 起小范围试）</strong>：按检测量/按效付费——国内几乎无玩家，但媒体口径 0.3–1 元/件<strong>无可核证来源</strong>，只能作为试点探索，不做主推。</p>
+<h3 id="7-2-roi-模型-必须用客户数据重算">7.2 ROI 模型（必须用客户数据重算）</h3>
+<p><strong>公式</strong>：</p>
+<pre><code>年化收益 = 减少的质检人力成本 + 减少的客诉/返工损失 + 减少的漏检流出成本
+回本周期 = 首年投入 ÷ 年化收益
+</code></pre>
+<p><strong>基准测算（示例，仅用于售前沟通模板）</strong>：<br />
+- 质检人力：1 线 3 人 × 2 班 = 6 人，东莞口径约 40 万元/年（珠三角中位口径 62.6 万元/年）；<br />
+- 假设 AI 全检后减员 2–3 人（保守，参考奥普特案例"质检人员减少 30% 以上"）→ 年省 <strong>13 万–31 万元</strong>；<br />
+- 首年投入 4.98 万元 → <strong>回本周期约 2–5 个月</strong>（不含客诉损失收益）。</p>
+<blockquote>
+<p>⚠️ <strong>红线</strong>：售前材料里的 ROI 数字必须由客户提供工资单与漏检损失后重算，不许直接用我们的推算值。常州液压件厂案例里，财务总监正是用"多少件样品、最细缺陷几个、换批料还灵吗"三问否掉了 480 万预算。</p>
+</blockquote>
+<p><strong>成本控制红线（内部）</strong>：真实落地总投入 ≈ 合同额 × 1.8–2.5。标准工位必须把交付人天压到 <strong>≤5 人天/工位</strong>，否则毛利会被现场工时吃掉。</p>
+<hr />
+<h2 id="8-交付-sop-与验收">8. 交付 SOP 与验收</h2>
+<h3 id="8-1-售前-5-条-gate-命中不到-4-条不接单">8.1 售前 5 条 Gate（命中不到 4 条不接单）</h3>
+<ol>
+<li>缺陷类型 3 个月内新增 ≤2 类；</li>
+<li>每类缺陷/每 SKU 30 天内可凑齐足够样本（SKU-A：20 张标准件图；SKU-C：500 张/类缺陷图）；</li>
+<li>光照、姿态、震动工况可控（产线速度 &gt;200mm/s 需全局快门方案）；</li>
+<li>客户与下游接受 AI 判定作为放行依据；</li>
+<li>现场有 1 名工程师能处理告警与数据。</li>
+</ol>
+<h3 id="8-2-标准交付-3-天-sop">8.2 标准交付 3 天 SOP</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>动作</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 0（售前）</td>
+<td>现场勘察 + 光学选型矩阵（光源角度 × 相机分辨率，建议 20–50 组测试的缩减版）+ 机械定位方案确认</td>
+<td>选型单、点位图、验收指标草案</td>
+</tr>
+<tr>
+<td>Day 1</td>
+<td>装机（结构件一次到位，不做临时铝型材）、采图、样本纯净度人工逐张复核</td>
+<td>正常样本库（含多批次/多时段/多工位变异）</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>建库/训练、阈值自动推导（95 分位 × 1.3–1.5）、灰区设定、PLC/IO 联调</td>
+<td>可运行系统 + 影子模式</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td><strong>影子运行</strong>（不影响产线处置）+ 盲测新样本 + 边界样本双方判定后<strong>封存签字</strong></td>
+<td>验收报告、基线样本库、SLA 附件</td>
+</tr>
+<tr>
+<td>Day 4–30</td>
+<td>陪产：复判通道运营、复判结果回流、置信度分布日监控</td>
+<td>周报、漂移趋势</td>
+</tr>
+<tr>
+<td>季度</td>
+<td>漂移复检（光源老化、镜头油污、批次变化）</td>
+<td>复检记录、必要时增量训练</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8-3-合同必须写死的内容">8.3 合同必须写死的内容</h3>
+<ul>
+<li><strong>指标对</strong>（不是单一准确率）：在选定工作点上的漏检率上限 + 过杀率上限 + 节拍/CT；</li>
+<li><strong>验收样本来源与数量</strong>：必须用验收阶段<strong>现场新采样本盲测</strong>（用训练集自测可差 10–20 个百分点），测试执行方与监督方明确；</li>
+<li><strong>边界样本</strong>：双方共同判定后封存签字，作为基准；</li>
+<li><strong>换型 SLA</strong>（我们的差异化）：新增 SKU ≤30 分钟、≤20 张样本；</li>
+<li><strong>首年重训次数</strong>（建议 4 次）与新增缺陷类型上模型的计价；</li>
+<li><strong>影子运行期</strong>与超期责任、停线联调窗口；</li>
+<li><strong>数据条款</strong>：原始图像不出厂、模型权重权属与使用范围、保密信息三层定义（显式列入图纸、工艺参数、良品率、缺陷图像库、模型权重）、数据返还与删除。</li>
+</ul>
+<h3 id="8-4-验收指标参考-注意-无国标强制值">8.4 验收指标参考（注意：无国标强制值）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>常见目标</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漏检率</td>
+<td>缺陷品判为合格数 ÷ 缺陷品总数</td>
+<td>一般 0.1%–0.5%；安全件可能要求 0%</td>
+<td>行业媒体口径</td>
+</tr>
+<tr>
+<td>过杀率</td>
+<td>合格品判为缺陷数 ÷ 合格品总数</td>
+<td>量产常用 2%–3% 以内</td>
+<td>行业媒体口径</td>
+</tr>
+<tr>
+<td>检出率/误报率</td>
+<td>服务商合同口径</td>
+<td>单工位 ≥95%/≤5%；单产线 ≥98%/≤3%</td>
+<td>服务商口径</td>
+</tr>
+<tr>
+<td><strong>PG2</strong></td>
+<td>允许 2% 缺陷品被漏判时，良品被正确分类的比例</td>
+<td>学术推荐，比 AUROC 更贴近产线</td>
+<td>arXiv 2503.23451</td>
+</tr>
+<tr>
+<td>属性一致性研究</td>
+<td>OK/NG 属性判定应做 Attribute Agreement Study 而非 GR&amp;R</td>
+<td>样本含明确良品、明确不良品、刻意挑选的边界件，随机顺序多次检测</td>
+<td>AIAG MSA 框架</td>
+</tr>
+<tr>
+<td>%GRR</td>
+<td>重复性与再现性变异占比</td>
+<td>&lt;10% 可接受；10–30% 条件接受；&gt;30% 不可接受；ndc ≥5</td>
+<td>AIAG MSA 第 4 版</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>重要提醒</strong>：<strong>未查到任何国家/行业标准对 AI 视觉质检漏检率/过杀率规定强制数值</strong>，现行全为合同约定。可依据的现行标准是 <strong>GB/T 45575-2025《工业产品表面缺陷自动检测系统技术要求》</strong>（2025-11-01 实施，适用于深度神经网络表面缺陷检测系统，起草单位含东莞康视达）、GB/T 46886-2025《智能检测装备通用技术要求》（2026-07-01 实施）、团体标准 T/ACCEM 999-2026 等。GB/T 45575-2025 全文未获取，其"系统性能要求"章节是否给出量化指标未知——<strong>建议买一份标准全文作为产品对标依据</strong>。</p>
+<p>GR&amp;R 在全自动产线上有陷阱：无人操作 → appraiser variation≈0，数字"真实但掩盖了实际存在的再现性误差"。建议做<strong>扩展 GR&amp;R</strong>，把班次、日期、光源状态、批次作为固定因子纳入。</p>
+</blockquote>
+<h3 id="8-5-部署必测项">8.5 部署必测项</h3>
+<p>8 小时连续运行无内存泄漏/速度下降；触发到 NG 输出总延迟 &lt;50ms；断线/相机异常 5 秒内自恢复；过曝/欠曝/模糊帧识别为"无效帧"不输出错误判定；无外网依赖、断网可运行。</p>
+<hr />
+<h2 id="9-渠道与获客-网宇的独特杠杆">9. 渠道与获客：网宇的独特杠杆</h2>
+<h3 id="9-1-四条获客路径">9.1 四条获客路径</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>具体动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 政府诊断入口</strong></td>
+<td>申请成为东莞数字化转型诊断服务商/数字化牵引单位，用"免费诊断"做漏斗</td>
+<td>2026 年面向全市制造业免费数字化咨询诊断，计划新增推动 2000 家规上企业完成数字化转型；诊断报告直接带 ROI 测算与方案</td>
+</tr>
+<tr>
+<td><strong>② 客户池直取</strong></td>
+<td>从智能移动终端数字化改造拟改造企业名单（累计 1320 家，2026-08-28 第九批）中筛装配/包装类企业</td>
+<td>有预算、有流程、正在等方案</td>
+</tr>
+<tr>
+<td><strong>③ 中试基地揭榜</strong></td>
+<td>对接滨海湾国家人工智能应用中试基地，揭榜 128 个场景需求中的质检类；参与"高泛化性 AI 视觉检测"能力共建</td>
+<td>基地今年重点突破的 6 类能力之一；已与奥普特共建，我们可从边缘算力/平台侧切入</td>
+</tr>
+<tr>
+<td><strong>④ 集成商渠道</strong></td>
+<td>招募东莞本地视觉集成商做分销/交付伙伴：提供标准品 + 算法 + 培训 + 渠道分成，<strong>不与集成商抢终端</strong></td>
+<td>东莞本地集成商普遍无算法能力、毛利被压到个位数、账期重；奥普特、汇萃智能、Overview.ai 均已验证此模式</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-政策打包-网宇独有的竞争力">9.2 政策打包（网宇独有的竞争力）</h3>
+<p>把"帮客户申报补贴"做成标准服务，嵌入报价：<br />
+- 省级试点（纺织服装鞋帽/食品饮料）30%/最高 20 万；<br />
+- 智能移动终端试点 15%/最高 50 万；<br />
+- 技改 10%（含配套软件）；<br />
+- 边端智算节点 30%/最高 100 万（要求企业已是智能工厂/车间）；<br />
+- 典型应用案例最高 100 万；工业小模型/工业 APP/工业智能体名录（2027 年 200 个）。</p>
+<p><strong>注意</strong>：核定投入<strong>不含实施费、定制费、培训费、维保费</strong>——所以我们的定价结构要把价值放在硬件与软件订阅上，而不是把利润藏在实施费里（否则客户报不了补贴，采购决策会卡住）。</p>
+<h3 id="9-3-渠道政策设计">9.3 渠道政策设计</h3>
+<ul>
+<li>渠道价 = 终端价 × 70%–75%，交付由渠道承担则再给交付补贴；</li>
+<li>提供 demo kit（1 套标准工位样机）+ 3 天培训 + 报价工具；</li>
+<li>明确"网宇不直签终端客户（除标杆与战略客户）"，避免与渠道抢单；</li>
+<li>账期：预付 50% + 验收 50%，不接受"验收后分期"（小集成商活不过三年的主因就是账期）。</li>
+</ul>
+<hr />
+<h2 id="10-里程碑-资源与-go-no-go">10. 里程碑、资源与 Go/No-Go</h2>
+<h3 id="10-1-12-个月路线">10.1 12 个月路线</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>关键动作</th>
+<th>交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0 立项验证</strong></td>
+<td>M1–M2</td>
+<td>① 3 家种子客户（走中试基地揭榜 + 1320 家名单 + 网宇存量客户）；② 技术验证：DINOv3 免训练记忆库在 Jetson Orin Nano 跑通，实测"新增 SKU ≤30 分钟"；③ 光学选型矩阵定版；④ 申请数字化诊断服务商资格；⑤ 法务核 EfficientAD 专利与交付合同/SLA 模板</td>
+<td>技术验证报告、选型矩阵、合同与 SLA 模板、种子客户意向书</td>
+</tr>
+<tr>
+<td><strong>P1 MVP 与标杆</strong></td>
+<td>M3–M4</td>
+<td>① SKU-A 标准工位 1.0；② 2 个付费标杆（不是免费试用）；③ 验收基线与盲测流程落地；④ 启动政策申报</td>
+<td>SKU-A 1.0、2 个验收报告、申报材料</td>
+</tr>
+<tr>
+<td><strong>P2 产品化与渠道</strong></td>
+<td>M5–M8</td>
+<td>① SKU-A 量产版 + 订阅计费上线；② SKU-B（OCR/条码）立项；③ 渠道政策发布与首批 5 家集成商签约；④ 复判工作台与漂移监控上线</td>
+<td>产品手册、价目表、渠道协议、订阅系统</td>
+</tr>
+<tr>
+<td><strong>P3 复制与扩展</strong></td>
+<td>M9–M12</td>
+<td>① 复制到 20–30 个工位；② 申报 AI+ 示范场景/典型案例、工业小模型名录；③ 昇腾国产化适配验证（若客户要求）；④ SKU-C 观察立项</td>
+<td>规模交付、案例材料、适配报告</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-2-资源与预算">10.2 资源与预算</h3>
+<p><strong>人力（最小编制）</strong>：产品经理 1、算法/软件工程师 2、交付工程师 1（可复用网宇售前资源）、商务/渠道 1（可兼职）。<strong>不自研底层算法</strong>，算法与平台层外采/开源。</p>
+<p><strong>预算（首年，估算）</strong>：样机与光学打样 8–15 万；训练/测试算力 2–3 万；标准对标与检测（GB/T 45575-2025、GB/T 46886-2025）3–5 万；渠道激励与 demo kit 5–10 万；市场与诊断活动 3–5 万。合计约 <strong>21–38 万元</strong>。</p>
+<h3 id="10-3-go-no-go-判据-m4-末">10.3 Go/No-Go 判据（M4 末）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>判据</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>试点达标率</td>
+<td>3 个试点中至少 2 个达到合同指标</td>
+</tr>
+<tr>
+<td>付费转化</td>
+<td>至少 2 家愿意付费转正（不是免费续用）</td>
+</tr>
+<tr>
+<td>换型 SLA</td>
+<td>实测新增 SKU ≤30 分钟、≤20 张样本</td>
+</tr>
+<tr>
+<td>交付效率</td>
+<td>单工位交付 ≤5 人天</td>
+</tr>
+<tr>
+<td>毛利</td>
+<td>混合毛利 ≥50%</td>
+</tr>
+<tr>
+<td>验收争议</td>
+<td>无因指标口径产生的纠纷</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>任一条不达标 → 停止铺渠道，回到 P0 修产品。</strong>（行业失败率参考：RAND/MIT 口径企业 AI 部署失败率 80.3%、68% 制造企业仍卡在试点——这些是二手引用，但方向明确：<strong>先证明能复制，再谈规模。</strong>）</p>
+<hr />
+<h2 id="11-风险与红线">11. 风险与红线</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>等级</th>
+<th>说明</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>政策窗口断档</strong></td>
+<td>🔴 高</td>
+<td>国家级与省级试点资金 2026-12-31 到期，接续政策未正式印发</td>
+<td>12 月内抢签试点；定价模型不长期依赖补贴；同步申报技改与边端智算</td>
+</tr>
+<tr>
+<td><strong>行业下行</strong></td>
+<td>🔴 高</td>
+<td>规上工业利润 −13.4%、利润率 4.1%；服装 −11.8%、鞋 −15.6%</td>
+<td>优先选降本可量化、3–6 个月回本的场景；不押注收缩行业</td>
+</tr>
+<tr>
+<td><strong>换型失效</strong></td>
+<td>🔴 高</td>
+<td>换型后模型"瞎了"、20 万重训的公开案例</td>
+<td>免训练记忆库路线 + 换型 SLA 写进合同 + 首年 4 次重训包</td>
+</tr>
+<tr>
+<td><strong>误报致工人绕过</strong></td>
+<td>🟠 中高</td>
+<td>首月误报 15% 即被无视；"被偷偷拔电的 AI"</td>
+<td>灰区人工复判 + 置信度分级 + 明确不因配合 AI 出错追责</td>
+</tr>
+<tr>
+<td><strong>验收纠纷</strong></td>
+<td>🟠 中高</td>
+<td>台湾 99% 辨识率案、西安核发 vs 西克退货案</td>
+<td>合同写死指标对 + 边界样本封存 + 盲测新样本 + 影子运行期</td>
+</tr>
+<tr>
+<td><strong>EfficientAD 专利</strong></td>
+<td>🟠 中</td>
+<td>已申请专利，商用受限，条款未查到</td>
+<td>从选型中排除；法务核实</td>
+</tr>
+<tr>
+<td><strong>国产化算力适配</strong></td>
+<td>🟠 中</td>
+<td>昇腾 Ascend 310B 上无 DINOv3/免训练方案公开适配数据</td>
+<td>先按 Jetson/x86 交付；国产化需求先做适配验证再承诺</td>
+</tr>
+<tr>
+<td><strong>落地超支</strong></td>
+<td>🟠 中</td>
+<td>真实投入 ≈ 合同额 ×1.8–2.5</td>
+<td>交付人天 ≤5、禁止临时铝型材结构件、变更走商务流程</td>
+</tr>
+<tr>
+<td><strong>低端价格战</strong></td>
+<td>🟡 中低</td>
+<td>东莞低端市场故障率高达 30%；非标订单毛利被压到个位数</td>
+<td>不做无验收承诺的盒子；用明码标价 + SLA 差异化</td>
+</tr>
+<tr>
+<td><strong>数据合规</strong></td>
+<td>🟡 中低</td>
+<td>原始图像出厂、图纸/良品率泄露</td>
+<td>边缘推理 + 厂内训练，原始图像不出厂；NDA 显式列入模型权重</td>
+</tr>
+<tr>
+<td><strong>算法能力不足</strong></td>
+<td>🟡 中低</td>
+<td>网宇非视觉公司，缺算法人才</td>
+<td>不自研底层算法；与阿丘/高校/中试基地合作；算法岗 2 人起步</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-需要你拍板的五个决策点">12. 需要你拍板的五个决策点</h2>
+<ol>
+<li><strong>算力路线</strong>：是否必须国产化（昇腾）？若必须，当前免训练记忆库路线<strong>缺公开适配证据</strong>，需先做 1–2 个月适配验证再立项；若 Jetson/x86 可接受，可直接沿用 VAND 4.0 冠军路线并有实测性能支撑。</li>
+<li><strong>收入结构</strong>：接受"硬件一次性 + 软件订阅"吗？这决定我们是在卖设备（一次性收入、靠量）还是在卖能力（持续收入、靠续费）。建议后者，且订阅价要能覆盖 4 次换型重训成本。</li>
+<li><strong>12 月窗口</strong>：本月内能锁定几个试点客户？政策到期前签下的项目能帮客户锁 30% 补贴，这是当前最强的成交抓手。</li>
+<li><strong>渠道边界</strong>：网宇是否承诺"不与集成商抢终端客户"？这条承诺是渠道愿意推我们产品的前提。</li>
+<li><strong>首发行业</strong>：确认以 3C 装配/包装类（长安、松山湖、茶山）为主战场，还是同时铺虎门服装后整（客户密度最高、补贴最好，但行业在收缩且已有本地专机）？</li>
+</ol>
+<hr />
+<h2 id="13-未来-30-天动作清单">13. 未来 30 天动作清单</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>周</th>
+<th>动作</th>
+<th>负责</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>立项会：五个决策点拍板；确定 P0 预算与人力</td>
+<td>你</td>
+<td>立项决议</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>对接滨海湾中试基地：索取 128 个场景需求完整明细（含企业名称与预算），从中筛 5 家质检类目标</td>
+<td>产品</td>
+<td>目标客户清单</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>申请东莞数字化转型诊断服务商/牵引单位资格；查 1320 家名单中装配/包装类企业</td>
+<td>商务</td>
+<td>资格与名单</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>技术验证：DINOv3 免训练记忆库在 Jetson Orin Nano 上跑通；实测换型 ≤30 分钟；实测 8 小时连续运行</td>
+<td>算法</td>
+<td>验证报告</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>采购标准全文：GB/T 45575-2025、GB/T 46886-2025；法务核 EfficientAD 专利</td>
+<td>产品/法务</td>
+<td>对标依据、风险结论</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>3 家种子客户现场勘察（走 §8.1 五条 Gate）；出选型单与 ROI 模板</td>
+<td>交付</td>
+<td>勘察报告、报价</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>光学选型矩阵定版；结构件标准件设计（拒绝临时铝型材）</td>
+<td>交付</td>
+<td>选型矩阵、结构图</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>签 1–2 家付费试点（不是免费试用）；合同与 SLA 模板定版；启动补贴申报</td>
+<td>商务/法务</td>
+<td>合同、申报材料</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>准备 demo kit 样机（1 套标准工位）用于渠道与诊断演示</td>
+<td>交付</td>
+<td>样机</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="附录-a-主要来源">附录 A：主要来源</h2>
+<p><strong>官方统计与政策</strong><br />
+- <a href="http://tjj.dg.gov.cn/gkmlpt/content/4/4537/mpost_4537415.html">2025 年东莞市国民经济和社会发展统计公报</a>（2026-05-12）<br />
+- <a href="https://www.dg.gov.cn/gkmlpt/content/4/4504/mpost_4504105.html">2026 年东莞市政府工作报告</a>（2026-02-04）<br />
+- <a href="https://www.cnbayarea.org.cn/news/topics/dwldsj/sqzc/zcwj/content/post_1280904.html">东府〔2025〕1 号《关于加快推动人工智能赋能制造业高质量发展的若干措施》</a><br />
+- <a href="https://www.dg.gov.cn/dgzsj/gkmlpt/content/4/4547/post_4547508.html">2026 年东莞市"算力券"奖补项目入库通知</a><br />
+- <a href="https://pub.timedg.com/s/2026-02/05/AP69846581e4b0469a10b24d2a.html">市工信局解读 2026 年"一号文"</a><br />
+- <a href="https://www.huaxiataike.com/d/file/2024/03/22/%E4%B8%9C%E8%8E%9E%E5%B8%82%E4%B8%AD%E5%B0%8F%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96%E8%BD%AC%E5%9E%8B%E5%9F%8E%E5%B8%82%E8%AF%95%E7%82%B9%E4%B8%93%E9%A1%B9%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95%EF%BC%88%E5%8D%B0%E5%8F%91%E7%A8%BF%EF%BC%89.pdf">东莞市中小企业数字化转型城市试点专项资金管理办法</a><br />
+- <a href="https://gdii.gd.gov.cn/gkmlpt/content/4/4860/post_4860666.html">省级试点延长至 2026-12-31（粤工信工业互联网函〔2026〕18 号）</a><br />
+- <a href="https://hrss.gd.gov.cn/gkmlpt/content/4/4735/post_4735541.html">广东省人社厅珠三角制造业热门岗位招聘薪酬分位数（2025Q1）</a><br />
+- <a href="https://www.dg.gov.cn/dgdghjz/gkmlpt/content/4/4564/mpost_4564268.html">《东莞市加快建设"人工智能+"城市实施方案（2026—2030 年）》</a></p>
+<p><strong>需求与场景</strong><br />
+- <a href="https://pub.timedg.com/a/2026-04/29/AP69f181c5e4b0abff8d16feb0.html">国家 AI 应用中试基地发布 241 家企业 128 个场景需求</a>（2026-04-29）<br />
+- <a href="https://news.ycwb.com/ikimvkbtjl/content_54297747.htm">东莞制造装上"AI 之眼"（羊城晚报）</a>（2026-09-17）<br />
+- <a href="http://bhwxq.dg.gov.cn/jjxq/mtjj/content/post_4532666.html">百个应用场景"一键开放"（滨海湾新区）</a></p>
+<p><strong>技术与标准</strong><br />
+- <a href="https://arxiv.org/pdf/2503.21622">MVTec AD 2（arXiv 2503.21622）</a><br />
+- <a href="https://arxiv.org/html/2605.14808v1">SuperADD / VAND 4.0（arXiv 2605.14808）</a>、<a href="https://arxiv.org/html/2610.04392v1">VAND 4.0 总结（arXiv 2610.04392）</a><br />
+- <a href="https://arxiv.org/html/2605.24251v1">DINOSaur（arXiv 2605.24251）</a><br />
+- <a href="https://arxiv.org/html/2503.23451v1">Intel+Valeo 真实产线横评（arXiv 2503.23451）</a><br />
+- <a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A081A44880BE5D2FC012A992F17B4D56">GB/T 45575-2025 工业产品表面缺陷自动检测系统技术要求</a><br />
+- <a href="https://forums.developer.nvidia.com/t/introducing-the-most-affordable-generative-ai-supercomputer/317147">Jetson Orin Nano Super 定价</a><br />
+- <a href="https://wiki.seeedstudio.com/jetson-orin-industrial-vision-benchmark/">边缘异常检测实测（Seeed，2026-11-13）</a></p>
+<p><strong>供给侧与价格</strong><br />
+- <a href="https://e.huawei.com/cn/documents/solutions/commercial-market/7d0e689466c84e33ad11210aa2d85770">华为工业 AI 质检一体机 R24.0 彩页</a>、<a href="https://e.huawei.com/cn/documents/products/computing/4e7c50db0b1148ecbfb9360255f961d6">计算商业 AI 质检一体机彩页</a><br />
+- <a href="https://www.asmag.com.cn/news/202607/115123.html">海康威视 SOP 训推一体机（a&amp;s，2026-07-18）</a><br />
+- <a href="https://www.overview.ai/shop/">Overview.ai 产品与价格</a>、<a href="https://www.overview.ai/partners/">集成商合作政策</a><br />
+- <a href="http://yunzhibian.com/solution-engine-content174.html">云质变存量设备 AI 质检升级盒</a><br />
+- <a href="https://www.kaiyan.net/blog/ai-visual-quality-inspection-total-cost-breakdown/">AI 视觉质检成本拆解（开沿科技）</a><br />
+- <a href="https://faxiangongchang.com/reports/china-machine-vision-components-2026">中国机器视觉核心零部件 2026（天下工厂产业研究院）</a></p>
+<p><strong>司法与失败案例</strong><br />
+- 台湾高等法院 96 年度智上字第 2 号（缺陷辨识率 99% 未达标）<br />
+- <a href="https://zh.wikisource.org/zh/西安核发机电系统工程有限公司、广州市西克传感器有限公司承揽合同纠纷民事一审民事判决书">西安核发机电 vs 广州西克传感器承揽合同纠纷</a><br />
+- <a href="https://zh.wikisource.org/zh-hant/樂清市鑫友緊固件有限公司與開異智能技術（上海）有限公司承攬合同糾紛一審民事判決書">乐清鑫友紧固件 vs 开异智能（100% 检出率要求被驳）</a></p>
+<hr />
+<h2 id="附录-b-未核实-存疑项-诚实声明">附录 B：未核实 / 存疑项（诚实声明）</h2>
+<ol>
+<li><strong>所有中国厂商一体机的实际成交价均未公开</strong>（华为、海康、思谋、联想、达明全为报价制）。若能拿到华为"计算商业 AI 质检一体机"或海康 SOP 训推一体机的渠道报价，价格带结论可从"推断"升级为"实测"。</li>
+<li><strong>EfficientAD 专利号与许可条款未查到</strong>，仅由 CVPRW 2025 论文一句"已申请专利，商用潜力高度受限"间接确认。</li>
+<li><strong>边缘模组官方批量价未查到</strong>（Jetson Orin Nano/NX/AGX、昇腾 Atlas 系列），现有均为电商挂牌价，批量采购成本可能显著不同——直接影响 BOM 测算。</li>
+<li><strong>单工位 BOM 无公开招标成交价可交叉验证</strong>，¥1.5–5 万为部件价格区间叠加推导。</li>
+<li><strong>未查到东莞制造业"人工目检占比"与"传统机器视觉渗透率"的任何官方或权威调研数据</strong>——这是痛点强度判断的最大缺口。128 个场景需求清单的完整明细（含企业名称与预算）若能拿到，可直接决定场景排序。</li>
+<li><strong>采购决策链未查到</strong>：东莞中小制造企业质检设备由谁拍板、决策周期、是否走招标，无公开调研。</li>
+<li><strong>"以租代买/订阅制"接受度无调研数据</strong>；"0.3–1 元/件"的按量计费仅媒体口径，无厂商官网或合同佐证。</li>
+<li><strong>东莞本地视觉集成商确切数量未查到官方统计</strong>（工信局 2022 年口径"计算机视觉典型企业 30 家"与"全省供应商超 1000 家"口径矛盾）。</li>
+<li><strong>失败率数据（80.3%、68%、88%）均为二手引用</strong>，未找到原始报告。</li>
+<li><strong>GB/T 45575-2025 全文未获取</strong>，其"系统性能要求"章节是否给出量化验收指标未知。</li>
+<li><strong>昇腾生态的工业质检适配成熟度证据薄弱</strong>：仅研华 MIC-ATL2S 案例与个人实测帖，无 DINOv3/免训练方案在 Ascend 310B 上的公开性能数据。</li>
+<li><strong>换型重训真实耗时缺第三方实测</strong>：仅华为文档（2 周以上）、服务商报价（1.5–5 万/次）、DINOSaur 论文（端侧 &lt;30 秒）三个极端口径。</li>
+<li>玩具产业产值口径矛盾（2024 年"超 500 亿" vs 2027 年目标"330 亿"）未查到官方澄清；长安五金模具 2025 年产值未查到（仅 2021 年 360 亿旧数据）。</li>
+</ol>
+</main>
+</div>
+</body>
+</html>
