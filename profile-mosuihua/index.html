@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>莫燧华 · 人物深度蒸馏 | 清爽动态版</title>
+<style>
+:root{
+  --bg:#f6fbff;
+  --paper:rgba(255,255,255,.74);
+  --paper-strong:rgba(255,255,255,.92);
+  --ink:#143244;
+  --muted:#5f7d91;
+  --soft:#dcecf3;
+  --line:rgba(20,50,68,.12);
+  --cyan:#47b8c4;
+  --teal:#42bea7;
+  --blue:#7aa7ff;
+  --mint:#dff8ef;
+  --sun:#ffd166;
+  --green:#20aa79;
+  --orange:#ff8a4c;
+  --amber:#e8a020;
+  --gold:#c88a3c;
+  --shadow:0 24px 80px rgba(57,104,130,.16);
+  --shadow-soft:0 14px 40px rgba(57,104,130,.11);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 6%,rgba(200,168,60,.20),transparent 30rem),
+    radial-gradient(circle at 88% 8%,rgba(66,190,167,.22),transparent 28rem),
+    radial-gradient(circle at 50% 78%,rgba(255,209,102,.14),transparent 38rem),
+    linear-gradient(180deg,#fdfaf4 0%,#f6fbff 38%,#eff9f7 72%,#f9fcff 100%);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(20,50,68,.036) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,50,68,.036) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 76%);
+}
+body::after{
+  content:"";position:fixed;inset:auto -10% 0 -10%;height:34vh;z-index:-3;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.72));
+}
+.orb{position:fixed;border-radius:999px;filter:blur(34px);opacity:.34;z-index:-3;animation:drift 15s var(--ease) infinite alternate;pointer-events:none}
+.orb.one{left:-9rem;top:14rem;width:30rem;aspect-ratio:1;background:#e8d5a6}
+.orb.two{right:-10rem;top:20rem;width:32rem;aspect-ratio:1;background:#b8e8de;animation-delay:-6s}
+.orb.three{left:36%;bottom:-14rem;width:28rem;aspect-ratio:1;background:#ffe5a6;animation-delay:-3s;opacity:.22}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3rem,-2rem,0) scale(1.12)}}
+
+.top-nav{
+  position:sticky;top:16px;z-index:20;
+  width:min(1160px,calc(100% - 32px));margin:16px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:8px 10px 8px 14px;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.64);box-shadow:0 12px 36px rgba(70,112,135,.10);
+  backdrop-filter:blur(18px);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.brand-mark{width:36px;height:36px;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--amber),var(--teal));box-shadow:0 12px 30px rgba(200,168,60,.28);animation:breathe 3.4s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(-4deg)}}
+.nav-links{display:flex;align-items:center;gap:5px;list-style:none;margin:0;padding:5px;border:1px solid rgba(20,50,68,.08);border-radius:999px;background:rgba(255,255,255,.46)}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;padding:9px 12px;border-radius:999px;transition:color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:rgba(200,168,60,.13);transform:translateY(-1px)}
+.nav-links .idx{font-size:11px;color:#8fa8b6;margin-right:4px}
+
+main{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:36px 0 64px}
+.hero{position:relative;min-height:580px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(34px,6vw,76px);padding:34px 0 54px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;width:fit-content;padding:9px 13px;border:1px solid rgba(200,168,60,.24);border-radius:999px;background:rgba(255,255,255,.70);box-shadow:0 10px 30px rgba(200,168,60,.12);color:#7a6420;font-size:14px;font-weight:800;animation:rise .8s var(--ease) both}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 7px rgba(200,168,60,.14);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.55}}
+h1{margin:22px 0 0;font-size:clamp(48px,7vw,88px);line-height:.94;letter-spacing:-.07em;font-weight:950;animation:rise .9s .08s var(--ease) both}
+.gradient-text{display:inline-block;background:linear-gradient(115deg,#143244 0%,#8b6914 30%,#278b7e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:24px 0 0;max-width:620px;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.82;animation:rise 1s .16s var(--ease) both}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;animation:rise 1s .24s var(--ease) both}
+.meta-pill{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.66);color:#3e6577;font-size:14px;font-weight:750;box-shadow:0 8px 24px rgba(57,104,130,.08);transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .28s var(--ease)}
+.meta-pill:hover{transform:translateY(-3px);background:white;box-shadow:var(--shadow-soft)}
+.meta-pill.warn{border-color:rgba(232,160,32,.2);color:#8b6914}
+
+.hero-visual{position:relative;min-height:480px;animation:rise 1s .2s var(--ease) both}
+.cloud-card{position:absolute;inset:34px 0 auto auto;width:min(470px,100%);padding:28px;border:1px solid var(--line);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.54));box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.cloud-card:hover{transform:translateY(-8px) rotate(.4deg);box-shadow:0 34px 90px rgba(57,104,130,.20)}
+.cloud-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 18% 12%,rgba(200,168,60,.18),transparent 12rem),radial-gradient(circle at 88% 10%,rgba(66,190,167,.16),transparent 12rem);pointer-events:none}
+.visual-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.visual-kicker{font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.visual-score{font-size:52px;line-height:1;font-weight:950;letter-spacing:-.08em;margin-top:10px}.visual-score span{font-size:19px;color:var(--muted);letter-spacing:-.02em}
+.signal{width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,var(--amber),var(--teal));display:grid;place-items:center;color:white;font-size:38px;box-shadow:0 18px 42px rgba(200,168,60,.28);animation:float 4.4s var(--ease) infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rings{position:relative;margin-top:22px;height:160px;border-radius:28px;border:1px solid rgba(20,50,68,.10);background:rgba(255,255,255,.44);overflow:hidden}
+.rings span{position:absolute;border-radius:999px;border:1px solid rgba(200,168,60,.22);animation:ripple 4s linear infinite}
+.rings span:nth-child(1){width:48px;height:48px;left:50%;top:50%;margin:-24px 0 0 -24px}
+.rings span:nth-child(2){width:98px;height:98px;left:50%;top:50%;margin:-49px 0 0 -49px;animation-delay:-1s}
+.rings span:nth-child(3){width:154px;height:154px;left:50%;top:50%;margin:-77px 0 0 -77px;animation-delay:-2s}
+@keyframes ripple{0%{transform:scale(.9);opacity:.88}100%{transform:scale(1.25);opacity:.12}}
+.node{position:absolute;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);font-size:12px;font-weight:850;color:#3d6b7a;box-shadow:0 12px 24px rgba(57,104,130,.10)}
+.node.a{left:22px;top:28px}.node.b{right:22px;top:34px}.node.c{left:48px;bottom:26px}.node.d{right:44px;bottom:24px}
+.float-note{position:absolute;left:0;bottom:36px;width:240px;padding:18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.74);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px);animation:float 4.8s var(--ease) infinite reverse}
+.float-note strong{display:block;font-size:20px;letter-spacing:-.04em}
+.float-note p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+
+section{padding:54px 0}
+.section-header{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}
+.section-header .num{font-size:12px;font-weight:900;color:#8b6914;letter-spacing:.16em;text-transform:uppercase}
+.section-header h2{margin:8px 0 0;font-size:clamp(30px,4vw,46px);line-height:1.04;letter-spacing:-.06em}
+.section-header p{margin:0;max-width:440px;color:var(--muted);font-size:16px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.stats-grid{grid-template-columns:1fr}}
+.stat-card{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 12px 34px rgba(57,104,130,.08);backdrop-filter:blur(16px);padding:24px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+.stat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);border-color:rgba(200,168,60,.34);background:var(--paper-strong)}
+.stat-card::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:90px;background:radial-gradient(ellipse at center,rgba(200,168,60,.12),transparent 68%);transition:transform .45s var(--ease)}
+.stat-card:hover::after{transform:translateY(-18px)}
+.label{font-size:12px;color:#7d98a8;font-weight:900;text-transform:uppercase;letter-spacing:.10em}
+.value{font-size:clamp(36px,4.6vw,54px);font-weight:950;letter-spacing:-.07em;margin:8px 0 2px}
+.note{color:var(--muted);font-size:13px;line-height:1.55}
+
+.timeline{display:grid;gap:11px}
+.timeline-item{display:grid;grid-template-columns:100px 1fr;gap:18px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.62);box-shadow:0 10px 28px rgba(57,104,130,.06);transition:transform .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease),box-shadow .28s var(--ease)}
+.timeline-item:hover{transform:translateX(6px);border-color:rgba(200,168,60,.35);background:white;box-shadow:var(--shadow-soft)}
+.timeline-item.highlight{background:linear-gradient(90deg,rgba(255,243,213,.86),rgba(255,255,255,.66));border-color:rgba(200,168,60,.30)}
+.time{font-variant-numeric:tabular-nums;font-weight:950;color:#8b6914;font-size:15px}
+.title{font-weight:900;letter-spacing:-.02em}
+.desc{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.65}
+.desc strong{color:#3d5a6b}
+
+.radar{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.radar-item{flex:1;min-width:150px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 10px 28px rgba(57,104,130,.06);text-align:center;transition:transform .28s var(--ease),border-color .28s var(--ease);backdrop-filter:blur(12px)}
+.radar-item:hover{transform:translateY(-4px);border-color:rgba(200,168,60,.3)}
+.radar-item .dim{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;font-weight:800}
+.radar-bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.radar-fill{height:100%;border-radius:3px;transition:width 1.4s var(--ease)}
+.radar-val{font-size:15px;color:var(--ink);font-weight:950;letter-spacing:-.04em}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.info-block{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 12px 34px rgba(57,104,130,.08);backdrop-filter:blur(16px);padding:26px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+.info-block:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);border-color:rgba(200,168,60,.30);background:var(--paper-strong)}
+.info-block h3{margin:0 0 14px;font-size:19px;letter-spacing:-.04em}
+.info-block ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.info-block li{position:relative;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.6}
+.info-block li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:999px;background:var(--amber);box-shadow:0 0 0 5px rgba(200,168,60,.10)}
+.info-block p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.highlight-box{position:relative;padding:28px;border:1px solid rgba(200,168,60,.22);border-radius:28px;background:linear-gradient(135deg,rgba(255,243,213,.52),rgba(255,255,255,.66));box-shadow:0 14px 36px rgba(200,168,60,.08);margin:24px 0}
+.highlight-box h3{margin:0 0 12px;font-size:18px;color:#8b6914;letter-spacing:-.03em}
+.highlight-box p{color:#3d5a6b;font-size:14px;line-height:1.75}
+
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:800px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:var(--paper);backdrop-filter:blur(12px);transition:transform .28s var(--ease),border-color .28s var(--ease)}
+.contact-card:hover{transform:translateY(-4px);border-color:rgba(200,168,60,.3)}
+.contact-card .cl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-bottom:6px}
+.contact-card .cv{font-size:14px;color:var(--ink);font-weight:750;line-height:1.5}
+
+.compare-wrap{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.66);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px)}
+.compare-table{width:100%;border-collapse:collapse;font-size:14px}
+.compare-table th{padding:16px 18px;text-align:left;background:rgba(255,243,213,.6);color:#6b5818;font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+.compare-table td{padding:16px 18px;border-top:1px solid var(--line);color:#315468}
+.compare-table tr{transition:background .24s var(--ease)}
+.compare-table tbody tr:hover{background:rgba(255,255,255,.68)}
+.compare-table .stars-row td{background:rgba(255,243,213,.2)}
+.stars{display:inline-flex;gap:2px}
+.star{color:var(--amber);font-size:13px}
+.star-dim{color:var(--soft)}
+
+.quote-block{position:relative;padding:28px 32px;border:1px solid var(--line);border-radius:26px;background:var(--paper);backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(57,104,130,.08);margin:24px 0}
+.quote-block::before{content:'"';position:absolute;top:-12px;left:22px;font-size:52px;color:var(--amber);opacity:.22;font-family:Georgia,serif;line-height:1}
+.quote-block p{font-size:16px;color:#315468;line-height:1.8;position:relative}
+.quote-block .qattr{font-size:13px;color:var(--muted);margin-top:10px;text-align:right}
+
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin:28px 0}
+.flow-node{padding:16px 22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);backdrop-filter:blur(12px);text-align:center;min-width:140px;transition:transform .28s var(--ease),border-color .28s var(--ease)}
+.flow-node:hover{transform:translateY(-4px);border-color:rgba(200,168,60,.3)}
+.flow-node h4{font-size:15px;color:var(--ink);margin:0 0 3px;font-weight:900}
+.flow-node span{font-size:12px;color:var(--muted);display:block}
+.flow-arrow{font-size:22px;color:var(--amber);font-weight:900}
+.flow-node.you{border-color:rgba(66,190,167,.35);background:rgba(223,248,239,.7)}
+.flow-node.him{border-color:rgba(200,168,60,.35);background:rgba(255,243,213,.6)}
+
+footer{padding:42px 0 18px}
+.colophon{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#7894a4;font-size:13px}
+.colophon span{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.52)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:960px){
+  .top-nav{top:10px}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-visual{min-height:420px}.cloud-card{inset:0 0 auto auto}
+  .section-header{display:block}.section-header p{margin-top:12px}
+  .radar-item{min-width:130px}
+}
+@media(max-width:620px){
+  main{width:min(100% - 28px,1160px)}.top-nav{width:calc(100% - 22px)}
+  h1{font-size:42px}.hero{padding-top:20px}
+  .hero-visual{min-height:370px}.float-note{width:200px;bottom:18px}
+  .timeline-item{grid-template-columns:68px 1fr;padding:15px}
+  .section-header h2{font-size:26px}
+  .cloud-card{padding:20px;border-radius:26px}.visual-score{font-size:42px}
+  .flow{flex-direction:column}.flow-arrow{transform:rotate(90deg)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+
+<nav class="top-nav">
+  <div class="nav-brand"><span class="brand-mark">🏦</span><span>莫燧华 · 招行东莞东城支行</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview"><span class="idx">01</span>总览</a></li>
+    <li><a href="#career"><span class="idx">02</span>轨迹</a></li>
+    <li><a href="#branch"><span class="idx">03</span>版图</a></li>
+    <li><a href="#personality"><span class="idx">04</span>人格</a></li>
+    <li><a href="#connection"><span class="idx">05</span>关联</a></li>
+    <li><a href="#sources"><span class="idx">06</span>来源</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>人物深度蒸馏 · 2026.07.01</div>
+      <h1>莫燧华<br><span class="gradient-text">招商银行东莞</span></h1>
+      <p class="subtitle">招商银行东莞东城支行行长，下辖私人银行（东莞）中心。站在东莞最富裕人群资金入口处的人——支行长的价值不在职级，在客户信任网络。</p>
+      <div class="meta-row">
+        <span class="meta-pill">🏦 东城支行行长</span>
+        <span class="meta-pill">🏛 下辖私行中心</span>
+        <span class="meta-pill">📍 东莞东城</span>
+        <span class="meta-pill warn">⚠ 人格为推断</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cloud-card">
+        <div class="visual-top">
+          <div><div class="visual-kicker">Private Banking · Dongguan</div><div class="visual-score">4 万亿<span>招行私行 AUM</span></div></div>
+          <div class="signal">💎</div>
+        </div>
+        <div class="rings"><span></span><span></span><span></span><b class="node a">高净值</b><b class="node b">家族信托</b><b class="node c">企业融资</b><b class="node d">跨境配置</b></div>
+      </div>
+      <div class="float-note"><strong>东莞首家私行</strong><p>2010 年成立，至今仍是招行在莞高净值旗舰。</p></div>
+    </div>
+  </section>
+
+  <section id="overview" class="reveal">
+    <div class="section-header"><div><div class="num">01 · OVERVIEW</div><h2>核心画像 · 30 秒速读</h2></div><p>支行行长是招行体系内最「指标驱动」的岗位。能管私行中心，说明考核持续优秀。</p></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">当前职务</div><div class="value" style="font-size:clamp(22px,3vw,32px);line-height:1.3">东城支行<br>行长</div><div class="note">2026.02 至今 · 招行东莞旗舰网点</div></div>
+      <div class="stat-card"><div class="label">曾任</div><div class="value" style="font-size:clamp(22px,3vw,32px);line-height:1.3">长安支行<br>行长</div><div class="note">2024.07 – 2026.02 · 1.5 年即晋升</div></div>
+      <div class="stat-card"><div class="label">下辖机构</div><div class="value" style="color:var(--amber)">私行中心</div><div class="note">东莞首家私人银行 · 2010 年成立</div></div>
+      <div class="stat-card"><div class="label">核心价值</div><div class="value" style="color:var(--teal)">信任网络</div><div class="note">东莞企业家客户关系 + 资金入口</div></div>
+    </div>
+
+    <div class="radar" style="margin-top:24px">
+      <div class="radar-item"><div class="dim">商业嗅觉</div><div class="radar-bar"><div class="radar-fill" style="width:90%;background:linear-gradient(90deg,var(--amber),var(--orange))"></div></div><div class="radar-val">9.0</div></div>
+      <div class="radar-item"><div class="dim">关系经营</div><div class="radar-bar"><div class="radar-fill" style="width:90%;background:linear-gradient(90deg,var(--amber),var(--gold))"></div></div><div class="radar-val">9.0</div></div>
+      <div class="radar-item"><div class="dim">结果导向</div><div class="radar-bar"><div class="radar-fill" style="width:85%;background:linear-gradient(90deg,var(--orange),var(--amber))"></div></div><div class="radar-val">8.5</div></div>
+      <div class="radar-item"><div class="dim">技术深度</div><div class="radar-bar"><div class="radar-fill" style="width:25%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div><div class="radar-val">2.5</div></div>
+      <div class="radar-item"><div class="dim">本地网络</div><div class="radar-bar"><div class="radar-fill" style="width:85%;background:linear-gradient(90deg,var(--teal),var(--green))"></div></div><div class="radar-val">8.5</div></div>
+      <div class="radar-item"><div class="dim">向上空间</div><div class="radar-bar"><div class="radar-fill" style="width:70%;background:linear-gradient(90deg,var(--green),var(--amber))"></div></div><div class="radar-val">7.0</div></div>
+    </div>
+  </section>
+
+  <section id="career" class="reveal">
+    <div class="section-header"><div><div class="num">02 · CAREER PATH</div><h2>任职轨迹</h2></div><p>从长安到东城——镇区支行到城区核心支行的晋升路径。</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="time">推测 2010s</div><div><div class="title">零售/对公客户经理起步</div><div class="desc">招行东莞分行体系内长期深耕，从一线客户经理做起。对东莞本地<strong>客户结构、产业分布、企业家群体</strong>有深度理解。</div></div></div>
+      <div class="timeline-item"><div class="time">2024.07</div><div><div class="title">东莞长安支行行长</div><div class="desc">接替张亮出任长安支行行长。长安是东莞工业重镇（OPPO/vivo 总部），客户以<strong>制造业企业主 + 供应链企业</strong>为主——积累了制造业企业家深度服务经验。</div></div></div>
+      <div class="timeline-item highlight"><div class="time">2026.02</div><div><div class="title">⭐ 东莞东城支行行长 ← 当前</div><div class="desc">调任东城支行——招行东莞<strong>旗舰网点</strong>（前身为东莞招行本部），下辖<strong>私人银行（东莞）中心</strong>。管理半径从常规零售升级到高净值客户综合金融。<br>在长安仅 1.5 年即调任更大支行 = 考核表现<strong>超出预期</strong>。</div></div></div>
+    </div>
+  </section>
+
+  <section id="branch" class="reveal">
+    <div class="section-header"><div><div class="num">03 · POWER MAP</div><h2>东城支行 · 权力版图</h2></div><p>不只是网点——东莞招行战略地位最高的支行之一。</p></div>
+
+    <div class="contact-grid">
+      <div class="contact-card"><div class="cl">📍 地址</div><div class="cv">东莞市东城街道东城东路9号1栋</div></div>
+      <div class="contact-card"><div class="cl">📞 电话</div><div class="cv">0769-22301635</div></div>
+      <div class="contact-card"><div class="cl">🏛 下辖</div><div class="cv">私人银行（东莞）中心<br><span style="font-size:11px;color:var(--muted)">2010 年成立 · 东莞首家</span></div></div>
+      <div class="contact-card"><div class="cl">📧 邮箱</div><div class="cv">dongczh@cmbchina.com</div></div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="info-block">
+        <h3>管什么</h3>
+        <ul>
+          <li><strong>零售业务</strong>：存款、理财、个贷、信用卡——基本盘</li>
+          <li><strong>私人银行</strong>：AUM 1000万+ 高净值客户「人家企社」综合服务</li>
+          <li><strong>对公业务</strong>：中小企业贷款、供应链金融、代发工资</li>
+          <li><strong>中间业务</strong>：基金、保险、信托代销——KPI 核心</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>对谁负责</h3>
+        <ul>
+          <li>向<strong>东莞分行行长</strong>汇报</li>
+          <li>接受<strong>分行零售银行部、公司金融部</strong>双线考核</li>
+          <li>私人银行中心接受<strong>总行私人银行部</strong>垂直管理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>💎 私人银行中心 — 这张牌的分量</h3>
+      <p>东莞招行私行中心是 2010 年成立的<strong>东莞首家私人银行</strong>。招商银行私行是国内股份制银行第一——AUM 门槛 1000 万，客户超 15 万，管理资产超 4 万亿。</p>
+      <p style="margin-top:8px">能管私行中心，意味着他手里握着<strong>东莞最富裕的一批企业家和家族</strong>。这些客户的需求不是「买理财」——是企业融资、家族信托、税务规划、跨境资产配置、子女教育。他的价值在于知道每个客户的全景需求，然后调度招行内部的产品和资源去满足。</p>
+    </div>
+  </section>
+
+  <section id="personality" class="reveal">
+    <div class="section-header"><div><div class="num">04 · PERSONALITY</div><h2>人格蒸馏</h2></div><p><span style="color:var(--amber);font-size:13px;font-weight:800">⚠ 推断，需实地校准</span></p></div>
+
+    <div class="grid2">
+      <div class="info-block">
+        <h3>🧠 商业嗅觉 + 务实</h3>
+        <p>支行行长是招行体系内最「指标驱动」的岗位——存款、贷款、中收、私行客户数、AUM 增长，每月对表。能在这种压力下被晋升的人，商业嗅觉一定强，知道什么客户值得花时间、什么业务能出量。</p>
+      </div>
+      <div class="info-block">
+        <h3>🤝 深度关系型</h3>
+        <p>私人银行客户不是靠广告拉来的——是靠信任养的。一个支行长要同时维护几十个核心企业家的关系，记住他们孩子的学校、公司的现金流节奏、最近的烦心事。这是「人情银行」。</p>
+      </div>
+      <div class="info-block">
+        <h3>⚖ 快速判断 + 风险底线</h3>
+        <p>招行以风控严格著称，支行行长必须在速度和合规之间走钢丝。能持续晋升说明两条线都没出过大问题——既能为客户争取资源，又不踩合规红线。</p>
+      </div>
+      <div class="info-block">
+        <h3>🎯 面面俱到 · 有分寸</h3>
+        <p>每天见的人从身价过亿的企业家到刚毕业的柜员都有。对上的分寸、对客户的专业、对下属的亲和——三套语言自由切换，这是基本功。</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>他是那种<strong>你不会一眼看出他多厉害</strong>的人。但如果你是一个东莞企业家——你的钱在哪家银行、企业贷款找谁批、家族财富怎么规划——他可能是你手机通讯录里<strong>最重要的金融联系人</strong>。这不是技术壁垒，是<strong>信任壁垒</strong>。</p>
+      <div class="qattr">— 人格蒸馏核心判断</div>
+    </div>
+
+    <div class="highlight-box" style="background:linear-gradient(135deg,rgba(255,235,235,.5),rgba(255,255,255,.64));border-color:rgba(220,100,80,.18)">
+      <h3 style="color:#a04030">⚠ 可能的盲区</h3>
+      <p>① 技术理解有限——银行体系内成长，对 AI、区块链等前沿技术的理解可能停留在业务应用层面。<br>② KPI 驱动的短期性——支行行长月月对表，对需要长期培育的创新合作耐心可能有限。</p>
+    </div>
+  </section>
+
+  <section id="connection" class="reveal">
+    <div class="section-header"><div><div class="num">05 · CONNECTION</div><h2>与深哥（网宇）的关联</h2></div><p>同城东莞、服务同一批企业家——这是你的种子客户入口。</p></div>
+
+    <div class="flow">
+      <div class="flow-node you"><h4>深哥 / 网宇</h4><span>制造业 AI 落地</span><span>技术 + 方案能力</span></div>
+      <div class="flow-arrow">↔</div>
+      <div class="flow-node him"><h4>莫燧华</h4><span>招行东城支行行长</span><span>客户 + 信任背书</span></div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="info-block">
+        <h3>交集概率：<span style="color:var(--green)">中高</span></h3>
+        <p>你们都在东莞本地经营。他的客户群体（制造业企业家、高净值家族）和你的创业方向（制造业 AI 落地）<strong>高度重叠</strong>。他不是你的上级——是潜在的<strong>资源互惠伙伴</strong>。</p>
+      </div>
+      <div class="info-block">
+        <h3>他的真实价值</h3>
+        <p>帮你<strong>「找客户、找钱、找背书」</strong>：① 介绍制造业企业家给你认识；② 对接企业贷款或科技金融产品；③ 招行背书降低客户对你的信任门槛。</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="info-block">
+        <h3>你能给他的价值</h3>
+        <ul>
+          <li>帮他<strong>深化客户关系</strong>——你的 AI 诊断是他服务企业家的增值工具</li>
+          <li>帮他<strong>完成对公指标</strong>——你做方案的过程中自然给他带客户</li>
+          <li>帮他打造<strong>「懂 AI 的行长」</strong>人设——招行正在推科技金融，他需要故事</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>怎么打开</h3>
+        <ul>
+          <li>不要直接推销——从<strong>「帮他服务好他的客户」</strong>切入</li>
+          <li>渠道：通过共同认识的企业家介绍，或预约支行见面</li>
+          <li>话术框架：「莫行长，我做制造业 AI 效率诊断，你的很多私行客户应该都有这个需求。我免费给你出一个方案，你拿去给你的客户看——有用就用，没用不耽误你。」</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>🔑 核心判断</h3>
+      <p>他和闫少晨完全不同。闫少晨是电信集团战略层，离你隔两层——只能帮你<strong>「理解方向」</strong>。莫燧华是招行一线支行长，和你<strong>在同一个东莞、服务同一批企业家</strong>。他身上最值钱的东西不是职位，是<strong>客户关系网络和对企业家的信任背书</strong>。如果你做制造业 AI 落地，莫燧华可能比任何电信高管都更有用——因为他直接握着你的<strong>种子客户入口</strong>。</p>
+    </div>
+  </section>
+
+  <section id="sources" class="reveal">
+    <div class="section-header"><div><div class="num">06 · SOURCES</div><h2>信息可靠度</h2></div><p>支行行长层级天然不透明，核心锚点通过工商备案和官方信息交叉验证。</p></div>
+    <div class="compare-wrap"><table class="compare-table"><thead><tr><th style="width:30%">信息类别</th><th style="width:12%">可靠度</th><th>来源</th></tr></thead><tbody>
+      <tr><td>当前职务 — 东城支行行长</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div> 确认</td><td>企查查、启信宝工商备案</td></tr>
+      <tr><td>曾任 — 长安支行行长</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div> 确认</td><td>工商变更：2024.07 张亮→莫燧华，2026.02 莫燧华→唐冠荣</td></tr>
+      <tr><td>东城支行下辖私行中心</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div> 确认</td><td>招行官方公开信息、媒体报道</td></tr>
+      <tr><td>支行联系方式</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div> 确认</td><td>招行官方网点信息</td></tr>
+      <tr><td>招行私行规模数据</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-dim">★</span></div> 确认</td><td>招行年报及官方披露</td></tr>
+      <tr class="stars-row"><td>管理风格、人格推断</td><td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star-dim">★</span><span class="star-dim">★</span><span class="star-dim">★</span></div> <span style="color:var(--amber);font-weight:800">推断</span></td><td>基于招行支行行长岗位特征和晋升轨迹的推理</td></tr>
+      <tr><td>教育背景、年龄</td><td><span style="color:var(--muted)">❓ 未知</span></td><td>无公开信息</td></tr>
+      <tr><td>公开发言、采访</td><td><span style="color:var(--muted)">❓ 无</span></td><td>未检索到任何公开信息</td></tr>
+    </tbody></table></div>
+
+    <div class="highlight-box" style="background:linear-gradient(135deg,rgba(255,243,213,.48),rgba(255,255,255,.64))">
+      <h3>⚠ 使用建议</h3>
+      <p>银行支行行长信息天然比央企总部处长更不透明。核心锚点（任职记录、私行中心配置）通过工商备案和官方信息交叉验证，<strong>可视为确认</strong>。人格部分完全是基于招行支行行长岗位共性的推断。最可靠的校准方式：通过他的客户（东莞企业家）侧面了解口碑——一个支行长的真实能力，他的客户比任何公开资料都清楚。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="colophon">
+      <span>莫燧华 · 人物深度蒸馏</span>
+      <span>2026.07.01</span>
+      <span>Cola Research</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const radarObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.radar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => bar.style.width = w, 120);
+      });
+    }
+  });
+});
+document.querySelectorAll('.radar').forEach(r => radarObserver.observe(r));
+</script>
+</body>
+</html>

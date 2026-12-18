@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网宇集团古田会议 · 下午讨论纪要</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+  :root {
+    --bg: #f5f7fa; --card: #fff; --text: #1a1a2e; --text-sec: #4a5568; --text-muted: #9ca3af;
+    --navy: #0f2744; --navy-lt: #1e3a5f; --accent: #2563eb; --accent-lt: #eff6ff;
+    --gold: #b8860b; --gold-lt: #fef9e7; --green: #059669; --green-lt: #ecfdf5;
+    --purple: #7c3aed; --purple-lt: #f5f3ff; --orange: #d97706; --orange-lt: #fffbeb;
+    --red: #dc2626; --red-lt: #fef2f2; --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.1); --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans SC',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.8; -webkit-font-smoothing:antialiased; }
+  .container { max-width:960px; margin:0 auto; padding:48px 28px 80px; }
+
+  .hero { background:linear-gradient(135deg,#1a365d 0%,#2d4a7a 50%,#1a4a7a 100%); color:#fff; border-radius:16px; padding:44px 40px; margin-bottom:36px; position:relative; overflow:hidden; box-shadow:var(--shadow-lg); }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:350px; height:350px; background:radial-gradient(circle,rgba(184,134,11,0.12) 0%,transparent 70%); border-radius:50%; }
+  .hero-badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:3px; color:var(--gold); background:rgba(184,134,11,0.15); padding:4px 14px; border-radius:16px; margin-bottom:14px; position:relative; }
+  .hero h1 { font-size:28px; font-weight:900; line-height:1.3; margin-bottom:8px; position:relative; }
+  .hero h1 em { font-style:normal; color:#f6d365; }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.55); margin-bottom:20px; position:relative; }
+  .hero-meta { display:flex; flex-wrap:wrap; gap:24px; font-size:13px; position:relative; color:rgba(255,255,255,0.65); }
+  .hero-meta span { display:flex; align-items:center; gap:6px; }
+
+  .verdict { background:var(--card); border:2px solid var(--accent); border-radius:var(--radius); padding:26px 30px; margin-bottom:32px; box-shadow:var(--shadow-md); position:relative; }
+  .verdict::before { content:'核心结论'; position:absolute; top:-12px; left:24px; background:var(--accent); color:#fff; font-size:11px; font-weight:700; letter-spacing:2px; padding:3px 14px; border-radius:6px; }
+  .verdict h2 { font-size:17px; font-weight:700; color:var(--navy); line-height:1.7; margin-top:6px; }
+  .verdict p { font-size:13px; color:var(--text-sec); margin-top:10px; }
+
+  .section { margin-bottom:32px; }
+  .section-head { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .section-head::before { content:''; width:5px; height:22px; background:var(--accent); border-radius:3px; flex-shrink:0; }
+  .section-head h2 { font-size:17px; font-weight:700; }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:14px; }
+
+  .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-size:11px; letter-spacing:1px; padding:10px 14px; border-bottom:2px solid var(--border); }
+  .data-table td { padding:10px 14px; border-bottom:1px solid #f3f4f6; vertical-align:top; }
+  .data-table tr:last-child td { border-bottom:none; }
+
+  .topic-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .topic-card { border-radius:var(--radius); padding:22px; border:1px solid; }
+  .topic-card h4 { font-size:14px; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .topic-card p { font-size:12px; color:var(--text-sec); line-height:1.8; }
+  .tc-blue { background:var(--accent-lt); border-color:#bfdbfe; }
+  .tc-blue h4 { color:var(--accent); }
+  .tc-green { background:var(--green-lt); border-color:#a7f3d0; }
+  .tc-green h4 { color:var(--green); }
+  .tc-orange { background:var(--orange-lt); border-color:#fde68a; }
+  .tc-orange h4 { color:var(--orange); }
+  .tc-purple { background:var(--purple-lt); border-color:#ddd6fe; }
+  .tc-purple h4 { color:var(--purple); }
+
+  .insight-box { background:#f8fafc; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:16px 20px; margin:12px 0; font-size:13px; color:var(--text-sec); line-height:1.8; }
+  .insight-box strong { color:var(--text); }
+
+  .action-list { list-style:none; }
+  .action-item { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid #f3f4f6; }
+  .action-item:last-child { border-bottom:none; }
+  .action-num { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; background:var(--accent-lt); color:var(--accent); }
+  .action-text { flex:1; }
+  .action-title { font-size:13px; font-weight:600; }
+  .action-detail { font-size:12px; color:var(--text-sec); margin-top:2px; }
+
+  .quote-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .quote-card { border-left:3px solid var(--accent); padding:12px 16px; background:var(--accent-lt); border-radius:0 8px 8px 0; font-size:13px; font-style:italic; color:var(--navy); line-height:1.7; }
+
+  .footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; }
+
+  @media (max-width:768px) {
+    .container { padding:24px 16px 60px; }
+    .hero { padding:28px 20px; }
+    .hero h1 { font-size:22px; }
+    .topic-grid, .quote-grid { grid-template-columns:1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .card, .hero, .verdict, .topic-card { box-shadow:none; break-inside:avoid; }
+    .section { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">古田出发 · 下午讨论</div>
+    <h1>网宇集团古田会议 · <em>落地研讨纪要</em></h1>
+    <div class="hero-sub">产品融合 · 能力整合 · 协同机制 · 运营商生态</div>
+    <div class="hero-meta">
+      <span>📅 2026年3月25日 18:32</span>
+      <span>📍 古田</span>
+      <span>🎤 各子公司/板块负责人研讨</span>
+      <span>📝 录音转写 · 19,511字 · 919段</span>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <h2>下午讨论聚焦"怎么落地"——产品中心定位为业务资源交流平台，核心是客户资源整合（商机共享）+ 能力资源整合（内部协同降本增效）。各板块负责人分别从运营商生态、AI应用、安全体系、研发协同等角度提出具体融合思路。最终共识：降本增效协同，以业绩说话。</h2>
+    <p>本次讨论为古田战略启动会下午环节，紧接上午的战略发布。上午明确了"是什么"和"做什么"，下午讨论"怎么做"——各板块负责人围绕产品融合、能力共享、协同机制展开务实讨论。</p>
+  </div>
+
+  <!-- 讨论四大主题 -->
+  <div class="section">
+    <div class="section-head"><h2>讨论四大主题</h2></div>
+    <div class="topic-grid">
+      <div class="topic-card tc-blue">
+        <h4>🏢 产品中心定位</h4>
+        <p>成为集团业务侧的<strong>资源交流平台</strong>，驱动集团发展的引擎。面对客户时统一以"网宇"身份输出，不是各子公司单打独斗。核心职能：商机资源整合 + 能力资源整合 + 解决方案统一输出。</p>
+      </div>
+      <div class="topic-card tc-green">
+        <h4>🔗 能力整合与降本</h4>
+        <p>各板块能力目前认知模糊，需互相了解。用兄弟公司的能力比外采成本更低、沟通更顺畅。内部协同可实现<strong>降本（资源/客诉/研发成本）</strong>，客户价值深挖可实现<strong>增效</strong>。</p>
+      </div>
+      <div class="topic-card tc-orange">
+        <h4>📡 运营商生态深化</h4>
+        <p>移动集团/国际公司生态合作：SD-One已入库运营商资源库，正在引入第二期。需打通<strong>业务通道</strong>（标品系统受理 > 每个项目单独立项），将集团所有产品尽可能进入运营商合作体系。</p>
+      </div>
+      <div class="topic-card tc-purple">
+        <h4>🧠 AI能力共享</h4>
+        <p>各板块已有AI应用实践（半天出课程、AI工具测试等），需建立分享平台。产品中心搭建知识库+OA审批+钉钉机器人，<strong>争取4月底完成</strong>。后续通过AI机器人提供自助知识查询。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 各板块发言 -->
+  <div class="section">
+    <div class="section-head"><h2>各板块负责人发言要点</h2></div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>板块</th><th>核心观点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>走云（云网业务）</strong></td>
+            <td>今年两个方向：连锁行业 + 电商服务。连锁行业如果只做接入（CPE/有线）已经红海，必须叠加AI能力+安全才有差异。希望集团层面建立产品发展/整合交流的平台和机制。</td>
+          </tr>
+          <tr>
+            <td><strong>运营商生态</strong></td>
+            <td>两个核心任务：①业务通道打通（SD-One入库运营商资源库，争取标品化系统受理）②集团所有产品进运营商合作体系。运营商专业公司（如电信智能公司、移动咪咕等）是被低估的渠道，可带入运营商体系。</td>
+          </tr>
+          <tr>
+            <td><strong>产品中心（新成员）</strong></td>
+            <td>资源整合两个维度：客户资源（商机整合，有限接触客户机会下做深做厚）+ 能力资源（内部覆盖替代外采，降本增效）。目标：帮集团在有限客户机会中最大化覆盖。</td>
+          </tr>
+          <tr>
+            <td><strong>安全板块</strong></td>
+            <td>安全分两块：网络防护 + 安全防护。目前安全防护有沉淀（与涛哥合作），但网络防护资源建设还需加强。云网算智安都需要安全做基础保障，安全应植入到各产品中让客户享受。</td>
+          </tr>
+          <tr>
+            <td><strong>研发/CTO线</strong></td>
+            <td>DNC有研发能力，前端/后端/AI方面有沉淀。建议：定期沟通机制（中午食堂吃饭交流），先互相了解对方能力，临时项目互相支撑，逐步把协同性做起来。长远看研发都收归集团。</td>
+          </tr>
+          <tr>
+            <td><strong>走云（补充）</strong></td>
+            <td>集团最大财富两样：人 + 历史沉淀的平台系统数据经验。如何在集团组织中实现价值二次发挥。具体行动：先把各产品玩一遍，用着玩着就有新花样和新思路。</td>
+          </tr>
+          <tr>
+            <td><strong>运营/资源线</strong></td>
+            <td>跟运营商合作必须先整合产品形成链条，才能拿到更优成本。运营商专业公司渠道被低估，已通过此渠道成功入局。建议各板块把成功案例拿出来互相借鉴，用平台推进更多产品。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 落地共识 -->
+  <div class="section">
+    <div class="section-head"><h2>落地共识与行动项</h2></div>
+    <div class="card">
+      <ul class="action-list">
+        <li class="action-item">
+          <div class="action-num">1</div>
+          <div class="action-text">
+            <div class="action-title">搭建集团知识库与协同平台</div>
+            <div class="action-detail">在钉钉体系内搭建：OA审批流程 + 知识库管理 + 各板块机器人。产品介绍、解决方案、客户案例统一入库。目标：4月底完成。</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">2</div>
+          <div class="action-text">
+            <div class="action-title">定期研发协同机制</div>
+            <div class="action-detail">CTO线与各板块定期沟通（建议固定每周午餐交流），先互相摸底能力，临时项目互助支撑，逐步形成协同惯性。</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">3</div>
+          <div class="action-text">
+            <div class="action-title">运营商业务通道标准化</div>
+            <div class="action-detail">推动SD-One等产品从项目制转标品化（系统受理签约），减少每次单独立项的摩擦。同时将集团更多产品引入运营商资源库。</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">4</div>
+          <div class="action-text">
+            <div class="action-title">各板块产品体验计划</div>
+            <div class="action-detail">各负责人亲自把集团所有产品玩一遍，用着玩着发现新场景和组合可能，从实操中找整合灵感。</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">5</div>
+          <div class="action-text">
+            <div class="action-title">安全能力植入全产品线</div>
+            <div class="action-detail">安全不只是独立产品，应作为基础能力植入云网算智各产品中，让客户在使用任何产品时都享受安全保障。</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">6</div>
+          <div class="action-text">
+            <div class="action-title">成功案例共享机制</div>
+            <div class="action-detail">各板块把已有的成功入局运营商、客户签约等案例拿出来，通过平台互相借鉴复用，避免重复试错。</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 关键洞察 -->
+  <div class="section">
+    <div class="section-head"><h2>关键洞察</h2></div>
+    <div class="insight-box">
+      <strong>连锁行业不能再只做接入了。</strong> CPE/有线接入已是红海（18万家门店），必须叠加AI能力（视觉AI、智能巡检）+ 安全（SaaS化门店安全）才能做出差异化和利润空间。
+    </div>
+    <div class="insight-box">
+      <strong>运营商专业公司是被低估的渠道。</strong> 电信智能公司（AI结算）、移动咪咕等专业公司，市面上接触的人还不多。已验证通过此渠道可直接带入运营商体系，值得各板块复制。
+    </div>
+    <div class="insight-box">
+      <strong>内部协同的经济账。</strong> 用兄弟公司的能力替代外采，成本更低（内部结算价 < 外部采购价）+ 沟通更顺畅（驻点/运维/售后可直接协调）+ 客户体验更好（统一交付）。
+    </div>
+    <div class="insight-box">
+      <strong>最大财富是人和数据。</strong> CTO线强调：集团最大的资产不是硬件，而是人 + 多年沉淀的平台系统数据经验。如何在集团化后实现价值二次发挥，是研发协同的核心命题。
+    </div>
+  </div>
+
+  <!-- 总结金句 -->
+  <div class="section">
+    <div class="section-head"><h2>讨论金句</h2></div>
+    <div class="quote-grid">
+      <div class="quote-card">"连锁行业如果还只是做接入，市场已经红海了。核心是在上面叠加AI能力，再加安全。"</div>
+      <div class="quote-card">"有些产品你玩着玩着就有新花样了，比坐在那里空想强。"</div>
+      <div class="quote-card">"运营商专业公司渠道，目前市面上接触的人还不多，这是我们先发优势。"</div>
+      <div class="quote-card">"用兄弟公司的能力去覆盖，比外采成本低、沟通顺畅、交付统一。"</div>
+      <div class="quote-card">"集团最大的财富就两样：人，和历史沉淀下来的平台系统数据经验。"</div>
+      <div class="quote-card">"降本增效协同——降本体现在资源/客诉/研发成本，增效以业绩说话。"</div>
+    </div>
+  </div>
+
+  <!-- 会议总结 -->
+  <div class="section">
+    <div class="section-head"><h2>讨论总结</h2></div>
+    <div class="card" style="font-size:13px; color:var(--text-sec); line-height:2;">
+      下午讨论从上午的"战略共识"落到"执行路径"。核心结论：<br>
+      ① 产品中心定位清晰——资源交流平台，统一以网宇身份面对客户<br>
+      ② 整合方式务实——先互相摸底（玩产品、看案例），再找融合点<br>
+      ③ 协同机制具体——钉钉知识库（4月底）+ 定期研发午餐会 + 成功案例共享<br>
+      ④ 运营商策略升级——从项目制到标品化，从单产品到全产品线进资源库<br>
+      ⑤ 安全定位明确——不是独立产品线，而是植入所有产品的基础能力<br>
+      <br>
+      <strong>最终目标共识：降本增效协同，以业绩说话。</strong>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>来源：会议录音转写稿 · 19,511字 · 919段落</span>
+    <span>整理：Cola · 2026-05-18</span>
+  </div>
+
+</div>
+</body>
+</html>

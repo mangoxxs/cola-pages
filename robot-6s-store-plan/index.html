@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东莞机器人6S店平台建设方案</title>
+<style>
+  :root {
+    --bg: #0a0e14; --card: #111820; --border: #1e2938;
+    --text: #c9d1d9; --muted: #7c8798; --accent: #4da6ff;
+    --green: #3fb950; --orange: #e6a817; --red: #e0554a;
+    --purple: #a371f7; --cyan: #39c5cf;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif; line-height:1.75; }
+  
+  /* Cover */
+  .cover {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    background:linear-gradient(160deg, #0a0e14 0%, #0d1525 40%, #111d2e 100%);
+    text-align:center; padding:60px 40px; position:relative; overflow:hidden;
+  }
+  .cover::before {
+    content:''; position:absolute; top:-30%; right:-20%; width:600px; height:600px;
+    background:radial-gradient(circle, rgba(77,166,255,0.08) 0%, transparent 70%);
+  }
+  .cover::after {
+    content:''; position:absolute; bottom:-20%; left:-10%; width:400px; height:400px;
+    background:radial-gradient(circle, rgba(163,113,247,0.06) 0%, transparent 70%);
+  }
+  .cover * { position:relative; z-index:1; }
+  .cover .tagline { color:var(--accent); font-size:.85em; letter-spacing:4px; text-transform:uppercase; margin-bottom:20px; }
+  .cover h1 { font-size:2.6em; color:#f0f6fc; font-weight:700; margin-bottom:12px; }
+  .cover .subtitle { font-size:1.15em; color:var(--muted); margin-bottom:40px; max-width:600px; }
+  .cover .meta-row { display:flex; gap:40px; color:var(--muted); font-size:.82em; }
+  .cover .meta-row span { display:flex; align-items:center; gap:6px; }
+  .cover .meta-row .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+  /* Content */
+  .content { max-width:960px; margin:0 auto; padding:40px; }
+  
+  .section { margin:60px 0; }
+  .section-header { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+  .section-num { width:36px; height:36px; border-radius:50%; background:var(--accent); color:#0a0e14; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9em; flex-shrink:0; }
+  .section-header h2 { font-size:1.4em; color:#f0f6fc; }
+  
+  h3 { font-size:1.08em; color:#e6edf3; margin:28px 0 10px; }
+  
+  /* Cards */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px 26px; margin:16px 0; }
+  .card-accent { border-left:3px solid var(--accent); }
+  .card-green { border-left:3px solid var(--green); }
+  .card-orange { border-left:3px solid var(--orange); }
+  .card-purple { border-left:3px solid var(--purple); }
+  
+  /* Stats row */
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:20px 0; }
+  @media(max-width:768px){ .stat-row{grid-template-columns:repeat(2,1fr);} }
+  .stat-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 18px; text-align:center; }
+  .stat-card .big { font-size:2em; font-weight:700; color:var(--accent); }
+  .stat-card .big.green { color:var(--green); }
+  .stat-card .big.orange { color:var(--orange); }
+  .stat-card .big.purple { color:var(--purple); }
+  .stat-card .label { color:var(--muted); font-size:.8em; margin-top:4px; }
+  
+  /* Tables */
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.88em; }
+  th,td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:500; font-size:.8em; text-transform:uppercase; }
+  
+  /* Tags */
+  .tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:.74em; font-weight:500; margin-right:4px; }
+  .tag-g { background:rgba(63,185,80,.12); color:var(--green); }
+  .tag-o { background:rgba(230,168,23,.12); color:var(--orange); }
+  .tag-r { background:rgba(224,85,74,.12); color:var(--red); }
+  .tag-b { background:rgba(77,166,255,.12); color:var(--accent); }
+  .tag-p { background:rgba(163,113,247,.12); color:var(--purple); }
+  
+  /* Timeline */
+  .timeline { position:relative; padding-left:28px; }
+  .timeline::before { content:''; position:absolute; left:11px; top:8px; bottom:8px; width:2px; background:var(--border); }
+  .tl-item { position:relative; margin-bottom:24px; }
+  .tl-item::before { content:''; position:absolute; left:-21px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .tl-item h4 { color:#f0f6fc; font-size:.95em; margin-bottom:4px; }
+  .tl-item p { color:var(--muted); font-size:.85em; }
+  
+  /* Architecture */
+  .arch-layers { display:flex; flex-direction:column; gap:10px; margin:16px 0; }
+  .arch-layer { display:flex; align-items:center; gap:16px; padding:14px 20px; border-radius:8px; }
+  .arch-layer .lbl { width:100px; flex-shrink:0; color:var(--muted); font-size:.82em; text-transform:uppercase; letter-spacing:1px; }
+  .arch-layer .desc { color:var(--text); font-size:.88em; }
+  .layer-1 { background:rgba(77,166,255,.07); border:1px solid rgba(77,166,255,.15); }
+  .layer-2 { background:rgba(63,185,80,.05); border:1px solid rgba(63,185,80,.12); }
+  .layer-3 { background:rgba(230,168,23,.05); border:1px solid rgba(230,168,23,.12); }
+  .layer-4 { background:rgba(163,113,247,.05); border:1px solid rgba(163,113,247,.12); }
+
+  /* Revenue model */
+  .rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+  @media(max-width:768px){ .rev-grid{grid-template-columns:1fr;} }
+  .rev-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; text-align:center; }
+  .rev-card .rev-title { color:var(--accent); font-weight:600; margin-bottom:8px; }
+  .rev-card .rev-pct { font-size:1.5em; font-weight:700; color:#f0f6fc; }
+  .rev-card .rev-desc { color:var(--muted); font-size:.82em; margin-top:6px; }
+
+  /* SWOT */
+  .swot-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  @media(max-width:768px){ .swot-grid{grid-template-columns:1fr;} }
+  .swot-card { border-radius:10px; padding:18px 20px; }
+  .swot-card h4 { font-size:.9em; margin-bottom:8px; }
+  .swot-card ul { font-size:.84em; margin-left:16px; }
+  .swot-card li { margin:3px 0; }
+  .swot-s { background:rgba(63,185,80,.06); border:1px solid rgba(63,185,80,.15); }
+  .swot-s h4 { color:var(--green); }
+  .swot-w { background:rgba(230,168,23,.06); border:1px solid rgba(230,168,23,.15); }
+  .swot-w h4 { color:var(--orange); }
+  .swot-o { background:rgba(77,166,255,.06); border:1px solid rgba(77,166,255,.15); }
+  .swot-o h4 { color:var(--accent); }
+  .swot-t { background:rgba(224,85,74,.06); border:1px solid rgba(224,85,74,.15); }
+  .swot-t h4 { color:var(--red); }
+
+  /* Callout */
+  .callout { background:rgba(77,166,255,.05); border:1px solid rgba(77,166,255,.2); border-radius:10px; padding:18px 24px; margin:20px 0; font-size:.9em; }
+  .callout .callout-title { color:var(--accent); font-weight:600; margin-bottom:6px; }
+  
+  hr { border:none; border-top:1px solid var(--border); margin:30px 0; }
+  ul,ol { margin:6px 0 6px 20px; }
+  li { margin:3px 0; }
+  .page-break { page-break-before:always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="tagline">STRATEGIC PLATFORM PROPOSAL</div>
+  <h1>东莞未来时代机器人<br>6S店平台建设方案</h1>
+  <p class="subtitle">以实体6S店为锚点，构建东莞首个"展示-租赁-销售-服务-培训-数据"一体化机器人产业服务平台</p>
+  <div class="meta-row">
+    <span><span class="dot"></span> 内部汇报材料</span>
+    <span><span class="dot"></span> 2026年5月</span>
+    <span><span class="dot"></span> 东莞未来时代机器人有限公司</span>
+  </div>
+</div>
+
+<!-- ==================== CONTENT ==================== -->
+<div class="content">
+
+<!-- ====== 一、执行摘要 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>执行摘要</h2>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="big">100亿</div>
+      <div class="label">2026中国RaaS市场规模（元）</div>
+    </div>
+    <div class="stat-card">
+      <div class="big green">70亿</div>
+      <div class="label">擎天租最新估值（元）</div>
+    </div>
+    <div class="stat-card">
+      <div class="big orange">首家</div>
+      <div class="label">东莞机器人6S店</div>
+    </div>
+    <div class="stat-card">
+      <div class="big purple">&lt;6月</div>
+      <div class="label">从方案到试运营</div>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <p><strong>2026年是中国机器人租赁（RaaS）市场从10亿跳涨至100亿的爆发之年。</strong>擎天租以70亿估值验证了这个赛道的成立。但它本质上是一个"线上调度平台"，缺乏线下交付能力——而这恰好是6S店的核心优势。</p>
+    <p style="margin-top:8px;">本方案提出：以东莞首家机器人6S店为实体锚点，构建<strong>"线下6S店 + 线上RaaS平台 + 区域产业服务"三位一体的机器人综合服务平台</strong>。不做擎天租的竞争者，做它在华南的<strong>最强落地节点</strong>——进而升级为独立的区域平台。</p>
+  </div>
+</div>
+
+<!-- ====== 二、市场机会 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>市场机会：为什么是现在</h2>
+  </div>
+
+  <div class="card">
+    <h3>2.1 RaaS赛道爆发验证</h3>
+    <table>
+      <tr><th>指标</th><th>2025年</th><th>2026年（预测）</th><th>增速</th></tr>
+      <tr><td>中国RaaS市场规模</td><td>~10亿元</td><td>突破100亿元</td><td><span class="tag tag-g">10x</span></td></tr>
+      <tr><td>全球RaaS市场规模</td><td>22-59亿美元</td><td>~246亿美元</td><td><span class="tag tag-g">4-11x</span></td></tr>
+      <tr><td>擎天租日均订单</td><td>—</td><td>200+单</td><td><span class="tag tag-b">快速增长</span></td></tr>
+      <tr><td>全国机器人租赁平台数</td><td>1500+新增</td><td>持续涌入</td><td><span class="tag tag-o">竞争加剧</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card card-green">
+    <h3>2.2 擎天租验证了什么、暴露了什么</h3>
+    <p><span class="tag tag-g">已验证</span> <strong>机器人租赁的市场需求真实存在</strong>——常态化场景订单占比62%，说明不是一波流。</p>
+    <p><span class="tag tag-g">已验证</span> <strong>RaaS商业模式跑得通</strong>——按时/按次/按成果付费，客户接受度高。</p>
+    <p><span class="tag tag-o">暴露了</span> <strong>纯线上平台的履约瓶颈</strong>——机器人不是快递，运输、安装、调试、维修需要本地化专业团队。</p>
+    <p><span class="tag tag-o">暴露了</span> <strong>加盟模式质量控制难</strong>——合伙人水平参差，服务标准难以统一。</p>
+  </div>
+
+  <div class="card card-purple">
+    <h3>2.3 东莞的独特窗口</h3>
+    <table>
+      <tr><th>要素</th><th>数据</th><th>对平台的意义</th></tr>
+      <tr><td>制造业企业密度</td><td>规上工业企业1.3万+</td><td>巡检、搬运、安防场景海量</td></tr>
+      <tr><td>产业园区数量</td><td>100+</td><td>可做试点园区，快速复制</td></tr>
+      <tr><td>"机器换人"政策</td><td>省/市两级补贴</td><td>客户采购/租赁成本降低</td></tr>
+      <tr><td>华南机器人产业链</td><td>本体厂商+集成商密集</td><td>供应链成本优势</td></tr>
+      <tr><td>首家6S店先发优势</td><td>区域唯一</td><td>品牌卡位，快速建立认知</td></tr>
+  </table>
+  </div>
+</div>
+
+<!-- ====== 三、平台定位 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>平台定位：三位一体</h2>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="big" style="font-size:1.3em;">🏪</div>
+      <div class="label" style="font-weight:600;color:#f0f6fc;font-size:.9em;">线下6S店</div>
+      <div class="label" style="margin-top:6px;">展示·体验·销售<br>维修·配件·翻新</div>
+    </div>
+    <div class="stat-card">
+      <div class="big" style="font-size:1.3em;">☁️</div>
+      <div class="label" style="font-weight:600;color:#f0f6fc;font-size:.9em;">线上RaaS平台</div>
+      <div class="label" style="margin-top:6px;">租赁·调度·支付<br>客户管理·数据分析</div>
+    </div>
+    <div class="stat-card">
+      <div class="big" style="font-size:1.3em;">🔧</div>
+      <div class="label" style="font-weight:600;color:#f0f6fc;font-size:.9em;">区域产业服务</div>
+      <div class="label" style="margin-top:6px;">培训·咨询·方案<br>场景落地·政策对接</div>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <h3>核心定位声明</h3>
+    <p style="font-size:1.05em;font-weight:600;color:#f0f6fc;">"东莞首家机器人6S店 —— 不只是卖机器人的店，是东莞制造业机器人化的<strong>入口和操作系统</strong>。"</p>
+    <p style="margin-top:8px;color:var(--muted);">不做全国平台（擎天租已占位），做<strong>东莞区域最强</strong>。抢的不是全国市场份额，是<strong>华南产业带的机器人服务入口</strong>。</p>
+  </div>
+
+  <div class="card">
+    <h3>与擎天租的差异化定位</h3>
+    <table>
+      <tr><th>维度</th><th>擎天租</th><th style="color:var(--accent);">6S店平台</th></tr>
+      <tr><td>核心模式</td><td>线上RaaS调度</td><td><strong>线下实体+线上平台</strong></td></tr>
+      <tr><td>服务范围</td><td>全国（文旅为主）</td><td><strong>东莞+辐射华南（工业为主）</strong></td></tr>
+      <tr><td>核心能力</td><td>流量匹配、平台调度</td><td><strong>本地化交付、深度服务</strong></td></tr>
+      <tr><td>客户体验</td><td>线上看→下单→远程调度</td><td><strong>到店体验→试用→购买/租赁→本地售后</strong></td></tr>
+      <tr><td>差异化壁垒</td><td>融资+品牌+供给端绑定</td><td><strong>实体空间+产业关系+场景深耕</strong></td></tr>
+      <tr><td>增长逻辑</td><td>全国规模效应</td><td><strong>区域密度效应</strong></td></tr>
+      <tr><td>关系</td><td>—</td><td><strong>互补 > 竞争。可作为其东莞落地节点</strong></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 四、平台架构 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>平台架构设计</h2>
+  </div>
+
+  <div class="arch-layers">
+    <div class="arch-layer layer-1">
+      <div class="lbl">用户层</div>
+      <div class="desc"><strong>微信小程序 + Web管理后台 + 6S店线下触点</strong> — 制造业客户通过小程序浏览机器人、预约体验、下单租赁/购买；后台管理订单、设备、客户</div>
+    </div>
+    <div class="arch-layer layer-2">
+      <div class="lbl">业务层</div>
+      <div class="desc"><strong>6S服务模块：</strong>展示Show · 销售Sales · 服务Service · 配件Spare parts · 培训School · 数据Smart data<br><strong>RaaS租赁模块：</strong>设备上架 · 智能定价 · 在线下单 · 履约调度 · 售后工单<br><strong>增值服务模块：</strong>场景咨询 · 方案定制 · 以旧换新 · 二手翻新</div>
+    </div>
+    <div class="arch-layer layer-3">
+      <div class="lbl">数据层</div>
+      <div class="desc"><strong>设备数据库</strong>（型号/参数/库存/维保记录）· <strong>客户数据库</strong>（行业/场景/使用偏好/复购）· <strong>订单数据库</strong>（租赁/销售/服务工单）· <strong>场景知识库</strong>（工厂巡检/园区安防/仓储搬运方案）</div>
+    </div>
+    <div class="arch-layer layer-4">
+      <div class="lbl">接入层</div>
+      <div class="desc"><strong>机器人厂商API：</strong>智元/宇树/加速进化等 · <strong>第三方平台：</strong>擎天租/万机易租（作为区域服务节点） · <strong>支付/物流：</strong>微信支付 · <strong>IoT平台：</strong>设备远程监控与运维</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">设计原则</div>
+    <p>轻平台、重服务。线上部分MVP即可（小程序+后台），核心竞争力在线下交付和服务深度。不要一上来就做大平台——那是擎天租的战场。</p>
+  </div>
+</div>
+
+<!-- ====== 五、商业模式 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>商业模式与收入模型</h2>
+  </div>
+
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rev-title">机器人租赁</div>
+      <div class="rev-pct">35%</div>
+      <div class="rev-desc">按日/周/月租赁，客户群覆盖工厂、园区、展会、商场。核心收入来源，规模化后毛利提升</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">机器人销售</div>
+      <div class="rev-pct">30%</div>
+      <div class="rev-desc">本体销售+配件+耗材。6S店展示促成购买决策，"租转购"是独特转化路径</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">售后服务</div>
+      <div class="rev-pct">20%</div>
+      <div class="rev-desc">维保合同、维修工单、翻新服务。高频复购，客户粘性最高</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">培训咨询</div>
+      <div class="rev-pct">10%</div>
+      <div class="rev-desc">企业机器人应用培训、场景方案咨询、政策申报辅导</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">平台服务费</div>
+      <div class="rev-pct">5%</div>
+      <div class="rev-desc">作为擎天租等平台的区域服务节点，收取安装调试、本地运维服务费</div>
+    </div>
+    <div class="rev-card" style="border:1px dashed var(--border); background:transparent;">
+      <div class="rev-title">✨ 远期：数据服务</div>
+      <div class="rev-pct" style="font-size:1em;">增值</div>
+      <div class="rev-desc">积累东莞制造业机器人使用数据后，可提供行业报告、效率对标、供应链金融等数据服务</div>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <h3>商业模式的独特优势</h3>
+    <p><strong>"租转购"转化闭环：</strong>这是纯线上平台做不到的——客户来6S店体验→先租试用→满意后购买，转化路径完整。擎天租只有"租"，没有"体验→转购"的物理空间。</p>
+    <p style="margin-top:6px;"><strong>"翻新+二手"第二曲线：</strong>机器人硬件迭代快，1-2年就出新款。6S店的翻新+二手交易能力是自循环——收了旧机翻新再租/卖，利润率高。</p>
+  </div>
+
+  <div class="card">
+    <h3>第一阶段收入预估（试运营期6个月）</h3>
+    <table>
+      <tr><th>收入项</th><th>月均预估</th><th>说明</th></tr>
+      <tr><td>租赁收入</td><td>15-25万</td><td>首批投入20-30台设备，月租金均8K-1.2万/台，出租率60%</td></tr>
+      <tr><td>销售收入</td><td>10-20万</td><td>月均销售2-3台，客单价5-10万</td></tr>
+      <tr><td>售后服务</td><td>3-5万</td><td>维保合同+单次维修</td></tr>
+      <tr><td>培训咨询</td><td>2-3万</td><td>企业培训、方案咨询</td></tr>
+      <tr><td style="font-weight:600;">月均合计</td><td style="font-weight:600;">30-53万</td><td></td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:.82em;margin-top:8px;">* 以上为保守预估，未计入平台合作分成和大客户集采。实际运营数据将是后续融资的关键依据。</p>
+  </div>
+</div>
+
+<!-- ====== 六、SWOT ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>SWOT 分析</h2>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-card swot-s">
+      <h4>S 优势</h4>
+      <ul>
+        <li>首家6S店：区域品牌独占</li>
+        <li>实体体验：平台做不到的信任建立</li>
+        <li>本地化交付能力：运输/安装/维修闭环</li>
+        <li>东莞产业带资源：工厂+园区客户密度高</li>
+        <li>先发卡位：华南无直接竞品</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-w">
+      <h4>W 劣势</h4>
+      <ul>
+        <li>品牌知名度从零起步</li>
+        <li>初期设备采购资金压力</li>
+        <li>技术团队需招聘组建</li>
+        <li>单店覆盖半径有限（30km）</li>
+        <li>缺乏线上获客能力</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-o">
+      <h4>O 机会</h4>
+      <ul>
+        <li>RaaS市场2026爆发（10x）</li>
+        <li>东莞"机器换人"政策红利</li>
+        <li>擎天租等平台需要区域落地伙伴</li>
+        <li>制造业客户从"观望"到"试用"的拐点</li>
+        <li>翻新/二手市场尚未有人系统化做</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-t">
+      <h4>T 威胁</h4>
+      <ul>
+        <li>擎天租/京东等大平台可能自建线下</li>
+        <li>机器人硬件快速贬值</li>
+        <li>制造业客户预算周期长</li>
+        <li>技术人才竞争激烈</li>
+        <li>区域政策变化风险</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 七、实施路径 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>实施路径与里程碑</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <h4>Phase 0 · 筹备期（1个月）</h4>
+      <p>场地选址装修 · 首批机器人采购（智元/宇树 10-15台） · 团队组建（店长+销售+技术） · 小程序MVP开发 · 企业注册/资质办理</p>
+    </div>
+    <div class="tl-item">
+      <h4>Phase 1 · 试运营（第2-3个月）</h4>
+      <p>6S店开业 · 首批园区试点（选2-3个产业园做巡检/搬运试点） · 小程序上线 · 注册成为擎天租/万机易租区域合伙人 · 积累运营数据和客户反馈</p>
+    </div>
+    <div class="tl-item">
+      <h4>Phase 2 · 跑通模型（第4-6个月）</h4>
+      <p>月租赁订单稳定到30+ · 客户复购/转介绍出现 · 维保服务体系完善 · "租转购"路径验证 · 启动翻新/二手业务 · 收集数据做第一阶段复盘</p>
+    </div>
+    <div class="tl-item">
+      <h4>Phase 3 · 区域扩张（第7-12个月）</h4>
+      <p>评估模型：继续做区域合伙 or 自建平台 · 若自建，开放小程序面向全东莞企业 · 增加机器人品类（工业+服务+特种） · 拓展培训/咨询业务 · 启动A轮融资</p>
+    </div>
+    <div class="tl-item">
+      <h4>Phase 4 · 平台化（第13-24个月）</h4>
+      <p>平台正式开放 · 多店扩张（东莞2-3店） · 数据服务产品化 · 考虑深圳/广州设点 · B轮融资</p>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>关键决策节点</h3>
+    <p><strong>第6个月：</strong>基于半年运营数据，决定"路线A（区域合伙人）"还是"路线B（自建平台）"。决策依据：月租赁订单量、客户复购率、"租转购"转化率、单均履约成本。</p>
+  </div>
+</div>
+
+<!-- ====== 八、竞争策略 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>竞争策略</h2>
+  </div>
+
+  <div class="card card-purple">
+    <h3>核心策略：不打全国，打密度</h3>
+    <p>擎天租要的是<strong>全国最大</strong>，我们要的是<strong>东莞最深</strong>。在一个30km半径内，做到任何企业想用机器人都第一个想到6S店。</p>
+  </div>
+
+  <div class="card">
+    <h3>四层护城河</h3>
+    <table>
+      <tr><th>护城河</th><th>内容</th><th>可复制性</th></tr>
+      <tr><td><strong>物理空间</strong></td><td>6S实体店，展示+体验+售后一体</td><td><span class="tag tag-g">低</span> 选址+装修+设备投入大</td></tr>
+      <tr><td><strong>产业关系</strong></td><td>东莞制造业园区/协会/政府关系</td><td><span class="tag tag-g">低</span> 需要时间积累</td></tr>
+      <tr><td><strong>场景知识</strong></td><td>工厂巡检/搬运/安防的落地Know-how</td><td><span class="tag tag-o">中</span> 可追赶但有先发优势</td></tr>
+      <tr><td><strong>客户信任</strong></td><td>制造业客户"看过摸过用过"建立的信任</td><td><span class="tag tag-g">低</span> 纯线上平台无法替代</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-orange">
+    <h3>应对大平台竞争</h3>
+    <p>擎天租或京东如果自建东莞线下，我们不是没有筹码：</p>
+    <ul>
+      <li><strong>先发优势：</strong>第一家6S店已经占了位置和客户关系</li>
+      <li><strong>本地化深度：</strong>大平台做不了"每周上门巡检""半夜紧急维修"</li>
+      <li><strong>灵活度：</strong>大平台要标准化，我们可以为单个工厂定制方案</li>
+      <li><strong>合作姿态：</strong>与其被碾压，不如主动成为他们的指定服务商</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====== 九、风险与对策 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2>风险与对策</h2>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>风险</th><th>等级</th><th>对策</th></tr>
+      <tr>
+        <td><strong>设备贬值</strong></td>
+        <td><span class="tag tag-r">高</span></td>
+        <td>以租为主、以售为辅；采购时签回购条款；建立翻新/二手能力对冲；首批控制采购量</td>
+      </tr>
+      <tr>
+        <td><strong>订单密度不足</strong></td>
+        <td><span class="tag tag-o">中高</span></td>
+        <td>初期选园区做密集渗透而非广撒网；与擎天租合作接平台订单补充；政府项目（园区/学校）保底</td>
+      </tr>
+      <tr>
+        <td><strong>技术人才短缺</strong></td>
+        <td><span class="tag tag-o">中</span></td>
+        <td>与东莞本地职校合作定向培养；从设备厂商借调技术支持初期；核心岗位用股权激励招人</td>
+      </tr>
+      <tr>
+        <td><strong>客户决策周期长</strong></td>
+        <td><span class="tag tag-o">中</span></td>
+        <td>设计"免费试用一周"降低决策门槛；做园区标杆案例让客户看到同行效果；按成果付费降低风险</td>
+      </tr>
+      <tr>
+        <td><strong>安全事故风险</strong></td>
+        <td><span class="tag tag-o">中</span></td>
+        <td>购买机器人责任险（参考擎天租+人保模式）；制定安全操作SOP；合同中明确责任边界</td>
+      </tr>
+      <tr>
+        <td><strong>大平台挤压</strong></td>
+        <td><span class="tag tag-o">中</span></td>
+        <td>早期以合作为主（区域合伙人），积累客户后视情况独立；做差异化场景（工业深度）而非正面竞争</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 十、团队配置 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>初期团队配置</h2>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>角色</th><th>人数</th><th>核心能力要求</th></tr>
+      <tr><td>总经理/店长</td><td>1</td><td>制造业或机器人行业背景，懂产业客户需求，有BD能力</td></tr>
+      <tr><td>销售/BD</td><td>2</td><td>制造业客户开拓，熟悉东莞产业园区，能跑工厂</td></tr>
+      <tr><td>技术工程师</td><td>2</td><td>机器人调试、安装、维修，机电/自动化背景</td></tr>
+      <tr><td>平台运营</td><td>1</td><td>小程序管理、线上获客、订单管理、数据分析</td></tr>
+      <tr><td>培训/方案顾问</td><td>1</td><td>企业培训授课、场景方案输出，熟悉工业场景</td></tr>
+      <tr><td style="font-weight:600;">合计</td><td style="font-weight:600;">7人</td><td>试运营阶段配置，后续按需扩展</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 十一、下一步行动 ====== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2>下一步行动（立即启动）</h2>
+  </div>
+
+  <div class="card card-accent">
+    <ol>
+      <li><strong>本周：</strong>确认场地选址（优先东莞南城/松山湖产业园周边），启动租赁/购买谈判</li>
+      <li><strong>本周：</strong>联系智元机器人/宇树科技，洽谈首批设备采购及回购条款</li>
+      <li><strong>两周内：</strong>注册公司，确定品牌名（建议：未来时代机器人6S中心 / 东莞智造6S店）</li>
+      <li><strong>两周内：</strong>小程序开发启动（MVP：设备展示+在线预约+租赁下单）</li>
+      <li><strong>一个月内：</strong>完成装修、首批设备到位、团队核心到岗</li>
+      <li><strong>一个月内：</strong>注册成为擎天租/万机易租东莞区域服务商</li>
+      <li><strong>六周后：</strong>试营业——邀请产业园区/制造业协会/媒体参观</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">一张图说清楚</div>
+    <p><strong>6S店 = 展示橱窗 + 租赁入口 + 服务基地 + 培训教室 + 数据大脑</strong></p>
+    <p>它不是一家店，是东莞制造业机器人化的操作系统。中国RaaS市场正在从10亿跳到100亿，<strong>擎天租拿了全国第一张牌，东莞第一张牌还没人拿。</strong></p>
+  </div>
+</div>
+
+<hr>
+<p style="color:var(--muted);font-size:.8em;text-align:center;">
+  东莞未来时代机器人有限公司 · 内部材料 · 2026年5月<br>
+  数据来源：擎天租官方披露、智元机器人公告、科创板日报、36氪、投资界等。交叉验证3轮。
+</p>
+
+</div>
+</body>
+</html>

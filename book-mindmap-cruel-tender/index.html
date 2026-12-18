@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《这世界既残酷也温柔》思维导图拆解</title>
+  <style>
+    :root{
+      --bg:#f7f3ea;--paper:#fffaf1;--ink:#221b15;--muted:#72675c;--line:#cdbb9d;
+      --red:#9e3b2f;--orange:#c8752a;--green:#4b7b5f;--blue:#3c637d;--purple:#70577d;--gold:#b28a32;
+      --shadow:0 20px 60px rgba(64,43,19,.12);--radius:22px;
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 25% 12%,#fff8e8 0 18%,transparent 40%),linear-gradient(135deg,#f7f3ea,#eee1ca);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;}
+    .page{max-width:1440px;margin:auto;padding:34px 28px 56px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}.eyebrow{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:13px}.hero h1{margin:8px 0 8px;font-size:clamp(32px,5vw,64px);line-height:1.03;letter-spacing:-.04em}.meta{color:var(--muted);max-width:760px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #d8c7a6;background:#fff8e8;color:#48372a;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}.btn:hover{background:#fff0cf}.notice{margin:18px 0 28px;padding:14px 18px;border:1px dashed #c7a66d;border-radius:16px;background:rgba(255,248,232,.7);color:#5a4b39}.map-shell{position:relative;overflow:auto;padding:42px;background:rgba(255,250,241,.72);border:1px solid rgba(205,187,157,.7);border-radius:30px;box-shadow:var(--shadow)}.mindmap{position:relative;min-width:1220px;display:grid;grid-template-columns:1fr 280px 1fr;gap:44px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.center{position:relative;z-index:2;padding:30px 26px;border-radius:34px;background:linear-gradient(145deg,#2b211a,#5c312a);color:#fff;box-shadow:0 28px 70px rgba(74,38,28,.28);text-align:center;border:1px solid rgba(255,255,255,.22)}.center .book{font-size:26px;font-weight:900;line-height:1.16}.center .author{margin-top:12px;color:#ecdcc7}.center .thesis{margin-top:18px;padding:14px;border-radius:18px;background:rgba(255,255,255,.12);font-size:15px}.branch{position:relative;border-radius:var(--radius);padding:18px 18px 16px;background:var(--paper);border:1px solid #e0cfb2;box-shadow:0 12px 28px rgba(68,46,20,.08)}.branch:before{content:"";position:absolute;top:50%;width:44px;border-top:2px solid var(--line)}.left .branch:before{right:-44px}.right .branch:before{left:-44px}.branch h2{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:8px}.tag{display:inline-flex;width:12px;height:12px;border-radius:999px;background:var(--color)}.argument{font-weight:800;color:#3b2a1e;margin-bottom:8px}.content{color:#4f463d;font-size:14px}.content ul{margin:8px 0 0 18px;padding:0}.content li{margin:5px 0}.quote{margin-top:10px;padding:10px 12px;border-radius:14px;background:#f4ead7;color:#6a4d28;font-size:13px}.critical{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fffaf1;border:1px solid #dfcdb0;border-radius:20px;padding:18px;box-shadow:0 10px 25px rgba(68,46,20,.07)}.card h3{margin:0 0 8px;color:#3b2a1e}.card p{margin:0;color:#5f554b}.footer{margin-top:24px;color:#71675d;font-size:13px}.collapsed .content,.collapsed .quote{display:none}@media print{body{background:#fff}.toolbar{display:none}.map-shell{box-shadow:none;overflow:visible}.mindmap{transform:scale(.74);transform-origin:top left}.critical{page-break-before:always}}@media (max-width:860px){.hero{display:block}.map-shell{padding:20px}.critical{grid-template-columns:1fr}.mindmap{min-width:920px;grid-template-columns:1fr 230px 1fr;gap:30px}.center .book{font-size:21px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">BOOK MIND MAP / 公开资料结构化拆解</div>
+        <h1>《这世界既残酷也温柔》<br>论点与重要内容</h1>
+        <div class="meta">作者：孙宇晨｜出版社：九州出版社｜出版时间：2017 年 3 月。</div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="toggleAll(false)">展开全部</button>
+        <button class="btn" onclick="toggleAll(true)">收起说明</button>
+        <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </section>
+
+    <div class="notice">边界说明：本图基于公开书目信息、公开目录线索和可核对的内容介绍整理，不等同于逐章全文精读。为了避免误并入其他作品，未把李笑来《我在财富自由的路上等你》当作本书章节。</div>
+
+    <section class="map-shell">
+      <div class="mindmap" id="mindmap">
+        <div class="col left">
+          <article class="branch" style="--color:var(--red)">
+            <h2><span class="tag"></span>1. 时代判断：残酷，也温柔</h2>
+            <div class="argument">论点：互联网时代同时放大竞争和机会——淘汰更快，但普通人获得上升通道的成本也更低。</div>
+            <div class="content"><ul><li>“残酷”指竞争密度高、信息透明、路径依赖被打破，年轻人很难只靠稳定路径获得安全感。</li><li>“温柔”指平台、连接、资本和信息让个体有机会绕开传统门槛。</li><li>作者把个人奋斗放在时代红利里解释：选择比资历更重要，速度比完美更重要。</li></ul></div>
+            <div class="quote">关键词：互联网红利、阶层流动、年轻人的窗口期。</div>
+          </article>
+          <article class="branch" style="--color:var(--orange)">
+            <h2><span class="tag"></span>2. 主动选择，才能接近梦想</h2>
+            <div class="argument">论点：青春不是等待安排，而是主动离开默认选项，去承担选择的后果。</div>
+            <div class="content"><ul><li>公开目录线索包括“不叛逆，就不曾拥有青春”“我为什么从不找一份稳定的工作”“与这个世界的父母谈谈”等。</li><li>作者鼓励年轻人用自我选择替代被动顺从：城市、职业、生活方式都要为长期目标服务。</li><li>和父母/社会期待的冲突，被放进“独立人格形成”的框架里解释。</li></ul></div>
+            <div class="quote">重要内容：稳定不是错，但如果稳定让人停止成长，就会变成温柔的陷阱。</div>
+          </article>
+          <article class="branch" style="--color:var(--gold)">
+            <h2><span class="tag"></span>3. 做从未来看正确的事</h2>
+            <div class="argument">论点：判断一件事，不只看眼前收益，要看它在未来趋势里是否站得住。</div>
+            <div class="content"><ul><li>创业、留学、社交、投资等选择被放在“未来视角”里评估。</li><li>作者强调“先判断大方向，再把自己押进去”：方向错，努力越多越贵；方向对，早期波动可忍。</li><li>这套方法也带有强烈个人 IP 色彩：把个人经历包装成可复制的成长范式。</li></ul></div>
+            <div class="quote">关键词：趋势判断、长期主义、未来倒推当下。</div>
+          </article>
+        </div>
+
+        <div class="center">
+          <div class="book">这世界既残酷<br>也温柔</div>
+          <div class="author">孙宇晨早期成长 / 创业 / 财富观表达</div>
+          <div class="thesis">核心主张：年轻人要在剧烈变化的时代主动选择、快速行动、押注趋势，用叛逆、社交、执行和财富意识争取个人上升。</div>
+        </div>
+
+        <div class="col right">
+          <article class="branch" style="--color:var(--green)">
+            <h2><span class="tag"></span>4. All in 一个波澜壮阔的事业</h2>
+            <div class="argument">论点：真正的机会不是“试试看”，而是需要高强度投入，把注意力集中到一个足够大的赛道。</div>
+            <div class="content"><ul><li>“All in”强调资源、时间、声誉的集中投入，反对浅尝辄止。</li><li>作者把创业视为年轻人放大自我价值的方式：不是先等条件成熟，而是在行动中争取条件。</li><li>重要风险：All in 容易被误读成赌博式冲动，真正前提应是对赛道、团队和现金流的判断。</li></ul></div>
+            <div class="quote">关键词：事业感、执行力、赛道选择、风险承受。</div>
+          </article>
+          <article class="branch" style="--color:var(--blue)">
+            <h2><span class="tag"></span>5. “90 后”新文明宣言</h2>
+            <div class="argument">论点：一代人的价值观会重写生活排序，年轻人不必完全继承上一代的安全感模型。</div>
+            <div class="content"><ul><li>书中常被讨论的观点包括：年轻人应优先投资自己，而不是过早被房、车、婚姻等重资产绑定。</li><li>作者把“叛逆”解释为创造力和独立性的开始，而不是单纯反抗。</li><li>这部分最容易引发争议：它鼓励解绑传统，也可能低估普通人的风险承受差异。</li></ul></div>
+            <div class="quote">重要内容：人生排序不是标准答案，资源要先投向能提升自由度的地方。</div>
+          </article>
+          <article class="branch" style="--color:var(--purple)">
+            <h2><span class="tag"></span>6. 财富意识与规则感</h2>
+            <div class="argument">论点：财富自由不是单纯“多挣钱”，而是理解资产、规则、机会和杠杆的关系。</div>
+            <div class="content"><ul><li>作者强调财富观、社交能力、规则利用和个人品牌的重要性。</li><li>他的表达带有明显创业成功学色彩：把财富看作个人选择、认知和执行的综合结果。</li><li>读这部分要区分“启发性原则”和“可复制方法”：个人经历不等于通用公式。</li></ul></div>
+            <div class="quote">关键词：资产配置、个人品牌、社交资本、杠杆。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="critical">
+      <div class="card"><h3>可以吸收的部分</h3><p>主动选择、趋势意识、执行力、把资源投向自我成长，这些对年轻人的确有启发。</p></div>
+      <div class="card"><h3>需要警惕的部分</h3><p>书中不少观点带有强个人经历和成功学表达，容易把幸存者经验包装成普遍规律。</p></div>
+      <div class="card"><h3>更稳的读法</h3><p>把它当作观察孙宇晨早期个人 IP、创业叙事和财富观的样本，而不是照单全收的人生手册。</p></div>
+    </section>
+
+    <div class="footer">生成时间：2026-06-05｜整理方式：公开资料交叉核对 + 主题结构化拆解。</div>
+  </main>
+  <script>
+    function toggleAll(collapse){document.querySelectorAll('.branch').forEach(b=>b.classList.toggle('collapsed', collapse));}
+    document.querySelectorAll('.branch h2').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('collapsed')));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网宇集团古田会议 — 完整纪要（上午+下午）</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --text-sec: #4a5568;
+    --text-muted: #9ca3af;
+    --navy: #0f2744;
+    --navy-light: #1e3a5f;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --gold: #d4a017;
+    --gold-light: #fef9e7;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --orange: #d97706;
+    --orange-light: #fffbeb;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 28px 80px; }
+
+  /* ===== HERO HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1a4a7a 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(212,160,23,0.15);
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 14px;
+    position: relative;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.7); }
+  .hero-meta .icon {
+    width: 20px; height: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+
+  /* ===== VERDICT ===== */
+  .verdict {
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+  .verdict::before {
+    content: '核心结论';
+    position: absolute; top: -12px; left: 24px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 14px;
+    border-radius: 6px;
+  }
+  .verdict h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  .verdict p {
+    font-size: 14px;
+    color: var(--text-sec);
+    margin-top: 12px;
+  }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 36px; }
+  .section-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-head::before {
+    content: '';
+    width: 5px; height: 24px;
+    background: var(--accent);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  /* ===== THREE WORDS (董事长) ===== */
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .word-card {
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid;
+  }
+  .word-card:nth-child(1) { background: var(--accent-light); border-color: #bfdbfe; }
+  .word-card:nth-child(2) { background: var(--green-light); border-color: #a7f3d0; }
+  .word-card:nth-child(3) { background: var(--gold-light); border-color: #fde68a; }
+  .word-char {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .word-card:nth-child(1) .word-char { color: var(--accent); }
+  .word-card:nth-child(2) .word-char { color: var(--green); }
+  .word-card:nth-child(3) .word-char { color: var(--gold); }
+  .word-desc {
+    font-size: 13px;
+    color: var(--text-sec);
+    line-height: 1.6;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--gold));
+    border-radius: 1px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: -28px; top: 24px;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-year {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .tl-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tl-content {
+    font-size: 13px;
+    color: var(--text-sec);
+    line-height: 1.8;
+  }
+  .tl-content ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tl-content li {
+    padding: 2px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .tl-content li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== PRODUCT LINES ===== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .product-item {
+    border-radius: var(--radius);
+    padding: 20px 14px;
+    text-align: center;
+    border: 1px solid;
+    transition: transform 0.2s;
+  }
+  .product-item:hover { transform: translateY(-2px); }
+  .product-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .product-sub {
+    font-size: 11px;
+    color: var(--text-sec);
+    line-height: 1.5;
+  }
+  .p-cloud { background: #f0f9ff; border-color: #bae6fd; }
+  .p-cloud .product-name { color: #0284c7; }
+  .p-net { background: #f0fdf4; border-color: #bbf7d0; }
+  .p-net .product-name { color: #16a34a; }
+  .p-compute { background: #fef3c7; border-color: #fde68a; }
+  .p-compute .product-name { color: #d97706; }
+  .p-ai { background: #f5f3ff; border-color: #ddd6fe; }
+  .p-ai .product-name { color: #7c3aed; }
+  .p-security { background: #fef2f2; border-color: #fecaca; }
+  .p-security .product-name { color: #dc2626; }
+
+  /* ===== DATA TABLE ===== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* ===== ORG CHART ===== */
+  .org-tree {
+    font-size: 13px;
+  }
+  .org-role {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .org-role:last-child { border-bottom: none; }
+  .org-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .badge-ceo { background: var(--gold-light); color: var(--gold); border: 1px solid #fde68a; }
+  .badge-svp { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
+  .badge-cto { background: var(--accent-light); color: var(--accent); border: 1px solid #bfdbfe; }
+  .badge-vp { background: var(--green-light); color: var(--green); border: 1px solid #a7f3d0; }
+  .org-name { font-weight: 700; min-width: 60px; }
+  .org-desc { color: var(--text-sec); }
+
+  /* ===== INNOVATION FUND ===== */
+  .fund-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .fund-item {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #f0f1f3;
+  }
+  .fund-value {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .fund-value small { font-size: 13px; font-weight: 400; }
+  .fund-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ===== CLIENTS ===== */
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .client-item {
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid;
+  }
+  .client-item:nth-child(1) { background: #fef3c7; border-color: #fde68a; }
+  .client-item:nth-child(2) { background: #dbeafe; border-color: #bfdbfe; }
+  .client-item:nth-child(3) { background: #e0e7ff; border-color: #c7d2fe; }
+  .client-item:nth-child(4) { background: #d1fae5; border-color: #a7f3d0; }
+  .client-letter {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .client-item:nth-child(1) .client-letter { color: #d97706; }
+  .client-item:nth-child(2) .client-letter { color: #2563eb; }
+  .client-item:nth-child(3) .client-letter { color: #4f46e5; }
+  .client-item:nth-child(4) .client-letter { color: #059669; }
+  .client-name { font-size: 13px; font-weight: 600; }
+  .client-desc { font-size: 11px; color: var(--text-sec); margin-top: 2px; }
+
+  /* ===== CASES ===== */
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .case-card {
+    border-radius: var(--radius);
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .case-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .case-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .case-card p {
+    font-size: 12px;
+    color: var(--text-sec);
+    line-height: 1.7;
+  }
+
+  /* ===== ACTION ITEMS ===== */
+  .action-list { list-style: none; }
+  .action-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .action-item:last-child { border-bottom: none; }
+  .action-num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    background: var(--accent-light);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .action-text { flex: 1; }
+  .action-title { font-size: 14px; font-weight: 600; }
+  .action-detail { font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+
+  /* ===== QUOTES ===== */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .quote-card {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: var(--accent-light);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px 60px; }
+    .hero { padding: 32px 24px; }
+    .hero h1 { font-size: 24px; }
+    .words-grid, .product-grid { grid-template-columns: 1fr 1fr; }
+    .fund-grid, .client-grid { grid-template-columns: 1fr 1fr; }
+    .case-grid, .quote-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .card, .hero, .verdict, .tl-item, .case-card { box-shadow: none; break-inside: avoid; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">古田出发 · 星火燎原</div>
+    <h1>网宇集团 <span>新五年</span> 战略启动会</h1>
+    <div class="hero-sub">共识战略愿景 · 发布组织架构 · 产品蓝图规划 · 创新基金启动 · 落地研讨</div>
+    <div class="hero-meta">
+      <span><span class="icon">📅</span> 2026年3月25日（全天）</span>
+      <span><span class="icon">📍</span> 古田</span>
+      <span><span class="icon">🎤</span> 上午：战略宣贯 / 下午：落地研讨</span>
+      <span><span class="icon">📝</span> 录音转写 · 55,094字 · 1,862段</span>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict">
+    <h2>古田出发，星火燎原——以"学习、包容、共创再创"为精神共识，围绕"云网算智安"五条产品线，构建集团虚拟化+子公司独立运作+中台赋能体系，2026-2027为关键建设期，3-5年内实现新的资本主体上市。</h2>
+    <p>本次会议为网宇集团新五年计划开局启动会，地点选在古田，寓意深远。董事长王总提出集团战略定位为"全球领先的数字基建与AI驱动解决方案提供商"，现场完成副总裁薪酬激励方案签约，宣布成立2000万创新基金，并发布七项立即行动项。</p>
+  </div>
+
+  <!-- 董事长三个关键词 -->
+  <div class="section">
+    <div class="section-head"><h2>董事长致辞 · 三个关键词</h2></div>
+    <div class="words-grid">
+      <div class="word-card">
+        <div class="word-char">学习</div>
+        <div class="word-desc">AI时代行业变化太快，必须保持学习心态，应对未来不确定的环境</div>
+      </div>
+      <div class="word-card">
+        <div class="word-char">包容</div>
+        <div class="word-desc">新团队需要包容心，但包容不代表没有要求——可以犯错，但不能没标准</div>
+      </div>
+      <div class="word-card">
+        <div class="word-char">共创再创</div>
+        <div class="word-desc">鼓足当年五年的激情，在未来五年再创一份辉煌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 战略定位 -->
+  <div class="section">
+    <div class="section-head"><h2>战略定位与愿景</h2></div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>维度</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>愿景</strong></td><td>成为全球领先的数字基建与AI驱动解决方案提供商</td></tr>
+          <tr><td><strong>使命</strong></td><td>为智联美好生活而奋斗</td></tr>
+          <tr><td><strong>价值观</strong></td><td>客户至上 · 开放协同 · 连接共生 · 务实创新</td></tr>
+          <tr><td><strong>产品框架</strong></td><td>云 · 网 · 算 · 智 · 安 五线一体</td></tr>
+          <tr><td><strong>终极目标</strong></td><td>3-5年内重新搞一个上市公司（新的资本主体）</td></tr>
+          <tr><td><strong>2026预算</strong></td><td>约 3000万~3500万（不含金融数据中心）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 五条产品线 -->
+  <div class="section">
+    <div class="section-head"><h2>五条产品线 · 云网算智安</h2></div>
+    <div class="product-grid">
+      <div class="product-item p-cloud">
+        <div class="product-icon">☁️</div>
+        <div class="product-name">云</div>
+        <div class="product-sub">云电脑<br>云电竞<br>云设计<br>海外边缘云</div>
+      </div>
+      <div class="product-item p-net">
+        <div class="product-icon">🌐</div>
+        <div class="product-name">网</div>
+        <div class="product-sub">SD-WAN<br>SD-One CPE<br>海外加速<br>专线组网</div>
+      </div>
+      <div class="product-item p-compute">
+        <div class="product-icon">⚡</div>
+        <div class="product-name">算</div>
+        <div class="product-sub">算力平台<br>Token聚合<br>AI算力托管<br>数据中心</div>
+      </div>
+      <div class="product-item p-ai">
+        <div class="product-icon">🧠</div>
+        <div class="product-name">智</div>
+        <div class="product-sub">AI智能体<br>数字员工<br>行业AI方案<br>AI教室</div>
+      </div>
+      <div class="product-item p-security">
+        <div class="product-icon">🛡️</div>
+        <div class="product-name">安</div>
+        <div class="product-sub">合规安全<br>商业安全<br>数据安全<br>安全运营</div>
+      </div>
+    </div>
+    <div class="card" style="font-size:13px;color:var(--text-sec)">
+      <strong>核心产品案例：佐云智盒（SD-One CPE）</strong> —— 网络+AI+私有化+成本优势的融合产品。解决客户访问海外AI网站的合规问题，内置AI算力（配好token和Skill），数据全部存在本地CPE保障隐私，一次性硬件+包月服务模式，已获运营商和客户初步认可。
+    </div>
+  </div>
+
+  <!-- 五年规划 -->
+  <div class="section">
+    <div class="section-head"><h2>五年规划路径（2026-2030）</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2026 —— 组织建设年</div>
+        <div class="tl-title">搭台子 · 建中台 · 验证新兴板块</div>
+        <div class="tl-content">
+          <ul>
+            <li>集团虚拟化完成，各子公司独立运作+集团赋能架构搭建</li>
+            <li>完成左耘等公司与集团的股权合并</li>
+            <li>华东、华南销售组织建设完成</li>
+            <li>产品支撑中台成立（上半年试运行，下半年正式组建）</li>
+            <li>新兴板块验证：云电竞（已投2000万建凤岗金融数据中心，未建完已售罄）、电子版收购等</li>
+            <li>内控建设启动（资本化路径已于2025年底确定）</li>
+            <li>创新基金开始运作</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2027 —— 协同规模年</div>
+        <div class="tl-title">跨团队协同 · 规模化收入 · 第二增长曲线</div>
+        <div class="tl-content">
+          <ul>
+            <li>华东华南销售组织成熟，规模收入覆盖团队成本</li>
+            <li>产品支撑中台运转成熟</li>
+            <li>算力+网络+安全三角闭环切入云电竞/云设计/云游戏/工业互联网场景</li>
+            <li>创新基金孵化项目初见成效</li>
+            <li>运营商生态全面打通</li>
+            <li>客户资源交叉销售，从单产品到多产品组合+持续复购</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2028 —— 资本冲刺年</div>
+        <div class="tl-title">IPO第一点 · 符合上市监管 · 股权激励</div>
+        <div class="tl-content">
+          <ul>
+            <li>符合上市监管要求的治理结构</li>
+            <li>完善中长期股权激励计划</li>
+            <li>从资源提供型公司全面转型为数字基建驱动解决方案提供商</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2029-2030 —— 展望期</div>
+        <div class="tl-title">股份改造 · 辅导上市 · 实现资本主体目标</div>
+        <div class="tl-content">
+          <ul>
+            <li>完成股份改造和上市辅导</li>
+            <li>实现新的资本主体上市的终极目标</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 组织架构 -->
+  <div class="section">
+    <div class="section-head"><h2>集团组织架构</h2></div>
+    <div class="card">
+      <div class="org-tree">
+        <div class="org-role">
+          <span class="org-badge badge-ceo">董事长兼CEO</span>
+          <span class="org-name">王总</span>
+          <span class="org-desc">战略规划、决策管理、资本化</span>
+        </div>
+        <div class="org-role">
+          <span class="org-badge badge-svp">高级副总裁</span>
+          <span class="org-name">Lisa</span>
+          <span class="org-desc">人力行政、财务、法务化合规</span>
+        </div>
+        <div class="org-role">
+          <span class="org-badge badge-svp">政委</span>
+          <span class="org-name">Jason</span>
+          <span class="org-desc">企业文化建设、组织发展、内部治理</span>
+        </div>
+        <div class="org-role">
+          <span class="org-badge badge-cto">COO</span>
+          <span class="org-name">YOYO</span>
+          <span class="org-desc">产品线管理、日常运营、业务落地统筹</span>
+        </div>
+        <div class="org-role">
+          <span class="org-badge badge-cto">CTO</span>
+          <span class="org-name">林金良</span>
+          <span class="org-desc">集团技术战略、组织战略与技术管理</span>
+        </div>
+        <div class="org-role">
+          <span class="org-badge badge-vp">集团副总裁</span>
+          <span class="org-name">金良/超/银/可军/白 等</span>
+          <span class="org-desc">协助各项具体管理工作，兼子公司负责人</span>
+        </div>
+      </div>
+      <div style="margin-top:16px; font-size:13px; color:var(--text-sec)">
+        <strong>专业委员会：</strong>董事会（4人，董事长双票制）· 战略委员会 · 人力薪酬委员会 · 创新委员会<br>
+        <strong>职能中心：</strong>人力行政中心 · 财务中心 · 产品中心（2026年虚拟化，下半年正式组建）· 华东/华南销售组织
+      </div>
+    </div>
+  </div>
+
+  <!-- 创新基金 -->
+  <div class="section">
+    <div class="section-head"><h2>集团创新基金</h2></div>
+    <div class="fund-grid">
+      <div class="fund-item">
+        <div class="fund-value">2000<small>万</small></div>
+        <div class="fund-label">2026-2028总规模</div>
+      </div>
+      <div class="fund-item">
+        <div class="fund-value">500<small>万</small></div>
+        <div class="fund-label">单项目上限</div>
+      </div>
+      <div class="fund-item">
+        <div class="fund-value">20-50<small>%</small></div>
+        <div class="fund-label">利润回补比例</div>
+      </div>
+      <div class="fund-item">
+        <div class="fund-value">100<small>%</small></div>
+        <div class="fund-label">回笼后归属团队</div>
+      </div>
+    </div>
+    <div class="card" style="font-size:13px;color:var(--text-sec)">
+      <strong>核心原则：</strong>独立核算不影响现有绩效 · 允许失败的容错机制 · 必须围绕集团五大产品方向<br>
+      <strong>适用范围：</strong>集团所有部门、员工、公司 · 项目分类：产品创新 / 解决方案创新 / 管理类创新<br>
+      <strong>利润回补：</strong>项目收支平衡后，利润的20%-50%回补基金直至投资额回笼，之后100%归团队
+    </div>
+  </div>
+
+  <!-- 客户策略 -->
+  <div class="section">
+    <div class="section-head"><h2>客户策略 · IBTC四类客户群</h2></div>
+    <div class="client-grid">
+      <div class="client-item">
+        <div class="client-letter">I</div>
+        <div class="client-name">互联网大厂</div>
+        <div class="client-desc">生态合作 · 互为客户+供应商</div>
+      </div>
+      <div class="client-item">
+        <div class="client-letter">B</div>
+        <div class="client-name">行业企业客户</div>
+        <div class="client-desc">一户一案 · 三级客户策略</div>
+      </div>
+      <div class="client-item">
+        <div class="client-letter">T</div>
+        <div class="client-name">运营商</div>
+        <div class="client-desc">资源融合 · 共拓市场</div>
+      </div>
+      <div class="client-item">
+        <div class="client-letter">C</div>
+        <div class="client-name">政府/公众客户</div>
+        <div class="client-desc">公众公司必做方向</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <table class="data-table">
+        <thead><tr><th>客户层级</th><th>策略</th><th>目标</th></tr></thead>
+        <tbody>
+          <tr><td><strong>重点客户</strong></td><td>一户一案深度定制，摸清组织架构、决策链、痛点</td><td>投入做标杆</td></tr>
+          <tr><td><strong>核心客户</strong></td><td>陪跑成长型，愿意提供真实需求和测试场景</td><td>养成行业方案</td></tr>
+          <tr><td><strong>基准客户</strong></td><td>标品弹药、模板化流程化，快速覆盖</td><td>跑规模</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 标杆案例 -->
+  <div class="section">
+    <div class="section-head"><h2>标杆案例</h2></div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-tag" style="background:#fef3c7;color:#92400e">文化产业</div>
+        <h4>院线发行平台</h4>
+        <p>原痛点：物理硬盘分发，效率低、管理不透明。方案：双线加密传输（北京-东莞专线保障版权）+ 动态感知监管平台（影片分发全程可视）+ 安全加密算法。用到集团云网算智安全套能力。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag" style="background:#ecfdf5;color:#065f46">能源行业</div>
+        <h4>连锁加油站/充电站</h4>
+        <p>多站点、偏远位置。方案：有线/无线快速接入 + 视觉AI引擎（车牌识别、火警预警、违规行为分析）+ 统一管控平台 + 深度网络安全架构，契合能源行业合规监管。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag" style="background:#eff6ff;color:#1e40af">教育行业</div>
+        <h4>高校科研教学一体化</h4>
+        <p>海外资源访问受限（AI工具、论文数据库）。方案：SD-One专线级加速 + 算力平台与高校共建（闲置算力互通）+ AI教室一体机（拍照+算法+应用全链路）。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag" style="background:#f5f3ff;color:#5b21b6">跨境电商</div>
+        <h4>跨境电商全链路解决方案</h4>
+        <p>需固定干净IP（AWS/TikTok合规）、多国报关访问、AI模特拍摄+商品图生成+自动多平台发布+2分钟短视频制作。海外边缘云节点+数字员工提效。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 运营商策略 -->
+  <div class="section">
+    <div class="section-head"><h2>运营商与生态合作策略</h2></div>
+    <div class="card" style="font-size:13px;color:var(--text-sec);line-height:2">
+      <strong>运营商定位：</strong>既非对抗，而是合力共赢。提供区域性智算中心建设（解决收入和自建需求）、左耘业务深度合作、安全产品整合（运营商帮卖）→ 成为运营商后向生态伙伴。<br>
+      <strong>互联网大厂：</strong>互为客户+供应商。向大厂供国内云/海外云/边缘云，从大厂买算力资源填充托管产品，共建Token聚合平台 → 做大厂和运营商之间的纽带和桥梁。<br>
+      <strong>核心敲门砖：</strong>不能只从运营商拿资源，要先给他们做事情（如区域性智算中心建设），建立互信后再深度合作。
+    </div>
+  </div>
+
+  <!-- 古田七件事 -->
+  <div class="section">
+    <div class="section-head"><h2>古田出发 · 七件立即行动项</h2></div>
+    <div class="card">
+      <ul class="action-list">
+        <li class="action-item">
+          <div class="action-num">1</div>
+          <div class="action-text">
+            <div class="action-title">新官网上线</div>
+            <div class="action-detail">www.网宇.com 已正式上线</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">2</div>
+          <div class="action-text">
+            <div class="action-title">标准客户PPT</div>
+            <div class="action-detail">通用版集团介绍材料（敲门砖），后续按产品线出详细材料</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">3</div>
+          <div class="action-text">
+            <div class="action-title">集团邮箱开通</div>
+            <div class="action-detail">@网宇.com 邮箱，统一企业名片</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">4</div>
+          <div class="action-text">
+            <div class="action-title">全员产品培训</div>
+            <div class="action-detail">3月底~4月初，拉产品中心+各子公司产品经理逐条产品线培训，全员销售必参加</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">5</div>
+          <div class="action-text">
+            <div class="action-title">作战手册编制</div>
+            <div class="action-detail">按行业编解决方案手册（连锁、跨境电商等），持续迭代更新</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">6</div>
+          <div class="action-text">
+            <div class="action-title">商机收集启动</div>
+            <div class="action-detail">东莞（桥头）、厦门（小燕）定期收集重点商机，协调集团层面支撑</div>
+          </div>
+        </li>
+        <li class="action-item">
+          <div class="action-num">7</div>
+          <div class="action-text">
+            <div class="action-title">结算与激励体系</div>
+            <div class="action-detail">集团层面发布管理办法——收入归属、成本分摊、奖金激励白纸黑字定清楚。多劳多得，上不封顶</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 各高管发言 -->
+  <div class="section">
+    <div class="section-head"><h2>各高管发言要点</h2></div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>发言人</th><th>核心观点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>CTO</strong></td>
+            <td>AI时代每个研发人员必须体验身份转变，做好与AI的协同；平台已经搭好，接下来是共同执行</td>
+          </tr>
+          <tr>
+            <td><strong>副总裁（运营商线）</strong></td>
+            <td>过去为了活下来在收缩，集团化后不再受资金和发展机会的限制；创新基金建议用于新省份拓展投入；三个鼓励：鼓励新投入、鼓励新产品、鼓励新模式</td>
+          </tr>
+          <tr>
+            <td><strong>副总裁（安全板块）</strong></td>
+            <td>两个板块——合规安全做营收+商业安全做创新；对创新基金非常感兴趣；五年目标十个亿</td>
+          </tr>
+          <tr>
+            <td><strong>副总裁（产品线）</strong></td>
+            <td>Token聚合平台本月完成，对标中信集团把Token作为核心产品输出；云网算智安的协同是关键，过去一两年已有各公司交互基础</td>
+          </tr>
+          <tr>
+            <td><strong>副总裁（华南）</strong></td>
+            <td>单靠一个部门无法落地，必须云网算智安整合；运营商希望的是ABCD综合方案，不是单个产品；手资源+手客户，中间必须转化新打法</td>
+          </tr>
+          <tr>
+            <td><strong>副董事长</strong></td>
+            <td>古田会议学习心得：从游击战到集团化作战，过去错失很多机会，现在势和时都在我们这边</td>
+          </tr>
+          <tr>
+            <td><strong>COO（总结）</strong></td>
+            <td>务实落地三件事：①新官网观察反馈 ②组织磨合需包容 ③集团赋能要落到实处；留作业——每个公司想创新基金怎么用；未来例会重点看融合和赋能情况</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 激励签约 -->
+  <div class="section">
+    <div class="section-head"><h2>薪酬激励方案签署</h2></div>
+    <div class="card" style="font-size:13px;color:var(--text-sec)">
+      现场完成集团副总裁2026年薪酬激励方案签约。签署人：CTO刘金良、副总裁金良、超总、银总、可军总、白总、冰冰总。激励原则：<strong>多劳多得，上不封顶</strong>——销售不用顾虑卖哪个公司的产品拿不到钱，集团层面统一结算体系保障。收入归属、成本分摊、专项奖励均有明确标准。
+    </div>
+  </div>
+
+  <!-- 金句 -->
+  <div class="section">
+    <div class="section-head"><h2>关键金句</h2></div>
+    <div class="quote-grid">
+      <div class="quote-card">"一家公司如果不能持续创新，一定走不远。"</div>
+      <div class="quote-card">"创新基金的逻辑——你有好的想法，集团买单让你试，失败了集团兜底。"</div>
+      <div class="quote-card">"客户只知道一个网宇——我代表网宇，可以呼唤所有兄弟公司的炮火支撑。"</div>
+      <div class="quote-card">"天时地利都在我们这边了——五条产品线已经整了，再做不好，对不起自己。"</div>
+      <div class="quote-card">"我们不是跟运营商对抗的，我们是跟他们合力共赢的。"</div>
+      <div class="quote-card">"唯有创新者进，唯有创新者强，唯有创新者胜。"</div>
+      <div class="quote-card">"一个人可以走很快，但一群人才能走得更远。"</div>
+      <div class="quote-card">"跳出贸易型公司，成为一家有技术底子的企业。"</div>
+    </div>
+  </div>
+
+
+  <!-- ===== 分割线：下午讨论 ===== -->
+  <div style="margin:48px 0 36px; text-align:center;">
+    <div style="display:inline-block; background:var(--navy); color:var(--gold); font-size:12px; font-weight:700; letter-spacing:4px; padding:8px 28px; border-radius:24px;">▸ 下午：落地研讨环节 ◂</div>
+  </div>
+
+  <!-- 下午核心结论 -->
+  <div class="verdict" style="border-color:var(--accent)">
+    <div style="position:absolute;top:-12px;left:24px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 14px;border-radius:6px;">下午讨论共识</div>
+    <h2>产品中心定位为业务资源交流平台——核心是客户资源整合（商机共享）+ 能力资源整合（内部协同降本增效）。各板块从运营商生态、AI应用、安全体系、研发协同等角度提出具体融合思路。最终共识：降本增效协同，以业绩说话。</h2>
+    <p>下午讨论从上午的"战略共识"落到"执行路径"。各子公司/板块负责人围绕产品融合、能力共享、协同机制展开务实讨论。</p>
+  </div>
+
+  <!-- 讨论四大主题 -->
+  <div class="section">
+    <div class="section-head"><h2>下午讨论 · 四大主题</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="card" style="background:var(--accent-light);border-color:#bfdbfe;">
+        <h4 style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;">🏢 产品中心定位</h4>
+        <p style="font-size:12px;color:var(--text-sec);line-height:1.8;">成为集团业务侧的<strong>资源交流平台</strong>，驱动集团发展的引擎。面对客户时统一以"网宇"身份输出。核心职能：商机资源整合 + 能力资源整合 + 解决方案统一输出。</p>
+      </div>
+      <div class="card" style="background:var(--green-light);border-color:#a7f3d0;">
+        <h4 style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:8px;">🔗 能力整合与降本</h4>
+        <p style="font-size:12px;color:var(--text-sec);line-height:1.8;">各板块能力目前认知模糊，需互相了解。用兄弟公司的能力比外采成本更低、沟通更顺畅。内部协同实现<strong>降本（资源/客诉/研发成本）</strong>，客户价值深挖实现<strong>增效</strong>。</p>
+      </div>
+      <div class="card" style="background:var(--orange-light);border-color:#fde68a;">
+        <h4 style="font-size:14px;font-weight:700;color:var(--orange);margin-bottom:8px;">📡 运营商生态深化</h4>
+        <p style="font-size:12px;color:var(--text-sec);line-height:1.8;">移动集团/国际公司生态合作：SD-One已入库运营商资源库，正在引入第二期。需打通<strong>业务通道</strong>（标品化系统受理 > 每个项目单独立项），将集团所有产品进入运营商合作体系。</p>
+      </div>
+      <div class="card" style="background:var(--purple-light);border-color:#ddd6fe;">
+        <h4 style="font-size:14px;font-weight:700;color:var(--purple);margin-bottom:8px;">🧠 AI能力共享</h4>
+        <p style="font-size:12px;color:var(--text-sec);line-height:1.8;">各板块已有AI应用实践（半天出课程、AI工具测试等），需建立分享平台。产品中心搭建知识库+OA审批+钉钉机器人，<strong>争取4月底完成</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 各板块发言 -->
+  <div class="section">
+    <div class="section-head"><h2>下午讨论 · 各板块发言要点</h2></div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>板块</th><th>核心观点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>走云（云网业务）</strong></td><td>今年两个方向：连锁行业 + 电商服务。连锁行业如果只做接入（CPE/有线）已是红海（18万家），必须叠加AI能力+安全才有差异。希望集团层面建立产品整合交流平台和机制。</td></tr>
+          <tr><td><strong>运营商生态</strong></td><td>两个核心任务：①业务通道打通（SD-One入库运营商资源库，争取标品化系统受理）②集团所有产品进运营商合作体系。运营商专业公司（电信智能公司、移动咪咕等）是被低估的渠道。</td></tr>
+          <tr><td><strong>产品中心（新成员）</strong></td><td>资源整合两个维度：客户资源（商机整合，有限接触客户机会下做深做厚）+ 能力资源（内部覆盖替代外采，降本增效）。</td></tr>
+          <tr><td><strong>安全板块</strong></td><td>安全分两块：网络防护 + 安全防护。安全应作为基础能力植入云网算智各产品中，让客户在使用任何产品时都享受安全保障。</td></tr>
+          <tr><td><strong>研发/CTO线</strong></td><td>DNC有研发能力，前端/后端/AI方面有沉淀。建议定期沟通机制（固定每周午餐交流），先互相摸底，临时项目互助支撑，逐步形成协同惯性。长远看研发收归集团。</td></tr>
+          <tr><td><strong>运营/资源线</strong></td><td>跟运营商合作必须先整合产品形成链条，才能拿到更优成本。运营商专业公司渠道已验证成功，建议各板块把成功案例拿出来互相借鉴复用。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 下午行动项 -->
+  <div class="section">
+    <div class="section-head"><h2>下午讨论 · 落地行动项</h2></div>
+    <div class="card">
+      <ul class="action-list">
+        <li class="action-item"><div class="action-num">1</div><div class="action-text"><div class="action-title">搭建集团知识库与协同平台</div><div class="action-detail">钉钉体系内：OA审批 + 知识库管理 + 各板块机器人。产品介绍、解决方案、客户案例统一入库。目标：4月底完成。</div></div></li>
+        <li class="action-item"><div class="action-num">2</div><div class="action-text"><div class="action-title">定期研发协同机制</div><div class="action-detail">CTO线与各板块固定每周午餐交流，先互相摸底能力，临时项目互助支撑。</div></div></li>
+        <li class="action-item"><div class="action-num">3</div><div class="action-text"><div class="action-title">运营商业务通道标准化</div><div class="action-detail">推动SD-One等产品从项目制转标品化（系统受理签约），将更多产品引入运营商资源库。</div></div></li>
+        <li class="action-item"><div class="action-num">4</div><div class="action-text"><div class="action-title">各板块产品体验计划</div><div class="action-detail">各负责人亲自把集团所有产品用一遍，从实操中找整合灵感和新场景。</div></div></li>
+        <li class="action-item"><div class="action-num">5</div><div class="action-text"><div class="action-title">安全能力植入全产品线</div><div class="action-detail">安全不只是独立产品，应作为基础能力植入云网算智各产品中。</div></div></li>
+        <li class="action-item"><div class="action-num">6</div><div class="action-text"><div class="action-title">成功案例共享机制</div><div class="action-detail">各板块把成功入局运营商、客户签约等案例拿出来互相借鉴，避免重复试错。</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 下午关键洞察 -->
+  <div class="section">
+    <div class="section-head"><h2>下午讨论 · 关键洞察</h2></div>
+    <div class="card" style="background:#f8fafc;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;">
+      <p style="font-size:13px;color:var(--text-sec);line-height:2;">
+        <strong>连锁行业不能再只做接入了。</strong> CPE/有线接入已是红海（18万家门店），必须叠加AI能力（视觉AI、智能巡检）+ 安全（SaaS化门店安全）才能做出差异化和利润空间。<br><br>
+        <strong>运营商专业公司是被低估的渠道。</strong> 电信智能公司（AI结算）、移动咪咕等专业公司，市面上接触的人还不多。已验证通过此渠道可直接带入运营商体系，值得各板块复制。<br><br>
+        <strong>内部协同的经济账。</strong> 用兄弟公司的能力替代外采，成本更低 + 沟通更顺畅（驻点/运维/售后可直接协调）+ 客户体验更好（统一交付）。<br><br>
+        <strong>最大财富是人和数据。</strong> 集团最大资产不是硬件，而是人 + 多年沉淀的平台系统数据经验。如何在集团化后实现价值二次发挥，是研发协同的核心命题。
+      </p>
+    </div>
+  </div>
+
+  <!-- 下午金句 -->
+  <div class="section">
+    <div class="section-head"><h2>下午讨论 · 金句</h2></div>
+    <div class="quote-grid">
+      <div class="quote-card">"连锁行业如果还只是做接入，市场已经红海了。核心是在上面叠加AI能力，再加安全。"</div>
+      <div class="quote-card">"有些产品你玩着玩着就有新花样了，比坐在那里空想强。"</div>
+      <div class="quote-card">"运营商专业公司渠道，目前市面上接触的人还不多，这是我们先发优势。"</div>
+      <div class="quote-card">"用兄弟公司的能力去覆盖，比外采成本低、沟通顺畅、交付统一。"</div>
+      <div class="quote-card">"集团最大的财富就两样：人，和历史沉淀下来的平台系统数据经验。"</div>
+      <div class="quote-card">"降本增效协同——降本体现在资源/客诉/研发成本，增效以业绩说话。"</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>来源：会议录音转写稿（上午35,583字 + 下午19,511字）· 合计55,094字 · 1,862段落</span>
+    <span>整理：Cola · 2026-05-18</span>
+  </div>
+
+</div>
+</body>
+</html>

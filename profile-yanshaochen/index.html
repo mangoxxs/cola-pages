@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>闫少晨 · 人物深度蒸馏</title>
+<style>
+:root{--bg:#080c14;--panel:#111827;--card:#1a2332;--muted:#7c8aa0;--line:#232d3d;--text:#d1d8e8;--white:#f0f4ff;--blue:#5ba0f5;--cyan:#3ecfaf;--gold:#d8a85b;--red:#f87171;--green:#5ee3a1;--purple:#a78bfa;--amber:#f59e0b;--rose:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 80% 50% at 30% -10%,rgba(91,160,245,.12),transparent 55%),radial-gradient(ellipse 60% 40% at 80% 20%,rgba(62,207,175,.08),transparent 50%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.72;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px 64px}
+
+/* Hero */
+.hero{padding:52px 0 36px;position:relative;border-bottom:1px solid var(--line)}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(0deg,transparent,rgba(91,160,245,.25),transparent)}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(62,207,175,.3);background:rgba(62,207,175,.07);color:var(--cyan);padding:4px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:38px;line-height:1.18;margin:18px 0 10px;color:var(--white);letter-spacing:-.015em;font-weight:800}
+.hero h1 span{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--muted);font-size:15px;max-width:720px;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:5px 12px;color:#a0b0cc;font-size:11px;font-weight:600}
+.pill.warn{border-color:rgba(248,113,113,.25);background:rgba(248,113,113,.06);color:var(--rose)}
+
+/* Nav */
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 10px;position:sticky;top:16px;z-index:10;padding:8px 0;backdrop-filter:blur(12px);border-radius:14px}
+.nav-btn{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#a0b0cc;padding:8px 16px;border-radius:10px;font-size:13px;cursor:pointer;transition:all .2s;font-weight:600}
+.nav-btn:hover{border-color:var(--blue);color:var(--white);background:rgba(91,160,245,.08)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(91,160,245,.18),rgba(62,207,175,.1));border-color:rgba(91,160,245,.5);color:var(--white)}
+
+/* Sections */
+.section{margin-top:36px;display:none}
+.section.active{display:block}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.num{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07111f;font-weight:900;font-size:14px;flex-shrink:0}
+.section-header h2{font-size:21px;color:var(--white)}
+
+/* Cards */
+.grid{display:grid;gap:14px}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.grid4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.hero h1{font-size:28px}}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .3s,transform .2s;position:relative;overflow:hidden}
+.card:hover{border-color:rgba(91,160,245,.25);transform:translateY(-2px)}
+.card h3{color:var(--white);font-size:15px;margin:0 0 8px}
+.card p,.card li{color:#b8c5dc;font-size:14px;line-height:1.75}
+.card .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;margin-right:4px;font-weight:700;letter-spacing:.03em}
+.tag-blue{background:rgba(91,160,245,.13);color:#92c0fc;border:1px solid rgba(91,160,245,.2)}
+.tag-cyan{background:rgba(62,207,175,.12);color:#6adfc3;border:1px solid rgba(62,207,175,.2)}
+.tag-gold{background:rgba(216,168,91,.1);color:#edc47a;border:1px solid rgba(216,168,91,.18)}
+.tag-rose{background:rgba(247,113,133,.1);color:#fda4af;border:1px solid rgba(247,113,133,.18)}
+
+/* Info card highlight */
+.card.info{border-left:3px solid var(--blue)}
+.card.warn{border-left:3px solid var(--gold)}
+.card.danger{border-left:3px solid var(--red)}
+.card.success{border-left:3px solid var(--green)}
+
+/* Timeline */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan),rgba(62,207,175,.2))}
+.tl-item{position:relative;margin-bottom:32px;padding-left:18px}
+.tl-item::before{content:'';position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;border:3px solid var(--cyan);background:var(--bg)}
+.tl-item:last-child::after{content:'';position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(62,207,175,.4)}
+.tl-year{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.06em;margin-bottom:4px}
+.tl-title{font-size:17px;color:var(--white);font-weight:700;margin-bottom:6px}
+.tl-desc{font-size:14px;color:var(--muted);line-height:1.75}
+.tl-desc strong{color:#c8d4e8}
+
+/* Table */
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:rgba(91,160,245,.1);color:#c8ddf8;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+td{padding:12px 14px;border-bottom:1px solid rgba(35,45,61,.6);color:#b8c5dc;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+
+/* Quote */
+.quote{background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:20px 0;position:relative}
+.quote::before{content:'"';position:absolute;top:-10px;left:16px;font-size:48px;color:var(--blue);opacity:.25;font-family:Georgia,serif;line-height:1}
+.quote p{font-size:15px;color:#c8d4e8;line-height:1.8;position:relative}
+.quote .attr{font-size:12px;color:var(--muted);margin-top:8px;text-align:right}
+
+/* Personality radar placeholder */
+.radar{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0}
+.radar-item{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.radar-item .dim{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.radar-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.radar-fill{height:100%;border-radius:3px;transition:width 1.2s ease}
+.radar-val{font-size:13px;color:var(--white);font-weight:700}
+
+/* Reliability rating */
+.stars{display:inline-flex;gap:2px}
+.star{color:var(--gold);font-size:13px}
+.star-dim{color:var(--line)}
+
+/* Accordion */
+.accordion{margin:16px 0}
+.accordion-header{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s}
+.accordion-header:hover{border-color:var(--blue)}
+.accordion-header h4{color:var(--white);font-size:14px}
+.accordion-arrow{color:var(--muted);transition:transform .3s;font-size:18px}
+.accordion.open .accordion-arrow{transform:rotate(180deg)}
+.accordion-body{display:none;padding:16px 18px;color:#b8c5dc;font-size:14px;line-height:1.8}
+.accordion.open .accordion-body{display:block}
+
+/* Connection flow */
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+.flow-node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-align:center;min-width:120px}
+.flow-node h4{color:var(--white);font-size:14px;margin:0 0 2px}
+.flow-node span{font-size:11px;color:var(--muted)}
+.flow-arrow{color:var(--blue);font-size:20px}
+.flow-node.you{border-color:rgba(94,227,161,.4);background:rgba(94,227,161,.06)}
+.flow-node.him{border-color:rgba(91,160,245,.4);background:rgba(91,160,245,.06)}
+
+/* Footer */
+.footer{padding:32px 0;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease forwards}
+.delay1{animation-delay:.1s;opacity:0}
+.delay2{animation-delay:.2s;opacity:0}
+.delay3{animation-delay:.3s;opacity:0}
+
+/* Connection strength */
+.strength{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.strength-dot{width:8px;height:8px;border-radius:50%}
+.strength-dot.high{background:var(--green);box-shadow:0 0 6px rgba(94,227,161,.5)}
+.strength-dot.med{background:var(--gold);box-shadow:0 0 6px rgba(216,168,91,.5)}
+.strength-dot.low{background:var(--red);box-shadow:0 0 6px rgba(248,113,113,.5)}
+
+/* Tooltip */
+.tooltip{position:relative;border-bottom:1px dashed var(--muted);cursor:help}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--white);white-space:nowrap;z-index:100;pointer-events:none}
+
+/* Mobile adjustments */
+@media(max-width:640px){
+  .wrap{padding:0 16px 40px}
+  .hero h1{font-size:26px}
+  .nav{overflow-x:auto;flex-wrap:nowrap;gap:4px;padding-bottom:4px}
+  .nav-btn{white-space:nowrap;font-size:12px;padding:6px 12px}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badge">🔍 人物深度蒸馏 · 2026.06.30</div>
+  <h1>闫少晨 <span>· 中国电信</span></h1>
+  <div class="sub">集团企业战略部战略规划处处长 | 三级经理正职 | 云改数转智惠战略起草者之一</div>
+  <div class="meta">
+    <span class="pill">1985 年生 · 41 岁</span>
+    <span class="pill">技术研发出身</span>
+    <span class="pill">2024.07 晋升处长</span>
+    <span class="pill warn">⚠ 人格部分为推断</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<div class="nav" id="nav">
+  <button class="nav-btn active" data-section="overview">📋 总览</button>
+  <button class="nav-btn" data-section="career">📈 职业轨迹</button>
+  <button class="nav-btn" data-section="power">🏛 权力版图</button>
+  <button class="nav-btn" data-section="personality">🧠 人格蒸馏</button>
+  <button class="nav-btn" data-section="connection">🔗 与你关联</button>
+  <button class="nav-btn" data-section="sources">📊 信息可靠度</button>
+</div>
+
+<!-- ==================== 总览 ==================== -->
+<div class="section active" id="overview">
+  <div class="section-header"><span class="num">总</span><h2>核心画像 · 30 秒速读</h2></div>
+
+  <div class="grid grid2 animate delay1">
+    <div class="card info">
+      <span class="tag tag-blue">确认</span>
+      <h3>基本信息</h3>
+      <p>1985 年生，现年 41 岁。中国电信集团企业战略部<strong>战略规划处处长</strong>，级别<strong>三级经理正职</strong>。2024 年 7 月由副处长升任。</p>
+    </div>
+    <div class="card info">
+      <span class="tag tag-blue">确认</span>
+      <h3>职业路径</h3>
+      <p><strong>技术研发</strong>（通信专利、多模终端）→ <strong>企业战略部</strong>（战略规划处副处长）→ <strong>战略规划处处长</strong>。跨越 15+ 年的体系内晋升。</p>
+    </div>
+  </div>
+
+  <div class="grid grid2 animate delay2">
+    <div class="card info">
+      <span class="tag tag-blue">确认</span>
+      <h3>核心职能</h3>
+      <p>负责集团<strong>「云改数转智惠」</strong>战略的顶层设计与规划。所在处室是 5 个处室中的核心——定方向，而非做业务。</p>
+    </div>
+    <div class="card warn">
+      <span class="tag tag-gold">推断</span>
+      <h3>人格关键词</h3>
+      <p><strong>系统务实 · 合规敏感 · 逻辑驱动 · 偏内敛</strong>。技术研发出身的战略思考者，不张扬但站得住。</p>
+    </div>
+  </div>
+
+  <div class="quote animate delay3">
+    <p>他是那种<strong>「能告诉你什么可以做、什么不能做」</strong>的人，而不是「什么都能做」的销售型领导。央企战略岗赋予他的不是业务权力，而是<strong>话语权和方向定义权</strong>。</p>
+    <div class="attr">— 蒸馏结论</div>
+  </div>
+
+  <!-- Personality Radar -->
+  <div class="radar animate delay3">
+    <div class="radar-item">
+      <div class="dim">系统思维</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:90%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div>
+      <div class="radar-val">9/10</div>
+    </div>
+    <div class="radar-item">
+      <div class="dim">务实落地</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:85%;background:linear-gradient(90deg,var(--cyan),var(--green))"></div></div>
+      <div class="radar-val">8.5/10</div>
+    </div>
+    <div class="radar-item">
+      <div class="dim">合规敏感</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:95%;background:linear-gradient(90deg,var(--gold),var(--amber))"></div></div>
+      <div class="radar-val">9.5/10</div>
+    </div>
+    <div class="radar-item">
+      <div class="dim">外显程度</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:20%;background:linear-gradient(90deg,var(--rose),var(--red))"></div></div>
+      <div class="radar-val">2/10</div>
+    </div>
+    <div class="radar-item">
+      <div class="dim">技术功底</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:75%;background:linear-gradient(90deg,var(--purple),var(--blue))"></div></div>
+      <div class="radar-val">7.5/10</div>
+    </div>
+    <div class="radar-item">
+      <div class="dim">向上空间</div>
+      <div class="radar-bar"><div class="radar-fill" style="width:80%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div>
+      <div class="radar-val">8/10</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 职业轨迹 ==================== -->
+<div class="section" id="career">
+  <div class="section-header"><span class="num">1</span><h2>职业轨迹推演</h2></div>
+
+  <div class="timeline">
+    <div class="tl-item animate delay1">
+      <div class="tl-year">2007 – 2015 · 推测</div>
+      <div class="tl-title">第一阶段：技术研发出身</div>
+      <div class="tl-desc">
+        参与多项通信技术专利研发——<strong>多模移动终端、CDMA/GSM 网络轮询切换、通讯录管理</strong>。这些专利与中国电信早期的天翼终端战略高度相关。
+        <br><br>🔑 <strong>关键推断</strong>：技术功底扎实，非纯管理路线。从技术岗跨入战略岗，需要「技术判断力 + 向上管理」双线能力。
+      </div>
+    </div>
+    <div class="tl-item animate delay2">
+      <div class="tl-year">2015 – 2020 · 推测</div>
+      <div class="tl-title">第二阶段：转入企业战略部</div>
+      <div class="tl-desc">
+        从研发转向战略规划，在央企体系内不是自然流动。可能意味着：① 他在技术岗位展现了<strong>系统性思维</strong>（能看趋势，不止做执行）；② 在交叉项目中承担过战略角色，被注意到。
+        <br><br>🔑 <strong>关键推断</strong>：这是性格锚点——从「做东西」到「看方向」，说明思维偏抽象化和系统化。
+      </div>
+    </div>
+    <div class="tl-item animate delay3">
+      <div class="tl-year">2020 – 2024</div>
+      <div class="tl-title">第三阶段：副处长 → 处长</div>
+      <div class="tl-desc">
+        在副处长岗位累计 2 年以上，2024 年 7 月正式升任<strong>战略规划处处长（三级经理正职）</strong>。
+        <br><br>🔑 <strong>晋升信号</strong>：<br>
+        · 属于<strong>批量年轻干部晋升</strong>（电信要求 45 岁以下三级正职占比 ≥60%）<br>
+        · 39 岁升三级正职 = <strong>正常偏快</strong>，不激进<br>
+        · 同批 4 人中不是最年轻（李鑫 35 岁）→ <strong>不靠年龄出圈，靠业务能力</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 权力版图 ==================== -->
+<div class="section" id="power">
+  <div class="section-header"><span class="num">2</span><h2>当前权力版图</h2></div>
+
+  <div class="card info animate delay1" style="margin-bottom:20px">
+    <h3>企业战略部 · 5 处室架构（2024 年底调整后）</h3>
+    <p style="color:var(--muted);margin-bottom:12px">战略规划处是核心——定方向。其余四处执行或协同。</p>
+  </div>
+
+  <div class="table-wrap animate delay2">
+    <table>
+      <tr><th>处室</th><th>职责</th><th>与闫少晨关系</th><th>关联度</th></tr>
+      <tr>
+        <td><strong style="color:var(--cyan)">战略规划处</strong></td>
+        <td>集团整体战略顶层设计、三年滚动规划、AI 产业布局</td>
+        <td style="color:var(--green)">直接负责 ✓</td>
+        <td><div class="strength"><span class="strength-dot high"></span>核心</div></td>
+      </tr>
+      <tr>
+        <td>改革推进处</td>
+        <td>企业改革举措推进落实</td>
+        <td>平行——战略→改革是上下游</td>
+        <td><div class="strength"><span class="strength-dot high"></span>紧密</div></td>
+      </tr>
+      <tr>
+        <td><strong>战新产业推进处</strong></td>
+        <td>云计算、AI 等战略性新兴产业布局</td>
+        <td style="color:var(--cyan)">关键盟友——他定方向，战新处执行</td>
+        <td><div class="strength"><span class="strength-dot high"></span>极紧密</div></td>
+      </tr>
+      <tr>
+        <td>公司治理处</td>
+        <td>公司治理结构、合规</td>
+        <td>平行</td>
+        <td><div class="strength"><span class="strength-dot med"></span>一般</div></td>
+      </tr>
+      <tr>
+        <td>开放合作处</td>
+        <td>开放合作顶层规划与资本合作（2024 新设）</td>
+        <td>平行——新设处室，生态协同潜力</td>
+        <td><div class="strength"><span class="strength-dot med"></span>中等</div></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="grid grid2 animate delay3" style="margin-top:20px">
+    <div class="card info">
+      <h3>权力特点</h3>
+      <ul style="margin:6px 0 0 18px;padding:0">
+        <li>定方向，不做业务——对云网算智安各线<strong>无直接管理权</strong></li>
+        <li>但有<strong>话语权</strong>和<strong>影响预算分配</strong>的能力</li>
+        <li>战新产业推进处是天然盟友——战略→落地闭环</li>
+      </ul>
+    </div>
+    <div class="card info">
+      <h3>战略关联</h3>
+      <p>他是<strong>「云改数转智惠」</strong>战略的直接起草者之一。集团战略文件、三年滚动规划、AI 产业布局方案——都经过他的手。</p>
+      <p style="margin-top:8px">核心逻辑：「算力+平台+数据+模型+应用」一体化智能云服务体系。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 人格蒸馏 ==================== -->
+<div class="section" id="personality">
+  <div class="section-header"><span class="num">3</span><h2>人格蒸馏 <span style="font-size:12px;color:var(--gold);font-weight:600;margin-left:8px">⚠ 推断，需实地校准</span></h2></div>
+
+  <div class="grid grid2">
+    <div class="card animate delay1">
+      <span class="tag tag-blue">思维模式</span>
+      <h3>系统型 + 务实</h3>
+      <p>非纯概念型战略家。技术底层出身，比普通战略规划者更在意<strong>可执行性</strong>。不喜欢天花乱坠的概念——「你能不能说清楚落地需要什么」。</p>
+    </div>
+    <div class="card animate delay1">
+      <span class="tag tag-gold">决策风格</span>
+      <h3>稳健 + 合规敏感</h3>
+      <p>按部就班跑得快，不激进。央企战略岗本质决定他<strong>高度合规敏感</strong>——方案提出前已在想「上面怎么看」「风险在哪」。</p>
+    </div>
+    <div class="card animate delay2">
+      <span class="tag tag-cyan">沟通偏好</span>
+      <h3>偏内敛 · 逻辑驱动</h3>
+      <p>无任何公开演讲或采访——<strong>不爱在媒体露面</strong>。擅长用逻辑和方案在会议室内说服人，而非饭局搞关系。对「拍脑袋」耐心有限。</p>
+    </div>
+    <div class="card animate delay2">
+      <span class="tag tag-rose">价值观线索</span>
+      <h3>窗口意识 + 长线思维</h3>
+      <p>亲历 CDMA→AI 全周期。41 岁接手战略规划——<strong>至少 10-15 年上升期</strong>。现在做的每件事都在为下一站铺路。不是等着退休的人。</p>
+    </div>
+  </div>
+
+  <div class="card warn animate delay3" style="margin-top:16px">
+    <h3>⚠ 风险点与盲区</h3>
+    <div class="grid grid3" style="margin-top:10px">
+      <div>
+        <span class="tag tag-rose" style="margin-bottom:6px">定方向不做业务</span>
+        <p style="margin-top:6px">容易被业务方视为「不接地气」。若长期不往外跑，战略判断会脱离一线。</p>
+      </div>
+      <div>
+        <span class="tag tag-rose" style="margin-bottom:6px">非技术领域弱</span>
+        <p style="margin-top:6px">技术出身转战略，对渠道、营销、品牌等非技术领域的判断力可能相对弱。</p>
+      </div>
+      <div>
+        <span class="tag tag-rose" style="margin-bottom:6px">合规惯性</span>
+        <p style="margin-top:6px">高度合规敏感可能延迟创新决策——在需要快速试错的 AI 领域，这是双刃剑。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote animate delay3">
+    <p>他从「做东西」到「看方向」的转型，是理解他整个人的钥匙。一个纯执行型技术人是不会走这条路的——这说明他骨子里是<strong>系统思考者</strong>，而非匠人。</p>
+    <div class="attr">— 人格蒸馏核心判断</div>
+  </div>
+</div>
+
+<!-- ==================== 与你关联 ==================== -->
+<div class="section" id="connection">
+  <div class="section-header"><span class="num">4</span><h2>与深哥（网宇）的关联分析</h2></div>
+
+  <!-- Connection flow -->
+  <div class="flow animate delay1">
+    <div class="flow-node you">
+      <h4>深哥 / 网宇</h4>
+      <span>IT 产品与方案总监</span>
+      <span>云网算智安方案</span>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:rgba(91,160,245,.3);background:rgba(91,160,245,.04)">
+      <h4>广东电信 / 天翼云</h4>
+      <span>省公司 · 专业公司</span>
+      <span>业务落地层</span>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node him">
+      <h4>闫少晨</h4>
+      <span>集团企业战略部</span>
+      <span>战略方向定义层</span>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px">中间隔两层：集团↔省公司 层级差 + 电信内部↔生态伙伴 身份差</p>
+
+  <div class="grid grid2 animate delay2" style="margin-top:24px">
+    <div class="card info">
+      <h3>直接交集概率：<span style="color:var(--gold)">中等</span></h3>
+      <p>他不直接见生态伙伴——日常对接的是省公司和直属单位的汇报。你的方案理论上通向他的战略方向，但渠道不在他手上。</p>
+    </div>
+    <div class="card info">
+      <h3>他的真实价值</h3>
+      <p>帮你<strong>「理解电信到底看重什么」</strong>，而非「帮你签合同」。他知道电信在 AI、算力、安全各线上的<strong>真实投入意愿和犹豫</strong>。</p>
+    </div>
+  </div>
+
+  <!-- How to engage -->
+  <div class="accordion open animate delay3" style="margin-top:20px">
+    <div class="accordion-header">
+      <h4>🎯 如果接触，你该怎么打动他</h4>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <div class="grid grid2" style="gap:12px">
+        <div style="padding:12px;background:rgba(91,160,245,.04);border-radius:10px">
+          <span class="tag tag-blue" style="margin-bottom:6px">策略 1</span>
+          <h4 style="color:var(--white);font-size:14px;margin:8px 0 4px">用他的语言说话</h4>
+          <p style="font-size:13px">云网算智安不是五个产品名，是五条战略线。把网宇方案和他正在推的「云改数转智惠」精准对齐，他才会听。</p>
+        </div>
+        <div style="padding:12px;background:rgba(62,207,175,.04);border-radius:10px">
+          <span class="tag tag-cyan" style="margin-bottom:6px">策略 2</span>
+          <h4 style="color:var(--white);font-size:14px;margin:8px 0 4px">卖战略落地，不卖产品</h4>
+          <p style="font-size:13px">他不是采购决策者。说清楚「网宇如何帮电信在细分市场更快落地云改数转智惠」——你的价值就从他那被定义了。</p>
+        </div>
+        <div style="padding:12px;background:rgba(216,168,91,.04);border-radius:10px">
+          <span class="tag tag-gold" style="margin-bottom:6px">策略 3</span>
+          <h4 style="color:var(--white);font-size:14px;margin:8px 0 4px">数据驱动</h4>
+          <p style="font-size:13px">他有技术背景。带真实案例、数字、客户反馈。不带大而化之的 PPT。能让他追问三个问题以上的才是好东西。</p>
+        </div>
+        <div style="padding:12px;background:rgba(167,139,250,.04);border-radius:10px">
+          <span class="tag" style="background:rgba(167,139,250,.13);color:#c4b5fd;border:1px solid rgba(167,139,250,.2);margin-bottom:6px">策略 4</span>
+          <h4 style="color:var(--white);font-size:14px;margin:8px 0 4px">给他合规台阶</h4>
+          <p style="font-size:13px">任何需要他表态或背书的事，预设好合规安全路径。央企体系里他最不能犯的错误就是合规。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion animate delay3">
+    <div class="accordion-header">
+      <h4>🛣 更直接的路径</h4>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p><strong>先走省公司（广东电信）或专业公司（天翼云），别直接找集团战略部。</strong></p>
+      <p style="margin-top:8px">如果你能通过广东省公司或天翼云做出成功案例，这个案例会<strong>通过内部通道自然传到战略部</strong>——比你敲门有效得多。</p>
+      <p style="margin-top:8px">集团战略部的价值是「理解电信看重什么」，业务入口始终在省公司和专业公司。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 信息可靠度 ==================== -->
+<div class="section" id="sources">
+  <div class="section-header"><span class="num">5</span><h2>信息来源与可靠度</h2></div>
+
+  <div class="table-wrap animate delay1">
+    <table>
+      <tr><th style="width:28%">信息类别</th><th style="width:12%">可靠度</th><th>来源</th></tr>
+      <tr>
+        <td>职务、级别、晋升时间</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><small style="color:var(--green);margin-left:4px">确认</small></td>
+        <td>运营商财经网（2024.07.19）、新浪财经转载</td>
+      </tr>
+      <tr>
+        <td>出生年份</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><small style="color:var(--green);margin-left:4px">确认</small></td>
+        <td>同上</td>
+      </tr>
+      <tr>
+        <td>技术研发出身、专利参与</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-dim">★</span></div><small style="color:var(--green);margin-left:4px">确认</small></td>
+        <td>专利数据库交叉验证</td>
+      </tr>
+      <tr>
+        <td>部门组织架构</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-dim">★</span></div><small style="color:var(--green);margin-left:4px">确认</small></td>
+        <td>多源报道交叉验证</td>
+      </tr>
+      <tr>
+        <td>企业战略方向（云改数转智惠）</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><small style="color:var(--green);margin-left:4px">确认</small></td>
+        <td>中国电信官方公开信息</td>
+      </tr>
+      <tr style="background:rgba(216,168,91,.03)">
+        <td>管理风格、人格推断</td>
+        <td><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star-dim">★</span><span class="star-dim">★</span><span class="star-dim">★</span></div><small style="color:var(--gold);margin-left:4px">推断</small></td>
+        <td>基于职务特征和职业轨迹的推理，未经实地验证</td>
+      </tr>
+      <tr>
+        <td>教育背景</td>
+        <td><span style="color:var(--muted)">❓ 未知</span></td>
+        <td>无公开信息</td>
+      </tr>
+      <tr>
+        <td>公开发言、演讲</td>
+        <td><span style="color:var(--muted)">❓ 无</span></td>
+        <td>未检索到任何公开演讲、采访或署名文章</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card warn animate delay2" style="margin-top:20px">
+    <h3>⚠ 使用建议</h3>
+    <p>这份画像的核心锚点（职务、晋升路径、部门职能）是准确的。人格部分是基于体系规律的合理推断——<strong>在与他实际接触之前，把它当作「假设」而非「结论」。</strong>见他第一面后，回来对照这份画像调校。</p>
+  </div>
+</div>
+
+<div class="footer">闫少晨 · 人物深度蒸馏 &nbsp;|&nbsp; 2026.06.30 &nbsp;|&nbsp; Cola Research</div>
+
+</div>
+
+<script>
+// Tab navigation
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.section).classList.add('active');
+    // Re-trigger animations
+    document.getElementById(btn.dataset.section).querySelectorAll('.animate').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    });
+  });
+});
+
+// Accordion
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+// Radar bars animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.radar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => bar.style.width = w, 100);
+      });
+    }
+  });
+});
+document.querySelectorAll('.radar').forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

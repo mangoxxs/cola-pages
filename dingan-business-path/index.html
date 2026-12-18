@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定安合作路径 · 三条可赢的路</title>
+<style>
+:root{
+  --ink:#16203a; --ink2:#3d4a63; --mut:#7b879e;
+  --line:rgba(22,32,58,.10);
+  --c1:#2f6bff; --c2:#7a3cff; --c3:#00b3a4;
+  --card:rgba(255,255,255,.72);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0 20px 120px;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); font-size:15.5px; line-height:1.85;
+  background:#f4f7fc;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, #e8f0ff 0%, transparent 58%),
+    radial-gradient(900px 620px at 92% 4%, #f3e9ff 0%, transparent 55%),
+    radial-gradient(1000px 700px at 50% 105%, #e6fbf6 0%, transparent 60%),
+    linear-gradient(180deg,#fbfdff 0%,#f2f6fc 55%,#eef3fa 100%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(64px);opacity:.42;z-index:-1;pointer-events:none;animation:float 22s ease-in-out infinite}
+.o1{width:420px;height:420px;left:-120px;top:6%;background:#9fc2ff}
+.o2{width:360px;height:360px;right:-100px;top:22%;background:#d4b8ff;animation-delay:-7s}
+.o3{width:320px;height:320px;left:38%;bottom:-140px;background:#9ff0e2;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,-32px,0) scale(1.06)}}
+
+.wrap{max-width:1000px;margin:0 auto;position:relative}
+.card{
+  background:var(--card); backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 50px -22px rgba(28,48,96,.28), 0 2px 8px rgba(28,48,96,.04);
+  border-radius:22px; padding:40px 44px; margin:26px 0;
+}
+.card:first-child{margin-top:40px}
+h1{
+  font-size:31px;line-height:1.32;margin:0 0 6px;letter-spacing:-.4px;font-weight:800;
+  background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{
+  font-size:21px;margin:44px 0 14px;padding-left:14px;position:relative;font-weight:750;letter-spacing:-.2px;
+}
+h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+}
+h2:first-child{margin-top:8px}
+h3{font-size:16.5px;margin:28px 0 10px;font-weight:700;color:#20304f}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent);margin:34px 0}
+p{margin:11px 0}
+a{color:var(--c1);text-decoration:none;border-bottom:1px solid rgba(47,107,255,.25);word-break:break-all}
+a:hover{color:var(--c2);border-bottom-color:rgba(122,60,255,.4)}
+strong{font-weight:750;color:#0f1a33}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+code{background:rgba(47,107,255,.08);color:#26409a;padding:1.5px 6px;border-radius:6px;font-size:.9em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+blockquote{margin:16px 0;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(47,107,255,.07),rgba(122,60,255,.05));
+  border-left:3px solid var(--c1);color:var(--ink2)}
+blockquote p{margin:4px 0}
+
+.tw{overflow-x:auto;margin:18px 0;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+th{
+  background:linear-gradient(180deg,#eef3fd,#e7eefb);color:#1d2c4d;font-weight:700;text-align:left;
+  padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid rgba(22,32,58,.06);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(47,107,255,.035)}
+
+pre{background:rgba(18,26,46,.045);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.7}
+pre code{background:none;color:#22304f;padding:0}
+
+/* 复选框清单 */
+li:has(> input[type=checkbox]), li.task{margin:7px 0}
+input[type=checkbox]{accent-color:var(--c1);transform:translateY(1px);margin-right:7px}
+
+.tagline{color:var(--mut);font-size:13.5px;margin:2px 0 0}
+@media(max-width:720px){
+  body{padding:0 10px 80px;font-size:15px}
+  .card{padding:26px 20px;border-radius:18px}
+  h1{font-size:25px}
+  h2{font-size:19px}
+}
+@media print{
+  body::before,.orb{display:none}
+  .card{box-shadow:none;border:1px solid #ddd;background:#fff;page-break-inside:auto}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap"><div class="card">
+<h1>定安合作路径：三条可赢的路</h1>
+<blockquote>
+<p>为深哥准备 · 2026-09-30<br />
+对象：海南省定安县委书记 王英诚（2025-10-18 到任）<br />
+依据：三份调研底稿见附录，所有数字均带原始来源</p>
+</blockquote>
+<hr />
+<h2>一、先说结论</h2>
+<p><strong>一句话</strong>：定安现在最缺的是"有税收、有就业、有质量"的项目——这句话是王英诚自己说的。你手里正好有三样他缺的东西：<strong>产业项目、技术能力、外部渠道</strong>。校友关系是敲门砖，不是筹码；筹码是你能不能把他的报表做得好看。</p>
+<p><strong>三条路，按"能不能真落地"排序</strong>：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>路</th>
+<th>他得到什么</th>
+<th>你得到什么</th>
+<th>落地难度</th>
+<th>见效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>路二</strong></td>
+<td>食品与农业的 AI 质检与数字化服务中心</td>
+<td>税收、就业、AI+制造的省级亮点、补齐检验检测链条</td>
+<td><strong>第一个付费标杆</strong>（直接喂你的工业 AI 落地线）</td>
+<td>低</td>
+<td>6–12 个月</td>
+</tr>
+<tr>
+<td><strong>路一</strong></td>
+<td>智算/AI 服务轻资产落地（不建机房）</td>
+<td>数字经济规上企业、可上报的算力项目、国资参股项目</td>
+<td>主体与税收筹码、算力调度入口</td>
+<td>中高</td>
+<td>12–24 个月</td>
+</tr>
+<tr>
+<td><strong>路三</strong></td>
+<td>文旅与教育数字化</td>
+<td>红色教育数字化的政治分、校庆人情</td>
+<td>破冰通道、低门槛好感</td>
+<td>低</td>
+<td>3–6 个月</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>推进顺序不是三选一，是组合</strong>：<strong>先用路三破冰（不用求书记，教育口就能定）→ 再用路二见效（要园区和产投，出真金白银的税收）→ 最后用路一谈框架（要书记拍板）</strong>。</p>
+<p><strong>三件必须先做的事</strong>（不做这三件，后面全是空谈）：<br />
+1. <strong>浙大这层关系不要当开场白。</strong> 公开渠道只能追到百科一条，官方任免公示和领导简介都只写"大学、文学学士"，没写院校。<strong>必须自己先确认</strong>，确认不了就永远别提，改用"定安中学 + 海南人"这两张更软的牌。<br />
+2. <strong>先翻你的劳动合同竞业条款。</strong> 你现在是网宇产品中心在职身份，所有动作要么以公司名义走，要么避开同业竞争，别把两件事搅在一起。<br />
+3. <strong>别碰重资产。</strong> 定安不是重点园区、电价不便宜、没有算力基础。在定安盖机房，是拿自己的钱填别人的坑。</p>
+<hr />
+<h2>二、王英诚是个什么样的干部</h2>
+<h3>2.1 履历底色</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>职务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1978.03</td>
+<td>出生，海南海口人，汉族</td>
+</tr>
+<tr>
+<td>1996.09–2000.09</td>
+<td>浙江大学人文学院中文系（<strong>待核实</strong>）</td>
+</tr>
+<tr>
+<td>2000.09–2002.03</td>
+<td>新华社海南分社 记者</td>
+</tr>
+<tr>
+<td>2002.03–2008.12</td>
+<td>新华社三亚记者站 站长</td>
+</tr>
+<tr>
+<td>2008.12–2011.05</td>
+<td>新华社海南分社新闻信息中心 副主任（其间挂职陵水县副县长）</td>
+</tr>
+<tr>
+<td>2011.05–2011.11</td>
+<td>新华社海南分社 副总编辑</td>
+</tr>
+<tr>
+<td>2011.11–2016.02</td>
+<td>省信访局：处长 → 办公室主任</td>
+</tr>
+<tr>
+<td>2016.02–2021.03</td>
+<td>省信访局 副局长、党组成员</td>
+</tr>
+<tr>
+<td>2021.03–2023.09</td>
+<td><strong>省委网信办（省互联网信息办）副主任</strong></td>
+</tr>
+<tr>
+<td>2023.09–2025.10</td>
+<td>海口市委常委、秘书长、办公室主任</td>
+</tr>
+<tr>
+<td>2025.10.18–</td>
+<td><strong>定安县委书记</strong>（2025.10.08 公示，10.18 到任）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读他的履历要读出这件事</strong>：他是<strong>媒体人 + 信访 + 网信 + 市委秘书长</strong>出身，不是产业干部，是<strong>综合协调型干部</strong>。这类干部的特点是：</p>
+<ul>
+<li>重视"能上报、能拿出手、不惹麻烦"</li>
+<li>对"产业细节"不会深究，但对"这个项目能不能成为我任上的成绩"极其敏感</li>
+<li>文字功底强（记者出身），你递给他的材料写得好不好，他一眼能看出来</li>
+<li><strong>到任不到一年，正在立自己的执政叙事</strong>——这是你最好的时间窗口</li>
+</ul>
+<h3>2.2 三个决定性的公开事实</h3>
+<p><strong>① 他做过省委网信办副主任。</strong><br />
+这是你和他之间<strong>最硬的专业共同语言</strong>——数据、网络安全、信息化、数字治理，他管过三年半。你做的"云网算智安"里的"安"（等保、密评、数据安全、DDoS）和"智"，正是网信办的主业范围。这比校友关系有用得多。<strong>开场就谈这个，他听得懂，也愿意听。</strong></p>
+<p><strong>② 他自己带队去北京招商，点名要"数字智算"。</strong><br />
+2026-07-23 率队赴北京招商，对接方向白纸黑字包含<strong>数字智算</strong>、低空经济、现代农业。原话："定安始终将招商引资作为经济发展的'一号工程'……实施分产业专班跟进和项目台账闭环管理，全力破解用地、能耗、环保、资金等要素制约。"</p>
+<p><strong>③ 他给自己定的成绩单标准，他自己说出来了。</strong><br />
+2026-08-28 县委全会："<strong>追求有税收、有就业、有质量的GDP。</strong>"<br />
+2026-01-28："适度超前建设算力设施……数字化转型。"</p>
+<p><strong>这三条加起来就是一句话：他想要算力、想要有税收就业的项目、而且愿意为项目去破要素制约。你要谈的事，正好在他公开放话的范围里。</strong></p>
+<h3>2.3 他现在最难受的地方</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标（2025）</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDP</td>
+<td>140.11 亿元，<strong>+3.3%</strong></td>
+<td>低于全省 4.0%</td>
+</tr>
+<tr>
+<td>固定资产投资</td>
+<td><strong>-44.2%</strong></td>
+<td>断崖式下滑</td>
+</tr>
+<tr>
+<td>房地产开发投资</td>
+<td><strong>-68.3%</strong></td>
+<td>建筑业增加值 -27.7%</td>
+</tr>
+<tr>
+<td>地方一般公共预算收入</td>
+<td><strong>6.02 亿元，-18.1%</strong></td>
+<td>财政自给率约 15.8%</td>
+</tr>
+<tr>
+<td>新设立市场主体</td>
+<td><strong>-48.96%</strong></td>
+<td>企业类 -38.61%</td>
+</tr>
+<tr>
+<td>规上工业营收/利润</td>
+<td>+20.6% / <strong>-11.7%</strong></td>
+<td>增收不增利</td>
+</tr>
+<tr>
+<td>货物出口</td>
+<td><strong>-21.5%</strong></td>
+<td>外部渠道是痛点</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>政府自评原话</strong>："经济增长波动性大、抗风险能力弱""有效需求仍然不足，稳投资压力较大""产业竞争力有待加强，科技创新能力有待提升"。</p>
+<p>一个刚上任不到一年、手上固投掉了四成四、财政自给率只有 16% 的县委书记，<strong>最需要的就是能立刻计进报表的项目</strong>。这就是你的机会窗口。</p>
+<hr />
+<h2>三、定安的底数：能给你什么，给不了什么</h2>
+<h3>3.1 能给的</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>区位</strong></td>
+<td>海口经济圈成员，"海定一体化发展区"，海口都市圈卫星城；到海口 30–40 分钟车程</td>
+</tr>
+<tr>
+<td><strong>园区</strong></td>
+<td>塔岭工业园（省级园区，规划 12 平方公里 + 新竹片区）：328 家企业、规上 52 家、高新 16 家、省级专精特新 17 家；2025 年营收 <strong>109.16 亿元</strong>、税收 <strong>5.18 亿元</strong>；目标 2030 年营收破 200 亿</td>
+</tr>
+<tr>
+<td><strong>产业盘</strong></td>
+<td>食品加工（70 多家、营收 76.89 亿，集聚度 84.82%）+ 医药医械 + 绿色建材；检验检测认证集聚区正在建（80 亩、一期 5 栋）</td>
+</tr>
+<tr>
+<td><strong>国资通道</strong></td>
+<td><strong>定安县产业投资有限责任公司</strong>（2026 年 6 月新设，县财政局 100% 控股，注册资本 2 亿元）——统筹全域产业投资、园区开发、招商、冷链物流、<strong>政府产业基金运营</strong>；另有海南塔岭园区运营管理有限公司（管委会+平台公司+社会资本模式）</td>
+</tr>
+<tr>
+<td><strong>省级政策</strong></td>
+<td>封关普惠政策<strong>全岛适用</strong>：15% 企业所得税、加工增值≥30% 免关税、自用设备零关税（定安已有 <strong>8 家企业</strong>获批加工增值免关税试点）</td>
+</tr>
+<tr>
+<td><strong>招商政策</strong></td>
+<td>《定安县招商引资引荐奖励办法》：引荐符合重点产业的项目并签约，单项目累计奖励最高 200 万元（5/10/20/50 万档，<strong>建议当面问清适用条件</strong>）</td>
+</tr>
+<tr>
+<td><strong>审批效率</strong></td>
+<td>"多评合一""拿地即开工""零审批"，社会投资项目全流程时限压缩 45%；"海易兑""免申即享"</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 给不了的（不要指望）</h3>
+<ul>
+<li><strong>钱</strong>：地方一般公共预算收入只有 6 亿，别指望财政补贴先到账。要谈补贴，只能谈<strong>省级/自贸港层面的税收优惠</strong>，不是县级现金。</li>
+<li><strong>算力基础</strong>：定安<strong>没有任何数据中心、智算中心项目</strong>。"数字经济"在定安"十五五"里是<strong>培育产业</strong>，2026 年目标只是"新增 1–2 家规模以上数字经济企业"。</li>
+<li><strong>电价优势</strong>：海南工商业电价偏高，2026 年 1 月最大峰谷价差 1.1171 元/kWh（全国第三）；<strong>查不到面向数据中心的专门电价优惠</strong>。绿电装机增长快（全省 1271 万千瓦、配储比例全国第一），但"绿电直供数据中心"在海南没有公开落地案例。</li>
+<li><strong>重点园区身份</strong>：定安<strong>不在</strong>海南 13 个自贸港重点园区名单内，塔岭是省级园区，正在"争创"。重点园区的独有附加政策，定安拿不到。</li>
+<li><strong>浙大平台</strong>：浙江大学海南研究院在三亚崖州湾，主线是<strong>深海 + 南繁种业</strong>。虽有"互联网产业创新中心"，但与云网算智安/AI 交集有限。<strong>指望挂靠浙大平台做这件事，指望不上。</strong></li>
+</ul>
+<h3>3.3 三条红线</h3>
+<ol>
+<li><strong>不建机房、不做重资产。</strong> 定安无基础、电价无优势、园区层级不够。</li>
+<li><strong>不做纯政绩工程。</strong> 数字人、大屏、展厅这类东西，做完就没下文，会消耗你在他那里的信用。</li>
+<li><strong>不以网宇/唯一网络的名义承诺超出授权的事。</strong> 你是产品中心负责人，不是法人和决策层。</li>
+</ol>
+<hr />
+<h2>四、结合点清单（按可用度排序）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>结合点</th>
+<th>可用度</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>他的网信办背景 × 你的云网安能力</strong></td>
+<td>★★★★★</td>
+<td>开场就用。"您在网信办那几年管的数据安全和网络治理，正好是我现在天天在干的事。"这句话他一定接得上</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>他的招商方向点名"数字智算" × 你手里有算力运营经验</strong></td>
+<td>★★★★★</td>
+<td>谈路一的时候直接引用他 2026-07-23 北京招商的原话</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>他的成绩单标准（有税收有就业有质量）× 你能给的是真项目</strong></td>
+<td>★★★★★</td>
+<td>通篇围绕这九个字讲，别讲技术</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>定安人 + 定安中学</strong></td>
+<td>★★★★</td>
+<td>比校友关系更自然、更软、更不会出错。本月定安中学百年校庆，这是最自然的入口</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>他的媒体人底色 × 你的方案写作能力</strong></td>
+<td>★★★</td>
+<td>递给他的材料必须漂亮、结论前置、数字清楚。记者出身的干部读材料很挑</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>浙大校友</strong></td>
+<td>★★</td>
+<td><strong>仅在确认后使用，且只用在"最后三分钟"</strong>。它不是筹码，是拉近感的一句话</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关于浙大这张牌，我的判断很明确</strong>：查证结果是"单一来源待核实（倾向确认）"——只有百科记载他 1996–2000 年读浙大中文系，官方任免公示只写"大学、文学学士"。三项旁证支持它成立（2000 年 9 月参加工作进新华社、文学学士与中文系吻合、官方口径不冲突），但<strong>证据等级不够</strong>。</p>
+<p><strong>用法</strong>：进场前想办法确认（浙大海南校友会名册、他的公开讲话里提过浙大、或者托人问）。<strong>确认不了就不要提。</strong> 万一现场认错人，你这辈子的信用在他那儿就废了。正确姿势是——<strong>先把事谈成，关系在最后轻描淡写带一句</strong>，这时候它才是加分项。</p>
+<hr />
+<h2>五、三条可赢的路</h2>
+<h3>路二｜食品与农业的 AI 质检与数字化服务中心【最快见效，优先推】</h3>
+<p><strong>为什么是这条路</strong>：定安最强的产业盘（食品加工 76.89 亿营收、70 多家企业）恰好是你最成熟的技术能力（机器视觉质检 + AI Agent + 溯源）。而王英诚自己公开点名要"<strong>改变初级加工为主的现状</strong>，发展功能食品、预制菜、茶饮原料、发酵食品、生物制造等高附加值产品"——<strong>他的痛点和你的能力是同一个东西。</strong></p>
+<p><strong>他得到什么</strong><br />
+- <strong>真税收、真就业</strong>：服务收费在定安开票、质检岗位在当地招人<br />
+- <strong>一个能报省的亮点</strong>："AI+食品制造"是海南"人工智能+"行动方案（琼府办〔2026〕6号）明确的鼓励方向<br />
+- <strong>补齐检验检测链条</strong>：定安正在建检验检测认证集聚区（80 亩、一期 5 栋、40 余家机构挂牌），2026-07-29 刚落户中国质量认证中心海南自贸港检测认证研究中心。<strong>他们是做认证的，你是做在线智能检测的——互补，不撞车</strong><br />
+- <strong>帮园区企业做出出口合格率</strong>：出口 -21.5% 是他的痛点，品控是直接原因之一<br />
+- <strong>留住大客户</strong>：大咖国际食品（海南）（蜜雪冰城全资子公司，总投资 20 亿、达产后年营收预计超 30 亿）就在塔岭。这种企业对品控的投入是有预算的</p>
+<p><strong>你要什么</strong><br />
+- <strong>第一个付费标杆</strong>——这正好是你创业路线里"年底前交一份高质量诊断报告"那一步的落地池<br />
+- <strong>可复制的产品化模板</strong>：食品在线质检这个场景，全国有几百个产业园区需要</p>
+<p><strong>落地形态</strong>（三选一或叠加）<br />
+1. <strong>园区公共服务平台</strong>：与塔岭园区运营公司（或定安产投）共建"食品智能质检服务中心"，服务园区 70 多家食品企业，按产线/按年收费。政府购买服务 + 企业付费双轨<br />
+2. <strong>单点标杆</strong>：先在一家企业（建议大咖国际或任一椰乳企业）做一条产线的 AI 质检，出 ROI 报告，做成可参观的样板间<br />
+3. <strong>加检验检测集聚区</strong>：作为"智能在线检测"能力方入驻集聚区，与认证机构形成"认证+检测"组合</p>
+<p><strong>第一步（谁、做什么、什么时候）</strong><br />
+- 你：准备一页纸方案 + 一段 90 秒的 AI 质检演示视频（用公开数据集就能做，不需要真实产线）<br />
+- 谁接：<strong>县科工信局（局长潘在河）+ 定安产投</strong>。这条不用惊动书记，部门层面就能推动<br />
+- 时间：见面后两周内进园区做一次实地诊断</p>
+<p><strong>风险</strong>：食品企业的付费意愿取决于停机损失和客户验厂压力——必须先算清楚"一年能省/多赚多少钱"再谈价。</p>
+<hr />
+<h3>路一｜智算与 AI 服务轻资产落地【立框架，后推】</h3>
+<p><strong>为什么是这条路</strong>：王英诚公开讲"适度超前建设算力设施"、北京招商点名"数字智算"，但定安<strong>一个算力项目都没有</strong>。这是他想要、却没人给他做成的空白——<strong>空白就是机会</strong>。</p>
+<p><strong>但绝不能走"建智算中心"这条路</strong>（定安无产业基础、电价无优惠、不是重点园区）。正确姿势是<strong>轻资产落地</strong>：落在定安的是<strong>公司主体、税收、人才、就业</strong>，不是机房大楼。</p>
+<p><strong>他得到什么</strong><br />
+- <strong>数字经济规上企业</strong>：他 2026 年的目标就是"新增 1–2 家规模以上数字经济企业"——<strong>你一家就能把这个指标变成他的成绩单</strong><br />
+- <strong>可上报的算力项目</strong>：对上争取省级算力券、争创自贸港重点产业园区的理由<br />
+- <strong>国资参股项目</strong>：定安产投 2026 年 6 月刚成立（2 亿注册资本），正在找项目。<strong>一个新设的县级产投最缺的就是项目</strong></p>
+<p><strong>你要什么</strong><br />
+- 与定安产投合资/合作的主体架构，税收留在定安<br />
+- 塔岭园区的场地与政策兑现<br />
+- 政府侧场景（数字政府、教育、农业数字化）</p>
+<p><strong>政策依据（海南最独特的抓手，别的地方没有）</strong><br />
+- <strong>《海南自由贸易港国际数据中心发展规定》</strong>（2024-12-01 施行）：明确<strong>鼓励向境外提供游戏服务</strong><br />
+- <strong>《关于促进游戏出海产业发展的若干意见》</strong>：全国率先试点，已上线 <strong>414 款游戏</strong>；游戏出海公共服务平台 PlayOL（零代码改造、一键出海）<br />
+- <strong>数据出境负面清单</strong>（2025-02-20 印发）：清单外数据出境免申报<br />
+- <strong>增值电信业务扩大对外开放试点</strong>（工信部 2024-10-23）：海南取消 IDC、CDN、ISP、在线数据处理与交易处理业务外资股比限制<br />
+- <strong>15% 企业所得税</strong>：注册 + 实质性运营 + 主营属鼓励类目录 + 收入占比≥60%</p>
+<p><strong>这三条政策意味着什么</strong>：你在广东跑的<strong>云游戏/云电竞</strong>业务，放到海南可以做<strong>游戏出海 + 跨境算力服务</strong>——这是海南独有的政策红利，广东给不了。</p>
+<p><strong>落地形态</strong><br />
+- 与定安产投合资设立"定安智算/AI 服务"主体，做算力整合运营 + 推理服务 + 行业 Agent<br />
+- 服务对象三块：① 海南本地政府与国企数智化 ② 园区企业 AI 应用（与路二打通）③ <strong>跨境游戏出海与 AI 推理服务</strong>（用足自贸港数据政策）<br />
+- <strong>不以公司重资产投资</strong>，以"运营 + 技术入股 + 服务收费"为主</p>
+<p><strong>第一步</strong><br />
+- 先做一次可行性测算：算力服务在海南的真实成本（拿电价、带宽、跨省绿电数据算），确认 15% 所得税能否适用<br />
+- 见面前把<strong>主体架构方案</strong>（谁持股、注册在哪、如何实质性运营）准备成一页图</p>
+<p><strong>风险</strong>：这条是"谈框架"，需要书记层面拍板，周期长；且你现在在职，主体设计必须<strong>先把身份问题理清</strong>（见第九节）。</p>
+<hr />
+<h3>路三｜文旅与教育数字化【破冰，做人情】</h3>
+<p><strong>为什么是这条路</strong>：<strong>门槛最低、政治分最高、不需要书记点头。</strong> 你作为定安人、定安中学校友，做这件事顺理成章。</p>
+<p><strong>他得到什么</strong><br />
+- <strong>红色教育数字化的政治分</strong>：母瑞山是全省首家红色主题 4A 级景区，红色教育基地二期在建。红色教育的数字化改造，是可以写进省里简报的题材<br />
+- <strong>文旅数字化样板</strong>：定安故城（"城市会客厅"）定位清晰，北门遗址修缮已完成<br />
+- <strong>校庆人情</strong>：定安中学百年校庆（本月），教育数字化的介入时机最好</p>
+<p><strong>你要什么</strong>：破冰通道、好感、一个"我回定安是想做实事"的公开印象。<strong>这条路不赚钱，别指望它赚钱。</strong></p>
+<p><strong>落地形态</strong><br />
+1. <strong>定安中学的 AI 课堂/助学项目</strong>（纯公益或半公益）：教育口就能定，不需要县委书记批。<strong>这是你回定安的第一件事，也是最自然的第一件事</strong><br />
+2. <strong>母瑞山红色教育数字内容 + 研学服务</strong>：把游客变成研学人次，把研学变成收入。不要做"数字人秀"，要做<strong>能计费的研学产品</strong><br />
+3. <strong>定安故城数字导览 + AI 影像</strong>（你原来做过的文旅拍照那套，有现成商业模型）：轻量、见效快、自带传播</p>
+<p><strong>第一步</strong><br />
+- 校庆前后联系定安县教育局 + 定安中学，谈 AI 课堂公益项目<br />
+- 同时给文旅局递一份母瑞山研学数字化的构想（一页纸）</p>
+<p><strong>风险</strong>：这类项目现金流弱，容易做成"人情往来"。<strong>明确它的定位：开路，不是主业。</strong></p>
+<hr />
+<h2>六、三路怎么排：组合拳</h2>
+<pre><code>第 1–2 个月  路三破冰 ──→ 教育/文旅口建立好感，拿到&quot;回定安做事&quot;的身份
+                 ↓
+第 2–6 个月  路二见效 ──→ 园区落地一个 AI 质检试点，出 ROI 报告
+                 ↓
+第 6–12 个月 路一立框架 ─→ 带着路二的实际成绩，谈智算/AI 服务主体落地
+                 ↓
+第 12 个月+  谈合资与政策 ─→ 与定安产投合资、申请省级算力/数字经济支持
+</code></pre>
+<p><strong>为什么是这个顺序</strong>：书记最反感的是"来谈概念、要政策、什么成绩都没有"的人。<strong>先用路三证明你是真心回来的，再用路二证明你能出成果，最后才有资格谈路一的框架。</strong> 顺序颠倒，你就是又一个来薅政策的。</p>
+<hr />
+<h2>七、第一次见面怎么谈（20 分钟结构）</h2>
+<p><strong>开场 90 秒（不讲客套，讲身份和价值）</strong></p>
+<blockquote>
+<p>"王书记，我是定安人，定安中学出来的，现在在广东做云网和 AI。您在北京招商时提的数字智算——我做的事正好在这个方向上。今天不占您时间，我用 10 分钟讲两件具体的事：一件能马上出税收和就业的，一件是省里能报的。"</p>
+</blockquote>
+<p><strong>中间 12 分钟（只讲一个场景，带数字）</strong><br />
+- 讲<strong>路二</strong>：塔岭 70 多家食品企业、76.89 亿营收、出口下滑 21.5%、品控是主因；我们能做在线 AI 质检，一条产线 3 个月见效，先做一家免费诊断<br />
+- 数字要具体：<strong>不要讲"赋能""生态""闭环"，讲"一年省多少、多合格多少、多招几个人、能开多少票"</strong></p>
+<p><strong>关系牌 3 分钟（放在最后，轻描淡写）</strong><br />
+- 如果确认了浙大：一句带过，"我也在浙大念过，算您师弟"——<strong>说完就停，立刻切回正事</strong><br />
+- 如果没确认：讲定安中学、讲定安人、讲你想回来做事</p>
+<p><strong>只求三件事（不要求政策、不要求补贴）</strong><br />
+1. 一次部门对接会：科工信局 + 定安产投，我们带方案来<br />
+2. 一家园区企业试点：先免费诊断一家，出报告给园区<br />
+3. 项目挂点：把这件事纳入他的项目台账，专班跟进</p>
+<p><strong>绝对不要说的</strong><br />
+- ❌ 不谈"补贴什么时候到账"——他给不了<br />
+- ❌ 不承诺固投、产值、税收的具体数字——说了做不到就是死罪<br />
+- ❌ 不评价定安的现状（固投掉了四成四这种话，他自己心里清楚，不用你说）<br />
+- ❌ 不替网宇/唯一网络做超出职权的承诺<br />
+- ❌ 不现场要政策、要土地——第二次来再谈<br />
+- ❌ <strong>不主动提校友关系</strong>（除非已确认，且只在最后一句）</p>
+<hr />
+<h2>八、下一步 30 天动作清单</h2>
+<ul>
+<li><input type="checkbox"> <strong>第 1 周</strong>：翻劳动合同竞业条款，确认兼职与同业竞争的边界</li>
+<li><input type="checkbox"> <strong>第 1 周</strong>：设法确认浙大关系（校友会名册 / 托人问 / 公开讲话检索），确认不了就永久放弃这张牌</li>
+<li><input type="checkbox"> <strong>第 2 周</strong>：做一段 90 秒 AI 质检演示视频（公开数据集，本地就能做）</li>
+<li><input type="checkbox"> <strong>第 2 周</strong>：写一页纸方案（食品质检为主，数字智算为辅），结论前置、数字清楚</li>
+<li><input type="checkbox"> <strong>第 3 周</strong>：联系定安县教育局 + 定安中学，谈 AI 课堂公益项目（破冰第一步）</li>
+<li><input type="checkbox"> <strong>第 3 周</strong>：核对《定安县招商引资引荐奖励办法》适用条件</li>
+<li><input type="checkbox"> <strong>第 4 周</strong>：约见县科工信局（潘在河）+ 定安产投，不惊动书记，先把路二推起来</li>
+<li><input type="checkbox"> <strong>第 4 周</strong>：测算海南算力真实成本（电价、带宽、跨省绿电），判断路一是否成立</li>
+<li><input type="checkbox"> <strong>全程</strong>：所有对外文件不使用未核实的数字；不承诺做不到的事</li>
+</ul>
+<hr />
+<h2>九、风险清单</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>说明与对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>浙大关系不实</strong></td>
+<td>公开证据只有百科一条，官方公示无院校。<strong>没确认就绝口不提</strong>。错误使用会直接毁掉信用</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>在职身份冲突</strong></td>
+<td>你是网宇产品中心在职人员，创业方向"工业 AI 落地"与在职业务相邻。<strong>先理清竞业边界</strong>，尽早把"以公司名义合作"和"个人未来落地"分成两条线</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>定安财政紧</strong></td>
+<td>自给率 15.8%，别指望县级现金补贴。要谈只谈省级/自贸港税收政策</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>重资产陷阱</strong></td>
+<td>定安无算力基础、电价无优惠、非重点园区。<strong>任何需要你出大钱的方案直接否掉</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>政绩工程诱惑</strong></td>
+<td>数字人、大屏、展厅最容易拿到政府钱，也最容易做完就死。<strong>现金流优先</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>越权承诺</strong></td>
+<td>你代表不了网宇和唯一网络的决策层。谈合作要留出公司审批的余地</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>县域项目体量小</strong></td>
+<td>定安 GDP 140 亿、常住人口 28.75 万。<strong>单靠定安养不活一门生意</strong>，定安是"根据地 + 样板间 + 政策入口"，真正的市场在海南全省和跨境</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>人事变动</strong></td>
+<td>他是 2025 年 10 月到任的新书记，短期稳定，但不要把全部筹码押在一个人身上。<strong>与县产投、园区运营公司、科工信局同时建立关系</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>附录：数据来源</h2>
+<p><strong>王英诚履历与表态</strong><br />
+- 任前公示与到任：海南省委组织部 2025-10-08 公示；定安县领导干部大会 2025-10-18<br />
+- 人民网专访 2026-01-30：http://hi.people.com.cn/n2/2026/0130/c231190-41488750.html<br />
+- 北京招商 2026-07-23：https://www.hi.chinanews.com.cn/hnnew/2026-07-23/743314.html<br />
+- 县委全会 2026-08-28：https://www.hi.chinanews.com.cn/hnnew/2026-08-28/745111.html<br />
+- 新年第一会 2026-01-06：https://www.hi.chinanews.com.cn/hnnew/2026-01-06/734616.html</p>
+<p><strong>定安经济与产业</strong><br />
+- 定安县统计公报 2023 / 2024 / 2025<br />
+- 定安"十五五"规划纲要（定府〔2026〕18号，2026-04-20）；定安"十五五"规划新闻发布会 2026-09-03<br />
+- 塔岭工业园数据：新华社 2025-09-05；定安"十五五"发布会</p>
+<p><strong>自贸港政策</strong><br />
+- 封关运作：新华社 2025-07-23；国家发改委 2025-12-24<br />
+- 企业所得税：财税〔2020〕31号；国家税务总局海南省税务局公告 2025 年第 2 号<br />
+- 数据出境负面清单：海南省发改委 2025-02-20<br />
+- 国际数据中心发展规定：海南省人大常委会 2024-11-29 通过<br />
+- "人工智能+"行动方案：琼府办〔2026〕6 号，2026-02-18<br />
+- 电价：海南省发改委 发改价格〔2026〕1077号；2026-01 峰谷价差数据</p>
+<p><strong>浙大资源</strong><br />
+- 浙江大学海南研究院：http://www.hnyjy.zju.edu.cn<br />
+- 海南省浙江大学校友会：2009 年成立，会长胡国梁（公开信息）</p>
+<p><strong>完整调研底稿</strong><br />
+- <a href="调研-王英诚履历核实.md">调研-王英诚履历核实.md</a><br />
+- <a href="调研-定安县产业底座.md">调研-定安县产业底座.md</a><br />
+- <a href="调研-自贸港政策与浙大资源.md">调研-自贸港政策与浙大资源.md</a></p>
+</div></div>
+</body>
+</html>

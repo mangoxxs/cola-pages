@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云端竞速 · 网宇×电信 云电竞产品发布会 | MiMo Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0d;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --surface-3: #242428;
+  --border: #2a2a30;
+  --text: #e8e8ec;
+  --text-2: #a0a0a8;
+  --text-3: #6a6a74;
+  --accent: #ff6900;
+  --accent-glow: rgba(255,105,0,.18);
+  --accent-dim: rgba(255,105,0,.06);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,.1);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-w: 1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Noto Sans SC',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── 背景纹理 ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,105,0,.04), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(96,165,250,.03), transparent);
+}
+
+/* ── 顶部导航 ── */
+nav.top-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(11,11,13,.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:700;font-size:.95rem;letter-spacing:-.01em;
+}
+.nav-brand .accent-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent-glow);
+}
+.nav-links{
+  display:flex;gap:.25rem;list-style:none;
+}
+.nav-links a{
+  color:var(--text-2);text-decoration:none;
+  font-size:.82rem;font-weight:500;
+  padding:.45rem .85rem;border-radius:8px;
+  transition:all .2s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-links a .idx{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-3);margin-right:.35rem}
+
+/* ── Hero ── */
+.hero{
+  position:relative;z-index:1;
+  padding:10rem 2rem 6rem;
+  text-align:center;max-width:var(--max-w);margin:0 auto;
+}
+.hero .tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem 1rem;border-radius:100px;
+  background:var(--accent-dim);border:1px solid rgba(255,105,0,.15);
+  font-size:.78rem;font-weight:500;color:var(--accent);
+  margin-bottom:2rem;
+}
+.hero .tag .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+
+.hero h1{
+  font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;
+  letter-spacing:-.03em;line-height:1.1;margin-bottom:1.5rem;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero .subtitle{
+  font-size:1.15rem;color:var(--text-2);font-weight:400;
+  max-width:600px;margin:0 auto 2.5rem;
+}
+.hero .meta-row{
+  display:flex;justify-content:center;gap:1.5rem;
+  flex-wrap:wrap;font-size:.85rem;color:var(--text-3);
+  font-family:'JetBrains Mono',monospace;
+}
+.hero .meta-row span{display:flex;align-items:center;gap:.4rem}
+.hero .meta-row .divider{width:1px;height:16px;background:var(--border)}
+
+/* ── 通用区块 ── */
+section{padding:5rem 2rem;position:relative;z-index:1}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+
+.section-header{margin-bottom:3.5rem}
+.section-header .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;color:var(--accent);font-weight:600;
+  letter-spacing:.15em;margin-bottom:.75rem;
+}
+.section-header h2{
+  font-size:2rem;font-weight:800;letter-spacing:-.02em;
+  margin-bottom:.75rem;
+}
+.section-header p{color:var(--text-2);font-size:1.05rem;max-width:600px}
+
+/* ── 数字指标 ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.75rem;
+  transition:all .3s;
+}
+.stat-card:hover{border-color:var(--accent);box-shadow:0 0 24px var(--accent-dim)}
+.stat-card .label{
+  font-size:.75rem;color:var(--text-3);font-weight:500;
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;
+}
+.stat-card .value{
+  font-size:2.5rem;font-weight:900;letter-spacing:-.02em;
+  margin-bottom:.3rem;
+}
+.stat-card .note{font-size:.82rem;color:var(--text-2)}
+
+/* ── 议程时间线 ── */
+.timeline{display:flex;flex-direction:column;gap:.75rem}
+.timeline-item{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:1.5rem;padding:1.25rem 1.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);transition:all .25s;
+}
+.timeline-item:hover{border-color:var(--accent);background:var(--surface-2)}
+.timeline-item .time{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;color:var(--accent);font-weight:600;
+  padding-top:.15rem;
+}
+.timeline-item .info .title{
+  font-weight:600;font-size:.95rem;margin-bottom:.2rem;
+}
+.timeline-item .info .desc{
+  font-size:.8rem;color:var(--text-3);
+}
+.timeline-item.highlight{
+  border-color:var(--accent);background:var(--accent-dim);
+}
+.timeline-item.break{
+  opacity:.5;font-style:italic;
+}
+
+/* ── 套餐卡片（签约政策） ── */
+.plan-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+}
+.plan-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;position:relative;
+  transition:all .3s;display:flex;flex-direction:column;gap:1.25rem;
+}
+.plan-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.plan-card.featured{
+  border-color:var(--accent);
+  background:linear-gradient(180deg,var(--accent-dim),var(--surface));
+  box-shadow:0 0 40px var(--accent-dim);
+}
+.plan-card .badge{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.25rem 1rem;
+  border-radius:100px;letter-spacing:.04em;
+}
+.plan-card .plan-name{font-size:.82rem;color:var(--text-3);font-weight:500}
+.plan-card .plan-price{font-size:2.2rem;font-weight:900;letter-spacing:-.02em}
+.plan-card .plan-price .unit{font-size:.9rem;font-weight:400;color:var(--text-3)}
+.plan-card .plan-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.plan-card .plan-features li{
+  font-size:.85rem;color:var(--text-2);display:flex;align-items:center;gap:.5rem;
+}
+.plan-card .plan-features li .check{color:var(--green);font-weight:700}
+.plan-card .btn{
+  display:block;text-align:center;padding:.85rem;border-radius:var(--radius-sm);
+  font-weight:600;font-size:.9rem;text-decoration:none;
+  transition:all .2s;
+}
+.plan-card .btn-primary{
+  background:var(--accent);color:#fff;
+}
+.plan-card .btn-primary:hover{background:#e85d00}
+.plan-card .btn-outline{
+  background:transparent;color:var(--text);border:1px solid var(--border);
+}
+.plan-card .btn-outline:hover{border-color:var(--accent);background:var(--surface-2)}
+
+/* ── TCO 对比表 ── */
+.compare-table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;font-size:.88rem;
+}
+.compare-table thead th{
+  background:var(--surface-2);padding:1rem 1.25rem;
+  text-align:left;font-weight:600;font-size:.8rem;
+  color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:1px solid var(--border);
+}
+.compare-table tbody td{
+  padding:1rem 1.25rem;border-bottom:1px solid var(--border);
+}
+.compare-table tbody tr:last-child td{border-bottom:none}
+.compare-table tbody tr:hover{background:var(--surface)}
+.compare-table .save{color:var(--green);font-weight:700}
+.compare-table .total-row td{
+  background:var(--accent-dim);font-weight:700;font-size:.92rem;
+}
+
+/* ── 嘉宾网格 ── */
+.guest-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+}
+.guest-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  transition:all .25s;
+}
+.guest-card:hover{border-color:var(--text-3)}
+.guest-card .g-count{
+  font-size:2rem;font-weight:900;margin-bottom:.25rem;
+}
+.guest-card .g-label{font-size:.82rem;color:var(--text-3);font-weight:500}
+.guest-card .g-detail{font-size:.78rem;color:var(--text-2);margin-top:.5rem}
+
+/* ── 两栏 ── */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+}
+.info-block{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+}
+.info-block h3{
+  font-size:1.1rem;font-weight:700;margin-bottom:1rem;
+}
+.info-block ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.info-block ul li{
+  font-size:.88rem;color:var(--text-2);
+  padding-left:1.2rem;position:relative;
+}
+.info-block ul li::before{
+  content:'';position:absolute;left:0;top:.55rem;
+  width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+
+/* ── Footer ── */
+footer{
+  border-top:1px solid var(--border);padding:3rem 2rem;
+  text-align:center;position:relative;z-index:1;
+}
+footer .colophon{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;color:var(--text-3);
+  display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;
+}
+footer .issn{letter-spacing:.1em}
+
+/* ── 响应式 ── */
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-grid,.guest-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:60px 1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  section{padding:3rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── 导航 ── -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span class="accent-dot"></span>
+    <span>云端竞速 · Plan</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#overview"><span class="idx">01</span>概览</a></li>
+    <li><a href="#agenda"><span class="idx">02</span>议程</a></li>
+    <li><a href="#compare"><span class="idx">03</span>算账</a></li>
+    <li><a href="#plan"><span class="idx">04</span>政策</a></li>
+    <li><a href="#guests"><span class="idx">05</span>嘉宾</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" id="top">
+  <div class="tag"><span class="dot"></span>MiMo Event Plan · 2026.06.30</div>
+  <h1>云端<span class="accent">竞速</span></h1>
+  <p class="subtitle">
+    网宇集团 × 东莞电信 云电竞产品联合发布会。<br>
+    算力下沉，电竞上云——东莞网吧行业的范式转移。
+  </p>
+  <div class="meta-row">
+    <span>📍 东莞信息大厦</span>
+    <span class="divider"></span>
+    <span>📅 2026.06.30 Tue</span>
+    <span class="divider"></span>
+    <span>👥 ~200人</span>
+    <span class="divider"></span>
+    <span>🕐 13:30–17:30</span>
+  </div>
+</section>
+
+<!-- ── 01 概览 ── -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">01 · OVERVIEW</div>
+      <h2>活动核心指标</h2>
+      <p>半天时间，四个目标，一张答卷。</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">目标触达</div>
+        <div class="value">80<span style="font-size:1.2rem;font-weight:400;color:var(--text-3)">+</span></div>
+        <div class="note">网吧/电竞酒店业主</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">现场签约</div>
+        <div class="value" style="color:var(--accent)">10<span style="font-size:1.2rem;font-weight:400;color:var(--text-3)">+</span></div>
+        <div class="note">意向签约目标 · 30天转化30家</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">三年节省</div>
+        <div class="value" style="color:var(--green)">140<span style="font-size:1.2rem;font-weight:400;color:var(--text-3)">万</span></div>
+        <div class="note">100台规模 · 传统方案 vs 云电竞</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">活动预算</div>
+        <div class="value">8<span style="font-size:1.2rem;font-weight:400;color:var(--text-3)">万</span></div>
+        <div class="note">预估中位数 · 含体验区+物料+茶歇</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 议程 ── -->
+<section id="agenda">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">02 · AGENDA</div>
+      <h2>议程设计</h2>
+      <p>不是"领导念稿子"，是看得到、玩得到、算得清。</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">13:00</div>
+        <div class="info"><div class="title">签到 + 体验区开放</div><div class="desc">自由体验云电竞Demo区，6台机器覆盖3A大作与竞技网游</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">13:35</div>
+        <div class="info"><div class="title">电信致辞</div><div class="desc">东莞电信副总：云网融合战略，电竞是重要场景</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">13:45</div>
+        <div class="info"><div class="title">网宇致辞</div><div class="desc">王宇杰董事长：网宇算力底座，赋能东莞数字娱乐</div></div>
+      </div>
+      <div class="timeline-item highlight">
+        <div class="time">13:55</div>
+        <div class="info"><div class="title">⭐ 产品发布 — 深哥主讲</div><div class="desc">技术架构 + 产品矩阵 + 商业模式，15分钟核心演讲</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">14:10</div>
+        <div class="info"><div class="title">联合启动仪式</div><div class="desc">网宇×电信领导共同启动 + 首批3-5家种子客户签约仪式</div></div>
+      </div>
+      <div class="timeline-item highlight">
+        <div class="time">14:25</div>
+        <div class="info"><div class="title">💰 算账环节</div><div class="desc">100台规模旧方案 vs 云电竞，三年TCO现场演示</div></div>
+      </div>
+      <div class="timeline-item break">
+        <div class="time">14:45</div>
+        <div class="info"><div class="title">茶歇 + 深度体验</div><div class="desc">自由交流，15分钟</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">15:00</div>
+        <div class="info"><div class="title">标杆案例分享</div><div class="desc">已落地云电竞客户现场证言或视频连线</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">15:20</div>
+        <div class="info"><div class="title">监管政策解读</div><div class="desc">市文广旅体局/工信局致辞，行业规范+政策支持</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">15:35</div>
+        <div class="info"><div class="title">生态伙伴分享</div><div class="desc">硅基大陆（硬件）+ 顺网/安士维（软件）</div></div>
+      </div>
+      <div class="timeline-item highlight">
+        <div class="time">15:55</div>
+        <div class="info"><div class="title">🎙 圆桌论坛</div><div class="desc">「云电竞：是噱头还是趋势？」深哥主持，四方对话</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">16:25</div>
+        <div class="info"><div class="title">政策发布 + 签约通道</div><div class="desc">首批合作网吧专属政策发布，限时优惠</div></div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">16:45</div>
+        <div class="info"><div class="title">抽奖 + 闭幕</div><div class="desc">电竞椅/半年免服务费/显卡 + 合影</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 算账 ── -->
+<section id="compare">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">03 · TCO COMPARISON</div>
+      <h2>一笔账，算给老板听</h2>
+      <p>100 台规模网吧，传统自建 vs 网宇×电信云电竞，三年总账。</p>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>对比项</th>
+          <th>传统自建</th>
+          <th>云电竞方案</th>
+          <th>差额</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>硬件首期投入（100台）</td>
+          <td>80–120 万</td>
+          <td>15–25 万</td>
+          <td class="save">省 60–95 万</td>
+        </tr>
+        <tr>
+          <td>硬件三年折旧</td>
+          <td>60–80 万</td>
+          <td>0</td>
+          <td class="save">省 60–80 万</td>
+        </tr>
+        <tr>
+          <td>年电费（100台×15h）</td>
+          <td>8–12 万</td>
+          <td>2–3 万</td>
+          <td class="save">省 5–9 万</td>
+        </tr>
+        <tr>
+          <td>年运维人力</td>
+          <td>1–2 人专职网管</td>
+          <td>0.5 人（远程运维）</td>
+          <td class="save">省 4–8 万</td>
+        </tr>
+        <tr>
+          <td>游戏更新/系统维护</td>
+          <td>每月 2–3 次全盘</td>
+          <td>统一镜像推送</td>
+          <td class="save">零运维窗口</td>
+        </tr>
+        <tr>
+          <td>硬件升级周期</td>
+          <td>18–24 个月</td>
+          <td>0（算力池按需扩容）</td>
+          <td class="save">弹性</td>
+        </tr>
+        <tr class="total-row">
+          <td>三年总成本</td>
+          <td>≈ 200–280 万</td>
+          <td>≈ 100–140 万</td>
+          <td class="save">省 100–140 万</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 04 签约政策 ── -->
+<section id="plan">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">04 · TOKEN PLAN</div>
+      <h2>首批合作政策</h2>
+      <p>限时优惠，7月15日截止。选一个方案，今天签约。</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-name">试点优惠</div>
+        <div class="plan-price">7<span class="unit">折</span></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>首年服务费 7 折</li>
+          <li><span class="check">✓</span>云终端买10送1</li>
+          <li><span class="check">✓</span>签约截止 7月15日</li>
+        </ul>
+        <a href="#" class="btn btn-outline">了解详情</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="badge">推荐</div>
+        <div class="plan-name">免费试用</div>
+        <div class="plan-price">30<span class="unit">天</span></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>前30天免服务费</li>
+          <li><span class="check">✓</span>电信宽带免费提速</li>
+          <li><span class="check">✓</span>专属技术经理1对1</li>
+          <li><span class="check">✓</span>签约截止 7月15日</li>
+        </ul>
+        <a href="#" class="btn btn-primary">立即签约</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">标杆补贴</div>
+        <div class="plan-price">10<span class="unit">家</span></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>首年服务费 7 折</li>
+          <li><span class="check">✓</span>额外服务器资源赠送</li>
+          <li><span class="check">✓</span>首批10家名额</li>
+          <li><span class="check">✓</span>联合品牌推广支持</li>
+        </ul>
+        <a href="#" class="btn btn-outline">了解详情</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 嘉宾 ── -->
+<section id="guests">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">05 · GUESTS</div>
+      <h2>嘉宾构成</h2>
+      <p>180–220 人规模，五类核心群体。</p>
+    </div>
+    <div class="guest-grid">
+      <div class="guest-card">
+        <div class="g-count">80–100</div>
+        <div class="g-label">网吧/电竞酒店业主</div>
+        <div class="g-detail">电信各区分公司定向邀请，重点长安·虎门·东城·南城</div>
+      </div>
+      <div class="guest-card">
+        <div class="g-count">10–15</div>
+        <div class="g-label">东莞电信领导</div>
+        <div class="g-detail">市公司副总 + 政企部 + 云中台 + 各区县经理</div>
+      </div>
+      <div class="guest-card">
+        <div class="g-count">5–8</div>
+        <div class="g-label">行业监管单位</div>
+        <div class="g-detail">市文广旅体局 · 市工信局 · 省通管局东莞办</div>
+      </div>
+      <div class="guest-card">
+        <div class="g-count">15–20</div>
+        <div class="g-label">设备/方案厂家</div>
+        <div class="g-detail">硅基大陆 · 顺网/安士维 · GPU厂商 · 外设厂商</div>
+      </div>
+      <div class="guest-card">
+        <div class="g-count">10–15</div>
+        <div class="g-label">网宇集团</div>
+        <div class="g-detail">董事长王宇杰 + 副总裁 + 产品中心 + 市场部</div>
+      </div>
+      <div class="guest-card">
+        <div class="g-count">5–10</div>
+        <div class="g-label">媒体/自媒体</div>
+        <div class="g-detail">东莞日报 · 东莞电视台 · B站电竞垂类UP主</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 关键时间线 ── -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="num">06 · TIMELINE</div>
+      <h2>倒排计划</h2>
+      <p>26天倒计时，每天有动作。</p>
+    </div>
+    <div class="two-col">
+      <div class="info-block">
+        <h3>筹备期</h3>
+        <ul>
+          <li>6/5 — 与电信确认联合主办框架</li>
+          <li>6/6 — 向王宇杰汇报，确认预算</li>
+          <li>6/10 — H5邀请函上线分发</li>
+          <li>6/12 — 演讲Keynote初稿</li>
+          <li>6/15 — 向监管单位发正式邀请函</li>
+          <li>6/18 — 嘉宾名单第一轮确认</li>
+          <li>6/20 — 主持人确认 + 物料定稿</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>冲刺期</h3>
+        <ul>
+          <li>6/22 — 圆桌嘉宾确认 + 话题对稿</li>
+          <li>6/25 — Keynote终稿 + 手册送印</li>
+          <li>6/27 — 签约政策内部审批完成</li>
+          <li>6/28 — 全场流程彩排</li>
+          <li>6/29 — 场地搭建 + 设备调试</li>
+          <li>6/30 — 🚀 活动日 12:00全员就位</li>
+          <li>7/1-3 — 新闻稿发布 + 客户回访</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="colophon">
+    <span>网宇集团 × 东莞电信</span>
+    <span>产品中心 · 深哥</span>
+    <span class="issn">EVENT-PLAN · 2026.06 · V1.0</span>
+  </div>
+</footer>
+
+</body>
+</html>

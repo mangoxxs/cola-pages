@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乔天润集团深度研究 · SD-WAN交流方案</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #1a1d27; --border: #2a2d3a; --text: #e1e4ea; --dim: #7b8191;
+    --accent: #5b9bd5; --accent2: #4ec9b0; --warm: #d4a853; --tag-bg: #222635;
+    --highlight: #1e2938; --danger-bg: rgba(220,80,80,.1); --success-bg: rgba(78,201,176,.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; max-width: 900px; margin: 0 auto; }
+  
+  .hero { padding: 44px 32px 32px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #1a1d2e 0%, var(--bg) 100%); }
+  .hero .badge { display: inline-block; font-size: .72rem; padding: 3px 10px; border-radius: 4px; background: var(--success-bg); color: var(--accent2); margin-bottom: 12px; }
+  .hero h1 { font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1.3; }
+  .hero .sub { color: var(--dim); font-size: .9rem; margin-top: 8px; }
+  .hero .meta { display: flex; gap: 20px; margin-top: 16px; font-size: .82rem; color: var(--dim); }
+  
+  .content { padding: 28px 32px 48px; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 1.1rem; font-weight: 700; color: #fff; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-title .num { background: var(--accent); color: #fff; width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: .74rem; font-weight: 700; flex-shrink: 0; }
+  
+  .kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+  .kpi .val { font-size: 1.4rem; font-weight: 700; color: var(--accent2); }
+  .kpi .lbl { font-size: .72rem; color: var(--dim); margin-top: 2px; }
+  
+  .info-table { width: 100%; font-size: .84rem; border-collapse: collapse; margin: 10px 0; }
+  .info-table td { padding: 6px 8px; border-bottom: 1px solid rgba(42,45,58,.4); }
+  .info-table td:first-child { color: var(--dim); width: 110px; }
+  
+  .callout { padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: .84rem; }
+  .callout.info { background: rgba(91,155,213,.08); border-left: 3px solid var(--accent); }
+  .callout.warm { background: rgba(212,168,83,.08); border-left: 3px solid var(--warm); }
+  .callout strong { color: var(--warm); }
+  
+  .tag { font-size: .72rem; padding: 2px 8px; border-radius: 4px; background: var(--tag-bg); color: var(--dim); }
+  .tag.green { background: var(--success-bg); color: var(--accent2); }
+  .tag.blue { background: rgba(91,155,213,.12); color: var(--accent); }
+  
+  h3 { font-size: .95rem; font-weight: 600; color: #fff; margin: 16px 0 8px; }
+  h4 { font-size: .88rem; font-weight: 600; color: var(--text); margin: 12px 0 6px; }
+  
+  .scenario { background: var(--highlight); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 10px 0; }
+  .scenario .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .scenario .head .icon { font-size: 1.2rem; }
+  .scenario .head strong { color: #fff; font-size: .9rem; }
+  .scenario p { font-size: .82rem; color: var(--dim); line-height: 1.6; }
+  
+  .talk-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 10px 0; }
+  .talk-box .stage { font-size: .72rem; color: var(--accent2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .talk-box .question { font-size: .88rem; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .talk-box .answer { font-size: .82rem; color: var(--dim); line-height: 1.65; }
+  .talk-box .tip { margin-top: 8px; padding: 6px 10px; background: rgba(212,168,83,.08); border-radius: 4px; font-size: .76rem; color: var(--warm); }
+  
+  .prod-table { width: 100%; font-size: .82rem; border-collapse: collapse; }
+  .prod-table th { text-align: left; padding: 8px; background: var(--highlight); color: var(--dim); font-weight: 600; font-size: .74rem; border-bottom: 1px solid var(--border); }
+  .prod-table td { padding: 8px; border-bottom: 1px solid rgba(42,45,58,.4); }
+  .prod-table tr:hover td { background: rgba(255,255,255,.02); }
+  
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .footer { text-align: center; font-size: .7rem; color: var(--dim); padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">走访准备材料 · 2026.06.03</div>
+  <h1>乔天润集团深度研究<br>SD-WAN + 网宇安全方案</h1>
+  <div class="sub">天润医疗集团（乔天润）· 东莞麻涌走访交流方案</div>
+  <div class="meta">目标：SD-WAN组网 · 网络安全合规 · 连锁信息化 · 交流话术 | 深哥 · 网宇集团</div>
+</div>
+
+<div class="content">
+
+<!-- ====== 一、企业画像 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">1</span> 乔天润集团画像</div>
+  
+  <table class="info-table">
+    <tr><td>全称</td><td>天润医疗管理集团（乔天润为东莞落地点）</td></tr>
+    <tr><td>品牌</td><td>添润医疗 TIRAIN</td></tr>
+    <tr><td>成立</td><td>2011年 · 深圳</td></tr>
+    <tr><td>创始人</td><td>罗冠捷（董事长，全国工商联美容化妆品业商会副会长）</td></tr>
+    <tr><td>东莞实体</td><td>乔天润综合门诊（东莞）有限公司 · 2026.01注册 · 2026.04乔迁麻涌</td></tr>
+    <tr><td>东莞地址</td><td>麻涌镇水乡大道麻涌段3号6栋308室</td></tr>
+    <tr><td>东莞法人</td><td>张扬娟</td></tr>
+    <tr><td>定位</td><td>女性私密医疗专科连锁 + 医疗美容 + 抗衰老</td></tr>
+  </table>
+
+  <div class="kpi-grid" style="margin-top:12px">
+    <div class="kpi"><div class="val">20+</div><div class="lbl">已开分院</div></div>
+    <div class="kpi"><div class="val">18</div><div class="lbl">覆盖城市</div></div>
+    <div class="kpi"><div class="val">55+</div><div class="lbl">规划分院</div></div>
+    <div class="kpi"><div class="val">2000+</div><div class="lbl">员工规模</div></div>
+    <div class="kpi"><div class="val">40+</div><div class="lbl">专利技术</div></div>
+    <div class="kpi"><div class="val">100+</div><div class="lbl">医生团队</div></div>
+    <div class="kpi"><div class="val">20万+</div><div class="lbl">服务客户</div></div>
+    <div class="kpi"><div class="val">16年</div><div class="lbl">专注私密医疗</div></div>
+  </div>
+  
+  <div class="callout info">
+    <strong>判断：</strong>天润医疗处于高速扩张期（20→55分院），且创始人明确将"系统信息化""经营规范化"列入"七化"战略——<strong>这正是SD-WAN和网络安全方案的最佳切入窗口。</strong>
+  </div>
+</div>
+
+<!-- ====== 二、战略解码 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">2</span> 天润"七化"战略 × IT需求映射</div>
+  <p style="font-size:.82rem;color:var(--dim);margin-bottom:12px">罗冠捷在董事长寄语中明确提出"一心·三高·七化"长期战略，其中多项与网络/安全直接相关：</p>
+  
+  <table class="prod-table">
+    <tr><th style="width:18%">战略维度</th><th>原文/内涵</th><th style="width:22%">IT需求映射</th><th style="width:15%">匹配产品</th></tr>
+    <tr>
+      <td><span class="tag green">系统信息化</span></td>
+      <td>企业发展的七大计划之一，信息化是行动指南</td>
+      <td>20+分院互联互通、统一管理系统</td>
+      <td><span class="tag blue">SD-WAN</span></td>
+    </tr>
+    <tr>
+      <td><span class="tag green">组织平台化</span></td>
+      <td>平台化管理多城市分支机构</td>
+      <td>中心节点+分支节点的平台型网络架构</td>
+      <td><span class="tag blue">SD-WAN组网</span></td>
+    </tr>
+    <tr>
+      <td><span class="tag green">经营规范化</span></td>
+      <td>合法合规，以客户价值为中心</td>
+      <td>医疗数据合规（等保/个人信息保护法）</td>
+      <td><span class="tag blue">网宇安全</span></td>
+    </tr>
+    <tr>
+      <td><span class="tag green">运营精细化</span></td>
+      <td>精细化运营管理</td>
+      <td>网络流量可视化、带宽智能调度</td>
+      <td><span class="tag blue">SD-WAN</span></td>
+    </tr>
+    <tr>
+      <td><span class="tag green">企业品牌化</span></td>
+      <td>成为国际卓越品牌</td>
+      <td>品牌信息安全、防数据泄露</td>
+      <td><span class="tag blue">数据安全</span></td>
+    </tr>
+  </table>
+
+  <div class="callout warm">
+    <strong>切入话术：</strong>"罗董事长把'系统信息化'列入七化战略，说明你们对信息化已经想得很清楚了。我们不是来推销产品的，是想帮你们把'七化'中的信息化部分落地——从20家到55家，网络和安全是绕不过去的基础设施。"
+  </div>
+</div>
+
+<!-- ====== 三、需求挖掘 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">3</span> 四大结合场景</div>
+
+  <div class="scenario">
+    <div class="head"><span class="icon">🏥</span><strong>场景一：20→55分院扩张，组网复杂度激增</strong></div>
+    <p>目前20家分院分布在18个城市，计划扩张至55家。每家分院需要访问总部的HIS/EMR系统、PACS影像系统、CRM客户管理系统。如果每条专线单独拉光纤，成本高、周期长、管理复杂。</p>
+    <p style="margin-top:6px"><strong>方案：</strong>SD-WAN混合组网（MPLS+互联网+4G/5G备份），一条线路接入、自动选路、智能QoS。新开分院3天通网，比传统专线快10倍。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="head"><span class="icon">🔒</span><strong>场景二：医疗数据安全合规（等保+个保法）</strong></div>
+    <p>医美行业涉及大量患者隐私：病历、手术记录、私密影像、基因检测数据。根据《个人信息保护法》，医疗健康信息属于"敏感个人信息"，泄露最高可罚5000万或年营收5%。天润20万客户数据是核心资产。</p>
+    <p style="margin-top:6px"><strong>方案：</strong>网宇安全全栈——等保二级/三级咨询+实施、数据加密传输与存储、DLP防泄露、数据库审计、终端安全管控。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="head"><span class="icon">📡</span><strong>场景三：东莞麻涌总部的中心化需求</strong></div>
+    <p>乔天润落户麻涌，很可能是华南新总部或运营中心。作为中心节点，需要承载全国20+分院的数据汇聚、CRM/ERP/EMR系统部署、视频会议/远程会诊等。网络中断=全国停摆。</p>
+    <p style="margin-top:6px"><strong>方案：</strong>麻涌总部部署双线冗余+SD-WAN中心网关+下一代防火墙（NGFW），实现99.99%可用性。分支通过SD-WAN隧道安全接入。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="head"><span class="icon">🌐</span><strong>场景四：海外分支（日本+波士顿）的跨境组网</strong></div>
+    <p>天润在日本有"国际私密医学中心"，在波士顿有"抗衰研究基地"。跨境医疗数据传输涉及数据出境安全评估，网络延迟和质量直接影响远程协作效果。</p>
+    <p style="margin-top:6px"><strong>方案：</strong>SD-WAN跨境专线+数据出境合规咨询。国内POP节点就近接入，海外通过国际SD-WAN骨干网优化延迟。</p>
+  </div>
+</div>
+
+<!-- ====== 四、产品匹配 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">4</span> 产品匹配方案</div>
+  
+  <table class="prod-table">
+    <tr><th>天润痛点</th><th>推荐产品</th><th>核心价值</th><th>预估</th></tr>
+    <tr>
+      <td>20→55分院互联</td>
+      <td>SD-WAN企业组网</td>
+      <td>快速开通、智能路由、统一管理</td>
+      <td>20+节点</td>
+    </tr>
+    <tr>
+      <td>麻涌总部高可用</td>
+      <td>双线BGP + NGFW</td>
+      <td>99.99%可用、入侵防御、应用识别</td>
+      <td>1中心</td>
+    </tr>
+    <tr>
+      <td>医疗数据合规</td>
+      <td>等保咨询+实施</td>
+      <td>等保二级/三级全流程</td>
+      <td>覆盖全体系</td>
+    </tr>
+    <tr>
+      <td>患者隐私防泄露</td>
+      <td>数据安全套件（DLP+加密+审计）</td>
+      <td>防内部泄露、加密存储、操作审计</td>
+      <td>全节点</td>
+    </tr>
+    <tr>
+      <td>分支终端安全</td>
+      <td>终端安全管控（EDR）</td>
+      <td>防勒索、防病毒、远程管控</td>
+      <td>全终端</td>
+    </tr>
+    <tr>
+      <td>海外分支连接</td>
+      <td>SD-WAN跨境版</td>
+      <td>低延迟、合规出境</td>
+      <td>日本+美国</td>
+    </tr>
+    <tr>
+      <td>远程会诊/视频</td>
+      <td>SD-WAN QoS + 视频优化</td>
+      <td>保障视频质量、不丢包</td>
+      <td>按需</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ====== 五、交流话术 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">5</span> 交流话术（按对话进程编排）</div>
+
+  <!-- 开场 -->
+  <div class="talk-box">
+    <div class="stage">阶段一 · 破冰</div>
+    <div class="question">"罗总/张总，听说天润从20家要扩张到55家，这个速度在医美行业很少见。这么多分院，信息化管理怎么跟得上？"</div>
+    <div class="answer">（引导对方说出信息化痛点——大概率会说"系统正在规划"或"确实有挑战"。<strong>这是打开SD-WAN话题的最佳时机。</strong>）</div>
+  </div>
+
+  <!-- 切入SD-WAN -->
+  <div class="talk-box">
+    <div class="stage">阶段二 · 痛点共鸣</div>
+    <div class="question">"我们服务过很多连锁医疗企业，有一个共同的坎：分院越多，网络越乱。有的分院拉专线要等一个月，有的分院网络不稳定导致系统卡顿，医生没办法调病历、看影像。天润现在有没有遇到过这些？"</div>
+    <div class="answer">（大概率会有共鸣——20家分院分散在18城，网络质量一定参差不齐。）</div>
+    <div class="tip">💡 技巧：先讲行业通病，让对方自己说出来，而不是你告诉他"你需要SD-WAN"</div>
+  </div>
+
+  <!-- 数据安全 -->
+  <div class="talk-box">
+    <div class="stage">阶段三 · 硬需求</div>
+    <div class="question">"还有一个特别重要的事——数据安全。天润有20万客户，每个人的病历、影像、私密数据都在系统里。现在《个人信息保护法》对医疗数据的处罚非常重。天润这边等保做了吗？数据合规这块是怎么考虑的？"</div>
+    <div class="answer">（如果对方说"还没做"或"正在看"——这就是网宇安全产品的直接入口。如果对方说"做了"——追问"做到几级了？谁做的？覆盖全部分院了吗？"）</div>
+    <div class="tip">💡 技巧：用合规压力驱动，但不恐吓。重点强调"20万客户数据是你们的命根子"</div>
+  </div>
+
+  <!-- 展示方案 -->
+  <div class="talk-box">
+    <div class="stage">阶段四 · 方案展示</div>
+    <div class="question">"罗董事长在战略里写了'系统信息化'和'组织平台化'，我特别认同。我简单说一下我们的思路——不是卖一堆设备给你，是帮你用一套SD-WAN把全国分院连起来，同时把安全和合规一起做了。新开一家分院，3天就能通网、通系统、通安全。你听听看是不是你们要的方向？"</div>
+    <div class="answer">（然后展示3-4页PPT：拓扑图→部署节奏→安全合规清单→投入产出）</div>
+  </div>
+
+  <!-- 应对质疑 -->
+  <div class="talk-box">
+    <div class="stage">阶段五 · 应对质疑</div>
+    <div class="question">对方可能问："我们本来就要拉专线，SD-WAN跟专线有什么区别？"</div>
+    <div class="answer">"专线解决的是'通'的问题，SD-WAN解决的是'管'的问题。你20家分院拉20条专线，一个月账单来了你都不知道哪条在用、哪条闲置。SD-WAN让你一眼看到每家分院的网络状况，哪条线路快用哪条，省30%以上带宽成本。最关键的是——安全策略可以一键下发，不用每家分院单独配。"</div>
+  </div>
+
+  <div class="talk-box">
+    <div class="stage">⛔ 禁忌</div>
+    <div class="question">这些不要说：</div>
+    <div class="answer">
+      ❌ "你们医美行业很乱" → 贬低客户的行业<br>
+      ❌ "SD-WAN很便宜" → 先讲价值，再讲成本<br>
+      ❌ "我们跟XX医院合作过" → 天润是私密医疗，不要提综合医院案例<br>
+      ❌ 大段背技术参数 → 讲场景和结果
+    </div>
+  </div>
+</div>
+
+<!-- ====== 六、推进路径 ====== -->
+<div class="section">
+  <div class="section-title"><span class="num">6</span> 推进路径建议</div>
+  
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:.82rem">
+    <div class="scenario">
+      <div class="head"><strong style="color:var(--accent2);font-size:.82rem">第一步</strong></div>
+      <p>本次走访建立关系、了解信息化现状和痛点</p>
+    </div>
+    <div class="scenario">
+      <div class="head"><strong style="color:var(--accent2);font-size:.82rem">第二步</strong></div>
+      <p>一周内出个性化方案（拓扑+报价+实施计划）</p>
+    </div>
+    <div class="scenario">
+      <div class="head"><strong style="color:var(--accent2);font-size:.82rem">第三步</strong></div>
+      <p>试点：先做麻涌总部+2家分院，跑通再铺开</p>
+    </div>
+    <div class="scenario">
+      <div class="head"><strong style="color:var(--accent2);font-size:.82rem">第四步</strong></div>
+      <p>全国55家分院SD-WAN全覆盖+安全合规落地</p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div style="font-size:.82rem;color:var(--dim)">
+  <p><strong>走访前的快速 checklist：</strong></p>
+  <p>✅ 了解天润"一心·三高·七化"战略 → 话术围绕七化展开</p>
+  <p>✅ 记住关键数字：20家→55家 / 18城 / 20万客户 / 2000员工</p>
+  <p>✅ 核心切入：系统信息化 + 医疗数据合规</p>
+  <p>✅ 不要硬推产品，先听对方痛点</p>
+  <p>✅ 罗冠捷可能不在麻涌现场（他常驻深圳总部），对接人可能是张扬娟或其他运营负责人</p>
+</div>
+
+</div>
+
+<div class="footer">乔天润集团深度研究 · SD-WAN+网宇安全方案 · 深哥走访准备 · 2026.06.03</div>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天安数码城 × 网宇集团 AI 园区平台 · 方案框架思维导图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: linear-gradient(160deg, #f4f7fe 0%, #eef1fb 45%, #f6f3fd 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    overflow-x: auto;
+  }
+
+  /* ── 背景光球 ── */
+  .bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35; animation: float 16s ease-in-out infinite; }
+  .orb-1 { width: 400px; height: 400px; background: #7c9cff; top: -100px; left: -80px; }
+  .orb-2 { width: 340px; height: 340px; background: #c4b5fd; bottom: -80px; right: -60px; animation-delay: -6s; }
+  .orb-3 { width: 280px; height: 280px; background: #a7f3d0; top: 42%; left: 44%; opacity: .22; animation-delay: -10s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-28px) scale(1.06); }
+  }
+
+  /* ── 顶栏 ── */
+  header { position: relative; z-index: 1; text-align: center; padding: 36px 24px 4px; }
+  header h1 {
+    font-size: 27px; font-weight: 800; letter-spacing: 1px;
+    background: linear-gradient(120deg, #4f46e5, #7c3aed 55%, #0ea5e9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header .sub { margin-top: 10px; font-size: 13.5px; color: #64748b; }
+  header .sub b { color: #4f46e5; font-weight: 600; }
+
+  .toolbar { position: relative; z-index: 1; text-align: center; margin-top: 14px; display: flex; gap: 10px; justify-content: center; }
+  .toolbar button {
+    font-size: 12.5px; color: #4f46e5; background: rgba(255,255,255,.8); border: 1px solid #c7d2fe;
+    border-radius: 999px; padding: 7px 18px; cursor: pointer; transition: .2s; backdrop-filter: blur(8px);
+    font-family: inherit;
+  }
+  .toolbar button:hover { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+  /* ── 导图主体 ── */
+  .mindmap {
+    position: relative; z-index: 1;
+    display: flex; align-items: flex-start; justify-content: center; gap: 64px;
+    padding: 34px 36px 56px; max-width: 1760px; margin: 0 auto;
+  }
+  .tree { flex: 1; display: flex; flex-direction: column; gap: 26px; max-width: 660px; min-width: 0; }
+  .tree-left { align-items: flex-end; }
+  .tree-right { align-items: flex-start; }
+
+  /* ── 分支行：children 在外侧，一级卡片靠中心 ── */
+  .branch-row { display: flex; align-items: center; width: 100%; }
+  .tree-left .branch-row { flex-direction: row; justify-content: flex-start; }
+  .tree-right .branch-row { flex-direction: row-reverse; justify-content: flex-end; }
+
+  /* ── 子节点 ── */
+  .children { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; transition: opacity .2s; }
+  .tree-left .children { border-right: 2px solid var(--soft); margin-right: 20px; padding-right: 20px; align-items: flex-end; }
+  .tree-right .children { border-left: 2px solid var(--soft); margin-left: 20px; padding-left: 20px; align-items: flex-start; }
+  .branch-row.collapsed .children { display: none; }
+
+  .node2 { position: relative; max-width: 330px; }
+  .tree-left .node2 { text-align: right; }
+  .node2 .card2 {
+    background: rgba(255,255,255,.72); backdrop-filter: blur(10px);
+    border: 1px solid rgba(148,163,184,.28); border-radius: 12px;
+    padding: 9px 14px; box-shadow: 0 2px 8px rgba(30,41,59,.05); transition: .2s;
+  }
+  .node2 .card2:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30,41,59,.09); }
+  .node2 .t { font-size: 13px; font-weight: 700; color: #334155; line-height: 1.5; }
+  .node2 .d { font-size: 11.5px; color: #64748b; line-height: 1.55; margin-top: 3px; }
+  .node2 .tag {
+    display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 600;
+    color: var(--accent); background: var(--soft); border-radius: 999px; padding: 2px 9px;
+  }
+  .node2 .tag.done { color: #059669; background: rgba(16,185,129,.12); }
+  .node2 .tag.warn { color: #d97706; background: rgba(245,158,11,.12); }
+  .node2 .tag.hot { color: #e11d48; background: rgba(244,63,94,.1); }
+
+  /* 子节点连接短线 */
+  .tree-right .node2::before { content: ""; position: absolute; right: 100%; top: 50%; width: 20px; height: 2px; background: var(--soft); }
+  .tree-left .node2::before { content: ""; position: absolute; left: 100%; top: 50%; width: 20px; height: 2px; background: var(--soft); }
+
+  /* ── 一级卡片 ── */
+  .card1 {
+    position: relative; min-width: 176px; max-width: 220px;
+    display: flex; flex-direction: column; gap: 3px;
+    background: rgba(255,255,255,.86); backdrop-filter: blur(12px);
+    border: 1px solid rgba(148,163,184,.3); border-radius: 14px;
+    padding: 12px 16px 12px 18px;
+    box-shadow: 0 4px 14px rgba(30,41,59,.07);
+    cursor: pointer; transition: .25s; user-select: none;
+  }
+  .card1:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(30,41,59,.13); }
+  .card1::before {
+    content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 4px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .card1 .t { font-size: 14px; font-weight: 800; color: #1e293b; line-height: 1.45; display: flex; align-items: center; gap: 7px; }
+  .card1 .t .arrow {
+    flex-shrink: 0; width: 0; height: 0;
+    border-left: 5px solid #94a3b8; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+    transition: transform .25s;
+  }
+  .tree-right .card1 .t .arrow { border-left: 5px solid #94a3b8; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .tree-left .card1 .t .arrow { border-right: 5px solid #94a3b8; border-left: none; }
+  .card1 .d { font-size: 11px; color: #64748b; line-height: 1.5; }
+  .branch-row.collapsed .card1 .arrow { transform: rotate(90deg); }
+
+  /* 一级卡片朝向中心的连接线 */
+  .tree-right .card1::after { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 2px; background: linear-gradient(90deg, rgba(148,163,184,0), var(--soft)); }
+  .tree-left .card1::after { content: ""; position: absolute; left: 100%; top: 50%; width: 44px; height: 2px; background: linear-gradient(270deg, rgba(148,163,184,0), var(--soft)); }
+
+  /* ── 中心节点 ── */
+  .center-node { flex-shrink: 0; align-self: center; position: relative; z-index: 2; padding: 0 6px; }
+  .center-node::before, .center-node::after {
+    content: ""; position: absolute; top: 50%; width: 52px; height: 2px;
+    background: linear-gradient(90deg, rgba(148,163,184,0), rgba(148,163,184,.55));
+  }
+  .center-node::before { right: 100%; }
+  .center-node::after { left: 100%; background: linear-gradient(270deg, rgba(148,163,184,0), rgba(148,163,184,.55)); }
+  .center-card {
+    width: 264px; padding: 32px 26px; border-radius: 26px; text-align: center; color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #9333ea);
+    box-shadow: 0 22px 55px rgba(99,102,241,.38);
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .center-card .logo { font-size: 15px; font-weight: 700; letter-spacing: 2px; opacity: .92; }
+  .center-card .logo span { display: inline-block; background: rgba(255,255,255,.18); border-radius: 8px; padding: 2px 10px; margin: 0 3px; }
+  .center-card h2 { margin-top: 14px; font-size: 23px; font-weight: 800; letter-spacing: 1px; line-height: 1.4; }
+  .center-card .sub { margin-top: 10px; font-size: 12.5px; line-height: 1.75; opacity: .92; }
+  .center-card .badge {
+    display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.2); font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  }
+
+  /* ── 底部 ── */
+  footer { position: relative; z-index: 1; text-align: center; padding: 6px 24px 40px; font-size: 12px; color: #94a3b8; line-height: 1.9; }
+  footer a { color: #6366f1; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header>
+  <h1>天安数码城 × 网宇集团 · AI 园区平台方案框架</h1>
+  <div class="sub">东莞南城天安数码城试点 · 双方共建数据机房 · 统一入口 AI 办公平台 —— 一个账号搞定云电脑 / 跨境网络 / AI 工具 / 数据中心</div>
+</header>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">收起分支</button>
+</div>
+
+<div class="mindmap">
+
+  <!-- ══════════ 左树 ══════════ -->
+  <div class="tree tree-left">
+
+    <!-- 分支 1 -->
+    <div class="branch-row" style="--accent:#6366f1; --accent2:#8b5cf6; --soft:rgba(99,102,241,.22)">
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">网宇总部就在园区内</div><div class="d">H1 栋 16-17 楼。不是甲方乙方，是园区内企业 × 园区运营方共建——网宇自己就是平台第一家"入驻用户"，最强信任状</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">天安已有数字化子公司"智慧空间"</div><div class="d">智领招商运营平台、园区大脑 IOC 已落地凤岗/深创谷/京东智谷。新平台 = AI 能力叠加与集成，不另起炉灶</div><span class="tag">边界：存量做园区管理 · 新增做企业生产力</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">天安数码城 ≠ 天安云谷</div><div class="d">云谷属天安骏业（华为共建），是参考样板不是同一家；天安数码城自身已有华为云合作案例</div></div></div>
+      </div>
+      <div class="card1"><div class="t"><span class="arrow"></span>三个必须先说清的事实</div><div class="d">2026-08-26 调研核实</div></div>
+    </div>
+
+    <!-- 分支 2 -->
+    <div class="branch-row" style="--accent:#0ea5e9; --accent2:#38bdf8; --soft:rgba(14,165,233,.22)">
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">一句话定位</div><div class="d">以天安数码城为试点，网宇提供"云网算智安"全栈能力，共建数据机房，打造统一入口 AI 办公平台</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">痛点① 跨境访问复杂</div><div class="d">外贸/跨境电商访问海外系统、AI 工具难，账号易封 → 跨境 SD-WAN 专线 + 稳定出口</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">痛点② 工具分散</div><div class="d">ChatGPT/DeepSeek 等散落，不知道用哪个、怎么管 → 统一 AI 入口，一个账号全平台</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">痛点③ 成本高、数据易泄</div><div class="d">传统办公电脑采购贵、员工离职数据外泄 → 云电脑替代，数据留存云端</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">战略价值</div><div class="d">天安：从"卖工位"升级为"卖生产力"；网宇：能力装进园区场景，获得稳定 B 端客户池；企业：一个账号解决办公全链路</div></div></div>
+      </div>
+      <div class="card1"><div class="t"><span class="arrow"></span>项目背景与战略定位</div><div class="d">为什么是现在</div></div>
+    </div>
+
+    <!-- 分支 3 -->
+    <div class="branch-row" style="--accent:#10b981; --accent2:#34d399; --soft:rgba(16,185,129,.22)">
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">试点园区底数</div><div class="d">南城黄金路 1 号 · 入驻约 2887 家 · 高企 102 家 · 上市公司 17 家 · 倍增 14 家 · 年产值 200 亿+ · 就业 2 万+</div><span class="tag">软信集聚区核心 · 数字经济企业约 230 家</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">网宇能力（云网算智安）</div><div class="d">云电脑/云手机/GPU 云电脑 · SD-WAN 跨境组网 · GPU 算力 · AI 工具聚合 + Token 调度 · DLP 数据安全</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">天安场景</div><div class="d">机房场地与配套 · 入驻企业池（第一批种子客户）· 招商体系 · 智慧运营经验</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">互补结论</div><div class="d">网宇有"能力"缺"场景"，天安有"场景"缺"入口"——平台的本质是把能力打包成企业每天要用的产品</div><span class="tag hot">关键</span></div></div>
+      </div>
+      <div class="card1"><div class="t"><span class="arrow"></span>双方资源禀赋盘点</div><div class="d">能力 × 场景</div></div>
+    </div>
+
+    <!-- 分支 4 -->
+    <div class="branch-row" style="--accent:#f59e0b; --accent2:#fbbf24; --soft:rgba(245,158,11,.22)">
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">统一入口</div><div class="d">一个账号登录 · Web / 桌面客户端 / 移动端三端</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">应用层</div><div class="d">AI 工具集 · 办公应用 · 行业应用（设计/外贸/电商/研发场景包）</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">平台层</div><div class="d">云桌面 · 统一账号与权限 · AI 网关（国产默认 + 跨境按需）· Token 调度</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">基础设施层</div><div class="d">共建数据中心：算力服务器 · SD-WAN/专网 · 安全设备</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">设计原则</div><div class="d">物理与软件紧耦合 · 入口极简 · AI 网关双轨制（规避"翻墙便利"合规风险）</div></div></div>
+      </div>
+      <div class="card1"><div class="t"><span class="arrow"></span>平台总体架构</div><div class="d">四层架构</div></div>
+    </div>
+
+    <!-- 分支 5 -->
+    <div class="branch-row" style="--accent:#f43f5e; --accent2:#fb7185; --soft:rgba(244,63,94,.2)">
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">云电脑办公包</div><div class="d">云桌面替代传统电脑，数据云端留存，员工离职不外泄</div><span class="tag">按坐席/月</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">跨境网络包</div><div class="d">SD-WAN 跨境专线，稳定访问海外系统与 AI 工具</div><span class="tag">按带宽/月</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">AI 效率包</div><div class="d">统一 AI 入口：ChatGPT/DeepSeek 聚合、Token 调度、行业 AI 场景</div><span class="tag">按席位/token</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">园区增值权益</div><div class="d">桶装水/下午茶/积分/培训——粘性层非盈利层，避免与中介免费服务冲突</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">定价逻辑</div><div class="d">利他优先（先解决每天要用的刚需）· 收费锚点明确 · 共建机房形成长期资产收益</div></div></div>
+      </div>
+      <div class="card1"><div class="t"><span class="arrow"></span>核心产品与服务包</div><div class="d">三大服务包</div></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════ 中心 ══════════ -->
+  <div class="center-node">
+    <div class="center-card">
+      <div class="logo"><span>天安数码城</span> × <span>网宇集团</span></div>
+      <h2>AI 园区平台</h2>
+      <div class="sub">统一入口 AI 办公平台<br>云电脑 · 跨境网络 · AI 工具 · 数据中心</div>
+      <div class="badge">方案框架 v2.0</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 右树 ══════════ -->
+  <div class="tree tree-right">
+
+    <!-- 分支 6 -->
+    <div class="branch-row" style="--accent:#8b5cf6; --accent2:#a78bfa; --soft:rgba(139,92,246,.22)">
+      <div class="card1"><div class="t"><span class="arrow"></span>招商赋能机制</div><div class="d">平台即招商工具</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">招商卖点</div><div class="d">"入驻即享——一键用 AI、一平台搞定所有 AI 工具"；别的园区卖工位，天安卖生产力</div><span class="tag hot">差异化</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">客群① 软信/IT 企业</div><div class="d">园区数字经济类约 230 家 → GPU 云电脑 + 开发环境 + 算力</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">客群② 外贸/跨境电商</div><div class="d">园区电商约 150 家 → 跨境 SD-WAN + 海外 AI 工具入口</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">客群③ 设计/文创</div><div class="d">GPU 渲染、AI 设计工具 → GPU 云电脑 + AI 设计套件</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">客群④ 中小微企业</div><div class="d">园区注册超 2200 家，无 IT 团队 → 云电脑 + 一站式托管 AI 办公包</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">客群⑤ 高成长/上市</div><div class="d">高企 102 家、上市 17 家 → 私有化部署 + 数据不出园</div></div></div>
+      </div>
+    </div>
+
+    <!-- 分支 7 -->
+    <div class="branch-row" style="--accent:#06b6d4; --accent2:#22d3ee; --soft:rgba(6,182,212,.22)">
+      <div class="card1"><div class="t"><span class="arrow"></span>共建数据机房模式</div><div class="d">双方共建 · 资产沉淀</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">共建方式</div><div class="d">天安出场地与配套（电/制冷/消防）· 网宇投算力/网络/安全设备 · 网宇运维、天安协调 · 收益分成</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">机房价值</div><div class="d">数据不出园区（信任背书 + 合规）· 算力本地化（低延迟云电脑）· 资产沉淀（长期合作基础）</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">算力即服务</div><div class="d">共建边缘算力节点 + 云电脑资源池，按需调度（高峰稳、日常省），非一次性卖硬件</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">收益结构分层</div><div class="d">平台按年订阅 + 增值算力/AI 按量计费 + 实施服务按次（参考左邻 SaaS 模式）</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">数据资产归属</div><div class="d">归属、共享与收益分成机制须在合作协议中明确——"沉淀数据是平台核心价值"</div><span class="tag warn">协议必写</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">生态开放</div><div class="d">网宇出能力运维、天安出场景运营；API 开放，联合 IoT 硬件商、ISV、高校共建</div></div></div>
+      </div>
+    </div>
+
+    <!-- 分支 8 -->
+    <div class="branch-row" style="--accent:#84cc16; --accent2:#a3e635; --soft:rgba(132,204,22,.22)">
+      <div class="card1"><div class="t"><span class="arrow"></span>试点路径与里程碑</div><div class="d">MVP → 复制 → C 端</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">MVP 最小可行闭环</div><div class="d">选 3-5 家种子企业（外贸/设计/电商优先）：云电脑开箱即用 + 跨境网络真实业务验证 + AI 入口实际使用</div><span class="tag hot">第一步</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">第一阶段 · 试点</div><div class="d">共建机房启动 · 平台 1.0 上线 · 种子客户验证</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">第二阶段 · 园区复制</div><div class="d">天安全面铺开 + 复制 2-3 个园区 · 标准化服务包 · 机房扩容</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">第三阶段 · C 端探索</div><div class="d">个人云电脑 / 个人 AI 订阅轻量版试探市场</div></div></div>
+      </div>
+    </div>
+
+    <!-- 分支 9 -->
+    <div class="branch-row" style="--accent:#ef4444; --accent2:#f87171; --soft:rgba(239,68,68,.18)">
+      <div class="card1"><div class="t"><span class="arrow"></span>风险与规避原则</div><div class="d">谷小圈教训 + 五道防线</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">"谷小圈"教训①</div><div class="d">功能堆砌什么都做 → 只做三件事：云电脑、跨境网络、AI 入口</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">"谷小圈"教训②</div><div class="d">盈利导向内置商城（卖酒月饼）→ 不做商城，园区增值权益免费化</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">"谷小圈"教训③</div><div class="d">缺乏真实需求支撑 → MVP 先验证种子企业真实使用再扩功能</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">跨境 AI 合规</div><div class="d">国产模型默认入口，境外按需开通</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">能力佐证不足</div><div class="d">对内方案用内部资源清单，对外承诺前核实算力家底</div><span class="tag warn">待核实</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">与"智慧空间"重叠</div><div class="d">定位 AI 能力叠加与集成，存量做园区管理、新增做企业生产力</div></div></div>
+      </div>
+    </div>
+
+    <!-- 分支 10 -->
+    <div class="branch-row" style="--accent:#ec4899; --accent2:#f472b6; --soft:rgba(236,72,153,.2)">
+      <div class="card1"><div class="t"><span class="arrow"></span>案例借鉴精华</div><div class="d">天安云谷 × 左邻永佳</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">① 首期只做高价值模块</div><div class="d">招商+物业+企业服务门户+数据驾驶舱四个模块起步，不追求大而全</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">② 利他 = 非核心业务外包</div><div class="d">云电脑按需租赁（免购硬件）、AI 助手按量计费</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">③ 平台即招商工具</div><div class="d">内置产业链图谱+企业画像+线索推荐，共建 AI 产业展示中心</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">④ 算力共建双模型</div><div class="d">参考华为云-天安云谷 + 网宇算网融合，园区级边缘算力节点</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">⑤ 政企协同刚需入口</div><div class="d">政策精准匹配、补贴申报跟踪（东莞可参照"213 项政务进园区"）</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">⑥ 生态开放能力互补</div><div class="d">网宇出能力运维、天安出场景运营；API 开放联合 ISV/高校</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">⑦ B 端管资产、C 端留人心</div><div class="d">B 端运营后台 + C 端员工入口（一码通行、AI 助手、消费积分）</div></div></div>
+        <div class="node2"><div class="card2"><div class="t">⑧ 先订阅再复合收入</div><div class="d">先 SaaS 订阅起步，再向"平台+算力"演进，成熟后向天安体系内外园区复制输出</div></div></div>
+      </div>
+    </div>
+
+    <!-- 分支 11 -->
+    <div class="branch-row" style="--accent:#14b8a6; --accent2:#2dd4bf; --soft:rgba(20,184,166,.2)">
+      <div class="card1"><div class="t"><span class="arrow"></span>下一步行动清单</div><div class="d">分工与状态</div></div>
+      <div class="children">
+        <div class="node2"><div class="card2"><div class="t">产品思维导图（有什么/补什么/天天想要什么）</div><span class="tag">发言人1+3 · 待办</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">园区合作历史案例与物业平台梳理</div><span class="tag">发言人4 · 待办</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">各模块内容整理</div><span class="tag">发言人5 · 待办</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">"谷小圈"平台截图/演示获取</div><span class="tag warn">待定 · 待办</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">入驻企业画像摸底</div><span class="tag done">Cola · ✅ 已完成</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">天安云谷/左邻永佳案例研究</div><span class="tag done">Cola · ✅ 已完成</span></div></div>
+        <div class="node2"><div class="card2"><div class="t">30 号厦门会议（周日 14:00 与三个产业方对账）</div><span class="tag hot">全体 · 8/30 待办</span></div></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  方案框架 v2.0 · 2026-08-26 · 基于会议精神 + 入驻企业摸底 + 智慧园区案例研究<br>
+  配套文件：<a href="东莞南城天安数码城入驻企业摸底报告.md">入驻企业摸底报告</a> · <a href="案例研究报告_天安云谷与左邻永佳.md">案例研究报告</a> · <a href="天安数码城AI园区平台方案框架-v1.md">框架全文（Markdown）</a>
+</footer>
+
+<script>
+  // 点击一级卡片：折叠/展开其分支
+  document.querySelectorAll('.card1').forEach(function (card) {
+    card.addEventListener('click', function () {
+      card.parentElement.classList.toggle('collapsed');
+    });
+  });
+  // 全部展开 / 收起分支
+  function setAll(open) {
+    document.querySelectorAll('.branch-row').forEach(function (row) {
+      row.classList.toggle('collapsed', !open);
+    });
+  }
+</script>
+
+</body>
+</html>

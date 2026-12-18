@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网宇集团2027战略访谈 · 应答参考稿</title>
+<style>
+  :root{
+    --ink:#1b2138;
+    --ink-2:#4a5670;
+    --ink-3:#8592ad;
+    --brand:#4f6bff;
+    --brand-2:#9b5cff;
+    --brand-3:#22c1a4;
+    --warn:#ff8a4c;
+    --line:rgba(120,140,200,.16);
+    --card:rgba(255,255,255,.66);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(155deg,#f3f6ff 0%,#eef2ff 32%,#f7f3ff 62%,#eefaf7 100%);
+    background-attachment:fixed;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none;animation:float 18s ease-in-out infinite;}
+  .orb.a{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#a9c0ff,#c9b6ff 70%,transparent);top:-120px;left:-100px;}
+  .orb.b{width:360px;height:360px;background:radial-gradient(circle at 60% 40%,#9ff0dd,#bfe6ff 70%,transparent);top:38%;right:-130px;animation-delay:-6s;}
+  .orb.c{width:300px;height:300px;background:radial-gradient(circle at 50% 50%,#ffd9c2,#ffc7e0 70%,transparent);bottom:-90px;left:22%;animation-delay:-11s;}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(24px,-30px,0) scale(1.07);}}
+
+  .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:56px 20px 90px;}
+
+  header.hero{text-align:center;margin-bottom:44px;}
+  .kicker{
+    display:inline-block;font-size:12.5px;letter-spacing:.13em;font-weight:600;
+    color:#5a6b9e;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);
+    padding:6px 16px;border-radius:999px;backdrop-filter:blur(12px);margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(26px,4.4vw,40px);line-height:1.28;margin:0 0 14px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(100deg,#3d5af0 0%,#8b5cf6 48%,#22b8a0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--ink-2);font-size:15px;margin:0 auto;max-width:640px;}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .meta span{font-size:12.5px;color:#5f6d90;background:rgba(255,255,255,.6);border:1px solid var(--line);padding:5px 12px;border-radius:999px;}
+
+  .card{
+    background:var(--card);border:1px solid rgba(255,255,255,.85);
+    border-radius:22px;padding:28px 28px 24px;margin:0 0 22px;
+    box-shadow:0 10px 34px rgba(80,105,190,.09),0 2px 8px rgba(80,105,190,.05);
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  }
+  h2{font-size:20px;margin:0 0 16px;display:flex;align-items:center;gap:11px;font-weight:750;}
+  h2 .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    box-shadow:0 6px 14px rgba(90,110,240,.32);
+  }
+  .card.q h2{font-size:17.5px;line-height:1.5;align-items:flex-start;}
+  .card.q h2 .num{border-radius:9px;font-size:12px;height:26px;width:26px;margin-top:3px;background:linear-gradient(135deg,#2fb8a0,#4f6bff);}
+
+  p{margin:0 0 12px;}
+  .lead{font-size:15px;}
+  .muted{color:var(--ink-3);font-size:12.5px;}
+
+  ul,ol{margin:0 0 12px;padding-left:22px;}
+  li{margin-bottom:7px;}
+  li::marker{color:var(--brand);}
+
+  .claim{
+    border-left:3px solid transparent;border-image:linear-gradient(180deg,var(--brand),var(--brand-2)) 1;
+    padding:2px 0 2px 14px;margin:0 0 14px;font-size:15.5px;font-weight:600;color:#2b3350;
+  }
+  .say{
+    background:linear-gradient(135deg,rgba(79,107,255,.07),rgba(155,92,255,.06));
+    border:1px solid rgba(120,145,255,.2);border-radius:14px;
+    padding:16px 18px;margin:14px 0 4px;font-size:15px;color:#26314f;position:relative;
+  }
+  .say::before{
+    content:"话术";position:absolute;top:-10px;left:14px;font-size:11px;font-weight:700;letter-spacing:.08em;
+    color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    padding:2px 9px;border-radius:6px;
+  }
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:7px;margin-right:6px;}
+  .tag.keep{background:rgba(34,193,164,.14);color:#0f8d78;}
+  .tag.drop{background:rgba(255,138,76,.15);color:#c4622a;}
+  .tag.fix{background:rgba(79,107,255,.13);color:#3b52cc;}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:12.5px;color:#5c6a8e;font-weight:700;background:rgba(255,255,255,.5);}
+  tr:last-child td{border-bottom:none;}
+
+  pre{
+    background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;font-size:12.8px;line-height:1.85;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#33405e;
+  }
+  .check li{list-style:none;position:relative;padding-left:26px;margin-bottom:10px;}
+  .check{padding-left:0;}
+  .check li::before{
+    content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:5px;
+    border:1.6px solid rgba(79,107,255,.45);background:rgba(255,255,255,.7);
+  }
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(120,145,255,.28),transparent);margin:30px 0;}
+  .foot{text-align:center;color:var(--ink-3);font-size:12.5px;margin-top:34px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+  .pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);color:#4d5c82;}
+  @media print{.orb{display:none;}body{background:#fff;}.card{box-shadow:none;border:1px solid #e3e8f5;}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">〔2026〕第0010号 · 内部面对面访谈</div>
+    <h1>网宇集团2027年度<br>核心骨干战略访谈 · 应答参考稿</h1>
+    <p class="sub">从产品中心岗位出发 —— 把 11 个问题答成一份 2027 年的主张</p>
+    <div class="meta">
+      <span>访谈窗口 10月12-16日</span><span>每人 45 分钟</span><span>无书面材料</span><span>不作个人化记录</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">01</span>先看清这场访谈是什么</h2>
+    <table>
+      <tr><th style="width:46%">通知原文</th><th>实际含义</th></tr>
+      <tr><td>"无需准备书面材料，建议提前思考"</td><td><strong>准备与否别人看不见</strong>——谁准备谁占便宜</td></tr>
+      <tr><td>"内容不作个人化记录和引用"</td><td><strong>安全阀</strong>：可以放判断，不必背 KPI 承诺</td></tr>
+      <tr><td>"提炼共识与分歧，形成汇报材料提交战略委员会"</td><td><strong>议题设置窗口</strong>：你说的话会变成议题清单，但不会变成你的个人表态</td></tr>
+    </table>
+
+    <p class="lead" style="margin-top:20px"><strong>你的坐标：</strong>入职约 8 个月、转正 4 个月，属名单里的"新进核心骨干"，不是老臣。</p>
+    <ul>
+      <li><strong>优势</strong>——没有历史包袱。同一句批评，老臣说像抱怨，你说像洞察</li>
+      <li><strong>劣势</strong>——对历史经营数据、内部恩怨的掌握不如老臣 → <strong>不要在数字上硬碰，讲结构和判断</strong></li>
+    </ul>
+
+    <div class="say" style="margin-top:18px">
+      <span class="muted" style="font-size:12px;font-weight:700;color:#3b52cc">访谈前必做的动作</span><br>
+      主动联系战略工作组的对接伙伴，问清三件事：<strong>谁来访谈</strong>（战略组 / HR / 还是董事长本人）、<strong>几个人在场</strong>、<strong>是否有议题侧重</strong>。若董事长在场，重心调向"方向和机会"；若是战略组 / HR，重心调向"资源和机制"。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">02</span>答题总方针（三句话）</h2>
+    <ol>
+      <li><strong>所有答案指向同一个主张</strong>：网宇的问题不是没有业务，是业务没有沉淀成产品。产品中心要从"方案外包组"变成"标准化产品的产出方"。</li>
+      <li><strong>用只有你有的资产加分</strong>：18 年运营商政企渠道 + 云/算力销售 + 亲手做过 AI 落地。答案里必须有"渠道 + 产品 + 落地"三合一的判断——这是别人给不出的东西。</li>
+      <li><strong>敢说判断，不出承诺</strong>：不认领具体营收数字，不承诺没有内部证据的资源规模。</li>
+    </ol>
+    <div class="pill-row">
+      <span class="pill">不评价人，只评价机制</span>
+      <span class="pill">不评价兄弟公司管理，只说"我们之间的接口"</span>
+      <span class="pill">算力等资源对外口径：以集团确认为准</span>
+    </div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q1</span>客户最迫切、最愿意付费解决的问题是什么？</h2>
+    <p class="claim">客户的付费意愿已经从"买资源"转成"买结果"，而我们的收入结构还停在卖资源。</p>
+    <ol>
+      <li><strong>不买会出事的</strong>——数据合规、数据出境、等保、审计类安全需求：预算单列、复购稳定</li>
+      <li><strong>算得出回本周期的</strong>——AI 质检、工业视觉、能效管理：客户只认"投多少、多久回本"</li>
+      <li><strong>消耗型算力消费</strong>——游戏 / 设计 / 渲染类按量付费场景，接受订阅制</li>
+    </ol>
+    <p class="muted">反面：说不清产出的"上一套 AI 平台 / 大模型"，客户热情高、成交率低。</p>
+    <div class="say">"我接触下来，客户愿意掏钱的只有两类：一类是不掏会出事的——数据合规、安全、等保这类刚性支出；一类是算得出回本周期的——质检、能效这种。剩下那些'上个大模型试试'的，谈得热闹，签不下来。所以 2027 年产品定义必须从'我们有什么能力'转成'客户省了多少钱、躲了多少风险'。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q2</span>现有产品和解决方案中，哪些最有竞争力，哪些最需要改进或淘汰？</h2>
+    <p class="claim">竞争力在底座，不缺；缺的是把底座包装成标准品的那一层。</p>
+    <p><span class="tag keep">留</span><strong>① 数据中心 / 带宽 / 云联网类基础设施</strong>（有壁垒、客户迁移成本高）<br>
+       <span class="tag keep">留</span><strong>② 安全运营与数据安全能力</strong>（集团强项 + 市场刚需）<br>
+       <span class="tag keep">留</span><strong>③ 边缘节点资源</strong>（可复用的差异化资产，目前只当资源卖）</p>
+    <p><span class="tag fix">改进</span>方案交付高度依赖个人；报价与交付标准不统一（同一客户不同人两套价）</p>
+    <p><span class="tag drop">淘汰/合并</span>能力重叠、低毛利、纯为占位的定制开发——占的恰恰是最稀缺的售前与研发人力</p>
+    <div class="say">"我们的底座真的不差，云、网、算、安都齐。问题在中间层——从能力到产品之间缺一层包装。同一个客户见过两套报价，同一个场景三个项目组各做一遍。这不是能力问题，是产品定义和交付标准缺位。建议 2027 年做一次产品线体检：留三类——有壁垒的底座、有刚需的安全合规、能量化 ROI 的行业品；合并或退出一类——低毛利定制开发。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q3</span>哪些客户、行业、区域或渠道最有增长潜力？</h2>
+    <p class="claim">渠道 &gt; 行业 &gt; 区域。最大增量不在新客户，在把现有通路再走一遍。</p>
+    <ul>
+      <li><strong>渠道</strong>：① 运营商体系（你的 18 年主场，清楚采购节奏与考核指标）② 园区 / 产业平台（一签就是一整片企业）③ 已合作头部客户的转介绍</li>
+      <li><strong>行业</strong>：制造业的 AI 落地（政策与预算最明确）；政企 / 国企的安全合规</li>
+      <li><strong>区域</strong>：立足东莞 → 珠三角复制 → 借海外节点做跨境连接与算力</li>
+    </ul>
+    <div class="say">"增量我判断主要来自渠道复用，不是新行业。运营商体系是天然通路，园区是批量化通路，这两个通路打通，产品不用变，客户数量级会变。行业上我押制造业的 AI 落地——不是因为概念好，是东莞今年有算力券、有场景清单，客户有预算托底，这是本地最容易签单的方向。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q4</span>最容易成交、最有利润、最可能复购的分别是哪一类？</h2>
+    <p class="claim">这是三类不同的客户，现在的组织没把它们分开设计。</p>
+    <table>
+      <tr><th>类型</th><th>客户画像</th><th>打法</th></tr>
+      <tr><td><strong>最容易成交</strong></td><td>存量客户的增量需求（已信任、已进场）</td><td>客户经理深耕，产品清单必须现成</td></tr>
+      <tr><td><strong>最有利润</strong></td><td>安全合规 + 有壁垒的基础设施</td><td>不打价格战，卖合规价值与方案价值</td></tr>
+      <tr><td><strong>最可能复购</strong></td><td>算力 / 带宽 / 云这类消耗型订阅</td><td>按量计费、年度框架、绑定使用习惯</td></tr>
+    </table>
+    <div class="say">"最容易成交的是老客户的增量，最有利润的是安全合规和有壁垒的资源，最容易复购的是消耗型订阅。这三类的销售动作完全不同，我们目前按客户型分组织，没按这三类分开设计考核。2027 年如果要提一个组织层面的改进，我认为是这个——把三类打法分开，别让一个人同时背三个目标。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q5</span>当前影响市场拓展、客户成交和复购的主要问题是什么？</h2>
+    <p class="claim">四个字——没有标准。第二层是"我们对自己的能力说不清"。</p>
+    <ol>
+      <li>产品目录不成体系、报价不统一 → 客户经理不敢独立带方案见客户，每单都要拉技术资源</li>
+      <li>卖点从"能力"出发而非从"客户收益"出发 → 客户听不懂</li>
+      <li>交付边界不清 → 售前答应的、交付做不了的，最后变成背锅</li>
+      <li>没有复购机制 → 项目做完没人管，客户资产没沉淀</li>
+      <li>内部能力口径不一致（算力等资源对外说法需统一核实）</li>
+    </ol>
+    <div class="say">"最影响成交的是我们手里没有一本说得清的产品目录和报价标准。结果是每个项目都要重新组织资源，成交周期长，且不同人报出不同的价。产品目录 + 报价标准 + 交付边界，这三件事 2027 年必须做完——工作量不大，但对成交的杠杆最大。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q6</span>为了完成 2027 年目标，您所在业务或部门最需要增加哪些资源？</h2>
+    <p class="claim">不要人海，要四样能复用的资源。</p>
+    <ol>
+      <li><strong>产品经理型编制 2-3 名</strong>——懂客户场景、能把项目沉淀成标准品的人，这是产品中心当前最缺的</li>
+      <li><strong>自用 AI 推理算力（小规模即可）</strong>——内部知识库、方案生成、投标辅助都要吃算力；用外部 API 既不安全也不经济（涉密材料不能出内网）</li>
+      <li><strong>数据与知识授权</strong>——跨公司文档、项目材料、报价记录；知识库已上线，瓶颈不在技术，在材料给不进来</li>
+      <li><strong>跨公司资源调用规则（含边缘节点与海外带宽）</strong>——给明确接口人和调用规则即可，不额外要预算</li>
+    </ol>
+    <div class="say">"资源上我只要两样：第一是 2-3 个产品经理，产品化这件事靠技术做不出来；第二是打开内部数据权限，知识库已经跑起来了，卡的是材料给不进来。算力我要的不多，够内部推理就行——但必须落在内网，涉密材料不能出网。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q7</span>集团目前有哪些资源没有被充分共享或利用？</h2>
+    <p class="claim">三类沉没资产。</p>
+    <ol>
+      <li><strong>边缘节点 / 带宽 / 海外链路</strong>——现在主要当资源卖，没包装成"AI 边缘推理 + 跨境连接"这类有溢价的产品</li>
+      <li><strong>项目资产</strong>——方案、报价、案例、踩过的坑全在人脑里，同一个坑反复踩（这正是做企业 AI 知识库的动因）</li>
+      <li><strong>人</strong>——跨公司同类型能力重复（各做各的 AI 尝试、各搭各的工具链），集团缺一个统一能力池与复用机制</li>
+    </ol>
+    <p class="muted">可以补一句"包括我自己"：18 年运营商渠道资源目前只用在个别项目上，应该变成集团可复用的通路。</p>
+    <div class="say">"我看到的浪费有三层：资源层，边缘节点和海外带宽当资源卖，没做成有溢价的产品；知识层，项目经验全在人脑里，没有沉淀，同一个坑反复踩——这也是我做内部知识库的原因；人的层面，各公司分别在试 AI，工具和成果都不共享，其实集团级养一套就够。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q8</span>当前工作中，哪些跨部门或跨公司的协作问题最影响客户、效率和结果？</h2>
+    <p class="claim">接口不清、责任不清，不是配合度问题。（慎说，只说机制）</p>
+    <ol>
+      <li>谁定义产品、谁负责交付、谁背客户满意度——三件事没分家，导致售前承诺与交付能力脱节</li>
+      <li>同一方向双线并行（资源分散、对外口径不一）→ 应明确主次，不平均用力</li>
+      <li>缺跨公司统一的项目 / 产品评审节点（立项、报价、交付标准）</li>
+    </ol>
+    <div class="say">"我认为不是配合度的问题，是接口没有定义。一个项目从线索到交付要过好几个主体，但没有一张图上写清楚哪一步谁拍板、谁负责、出问题找谁。另外资源上有点平均用力——同一方向两条线并行推进不是错，但应该有主次，不然两边都拿不到结果。建议设一个跨公司的立项与报价评审节点，规则定下来，协作自然就顺了。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q9</span>为了支撑未来发展，公司最需要补充什么人才、能力和机制？</h2>
+    <ul>
+      <li><strong>人才</strong>：懂行业场景的产品经理（非纯技术非纯销售）；AI 工程化落地工程师；数据安全合规专家</li>
+      <li><strong>能力</strong>：把技术方案翻译成客户收益的表达能力（目前最缺）；项目到产品的沉淀能力；投标与报价标准化能力</li>
+      <li><strong>机制</strong>：① 产品经理负责制（一个产品一个人负责到底）② 立项评审 + 结项复盘 ③ <strong>项目结项必须归档入库，不交文档不算结项</strong>（把知识库用起来的开关）④ 对外能力口径统一</li>
+    </ul>
+    <div class="say">"人的方面最缺产品经理，不是缺技术——技术上短板不明显。机制上我建议加一条很小但很关键的规定：项目结项必须把文档和案例入库归档，不然不算结项。现在知识库已经建好了，但入库靠自觉，等于没入库。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q10</span>如果允许改进一个现有业务流程、产品或客户服务环节，您最想改什么？</h2>
+    <p class="claim">改售前到交付的接口——它是所有问题的汇合点。</p>
+<pre>现在：客户需求 → 临时拉人做方案 → 报价靠经验 → 交付按个人理解 → 无复盘
+
+改成：客户需求 → 匹配标准产品目录（80% 直接复用）
+              → 标准报价模板 → 明确交付清单 → 结项入库</pre>
+    <div class="say">"只改一个的话，我改售前的接口。现在每来一个客户都从零开始组织方案和报价，因为手里没有标准品目录和报价模板。这件事不需要大投入，做完以后成交周期、报价一致性、交付边界会一起改善。我个人的经验是，同一件事标准化加 AI 辅助之后，方案产出周期能压掉一半以上。"</div>
+  </section>
+
+  <section class="card q">
+    <h2><span class="num">Q11</span>您观察到哪些公司目前还没有抓住的新客户需求、新产品机会或新业务模式？</h2>
+    <p class="claim">三个机会，按"能不能 12 个月内出结果"排序。</p>
+    <ol>
+      <li><strong>制造业 AI 场景化产品</strong>（工业视觉 / 质检、设备与作业行为监测、能效管理）——政策与预算明确（东莞 AI+制造专项、算力券按 50% 补贴、32 个场景清单），ROI 可量化。集团有网络与算力底座，缺的是把 AI 送进产线的那一层。<strong>这是 2027 年最该押的方向，且必须做成标准品而不是项目</strong></li>
+      <li><strong>算力消费 + 成本联动</strong>：算力最大的成本是电和带宽，集团同时握有数据中心 / 边缘节点与网络，"算力 + 电力 + 网络"打包报价是别人给不出的组合（测算建议战略层面专门立项，此处只提方向）</li>
+      <li><strong>数据要素与安全合规产品化</strong>：数据出境、跨境连接合规类需求由政策推动，付费意愿刚性，与集团现有安全能力天然衔接</li>
+      <li><strong>模式</strong>：从"交付项目"转"订阅 + 分成"（按量计费、效果分成）——客户更快签，我们收入更可持续</li>
+    </ol>
+    <div class="say">"三个方向：一是制造业的 AI 场景产品，政策有托底、ROI 算得清，建议做成标准品；二是算力与电力、网络成本联动的打包报价，别人给不出这个组合，值得战略层面立项测算；三是数据要素合规产品化，刚性需求。模式上建议从项目制往订阅制走一步——签得更快，也才有复购。"</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">03</span>最后 8 分钟：我建议 2027 年必须做成的三件事</h2>
+    <table>
+      <tr><th style="width:8%">#</th><th style="width:56%">事项</th><th>衡量口径</th></tr>
+      <tr><td>1</td><td>产品目录 + 报价标准 + 交付边界"三件套"落地，产品中心完成从项目制到产品化的第一步</td><td>标准品收入占比、方案产出周期</td></tr>
+      <tr><td>2</td><td>制造业 AI 场景做出 1-2 个可复制标杆客户</td><td>客户数、复购率</td></tr>
+      <tr><td>3</td><td>集团级能力复用机制跑起来：知识资产强制入库 + 跨公司资源调用规则</td><td>入库率、跨公司调用次数</td></tr>
+    </table>
+    <div class="say">"如果只让我留三句话：一，我们的底座不弱，弱的是中间的产品层；二，2027 年最确定的机会在制造业的 AI 落地，因为有政策和预算托底；三，产品化这件事不需要大投入，需要的是机制和两三个人。这三件事做成了，2027 年的增长是算得出来的。"</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">04</span>避险清单</h2>
+    <table>
+      <tr><th style="width:32%">不说</th><th style="width:30%">原因</th><th>改说</th></tr>
+      <tr><td>具体营收 / 利润承诺数字</td><td>会变成你的个人 KPI</td><td>只给方向与判断</td></tr>
+      <tr><td>对具体同事 / 部门负责人的评价</td><td>无收益、有风险</td><td>只谈机制与接口</td></tr>
+      <tr><td>没有内部证据的算力 / 能力规模</td><td>对外口径风险</td><td>"以集团确认口径为准"</td></tr>
+      <tr><td>兄弟公司的内部管理问题</td><td>越界</td><td>只说"我们之间的接口"</td></tr>
+      <tr><td>跨主体的具体业务规划</td><td>敏感</td><td>只提"算力与电力成本联动"方向</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">05</span>访谈当天检查表</h2>
+    <ul class="check">
+      <li>提前一天确认：访谈人是谁、几人在场、地点、能否带笔记</li>
+      <li>只带一页纸（"2027 三件事" + "三大机会"），不带整本</li>
+      <li>听完问题再答，每题控制在 2-3 分钟，留追问空间</li>
+      <li>至少留一次"这个我需要核实"——显得可靠比显得全知更有用</li>
+      <li>收尾把"2027 三件事"讲完整，这是唯一不能被时间挤掉的部分</li>
+      <li>访谈当天回写要点进个人记录（内容不作个人引用，但你可以留下自己的版本）</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+  <p class="foot">网宇集团2027年度核心骨干战略访谈 · 应答参考稿 ｜ 拟稿 2026-09-22</p>
+</div>
+</body>
+</html>

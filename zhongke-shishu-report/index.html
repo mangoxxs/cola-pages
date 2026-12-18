@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>广东中科实数科技 · 深度调研 | 网宇集团合作评估</title>
+<style>
+:root{--bg:#f6fbff;--paper:rgba(255,255,255,.76);--paper-strong:rgba(255,255,255,.94);--ink:#143244;--muted:#5f7d91;--soft:#dcecf3;--line:rgba(20,50,68,.12);--teal:#42bea7;--blue:#7aa7ff;--cyan:#3ca3b0;--mint:#dff8ef;--sun:#ffd166;--amber:#e8a020;--red:#e85555;--rose:#f2b8b8;--ink-dark:#0b1f2e;--shadow:0 24px 80px rgba(57,104,130,.16);--shadow-sm:0 12px 36px rgba(57,104,130,.09);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 6% 5%,rgba(122,167,255,.24),transparent 28rem),radial-gradient(circle at 92% 7%,rgba(66,190,167,.2),transparent 30rem),radial-gradient(circle at 48% 80%,rgba(255,209,102,.12),transparent 34rem),linear-gradient(180deg,#f6fbff 0%,#eff9f7 52%,#f9fcff 100%);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background-image:linear-gradient(rgba(20,50,68,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(20,50,68,.032) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.68),transparent 72%)}
+.orb{position:fixed;border-radius:999px;filter:blur(36px);opacity:.3;z-index:-3;animation:drift 14s var(--ease) infinite alternate;pointer-events:none}
+.orb.one{left:-8rem;top:12rem;width:28rem;aspect-ratio:1;background:#b8ccff}
+.orb.two{right:-9rem;top:18rem;width:30rem;aspect-ratio:1;background:#a6e8de;animation-delay:-5s}
+.orb.three{left:38%;bottom:-12rem;width:26rem;aspect-ratio:1;background:#ffe5a6;animation-delay:-2s;opacity:.2}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2.5rem,-1.8rem,0) scale(1.1)}}
+.top-nav{position:sticky;top:14px;z-index:20;width:min(1120px,calc(100% - 30px));margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px 7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);box-shadow:0 10px 32px rgba(70,112,135,.08)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 10px 26px rgba(66,190,167,.26);animation:breathe 3.2s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:4px;border:1px solid rgba(20,50,68,.07);border-radius:999px;background:rgba(255,255,255,.44)}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;padding:8px 11px;border-radius:999px;transition:color .26s var(--ease),background .26s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:rgba(66,190,167,.12)}
+main{width:min(1120px,calc(100% - 38px));margin:0 auto;padding:36px 0 58px}
+.hero{padding:44px 0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:8px 13px;border:1px solid rgba(66,190,167,.22);border-radius:999px;background:rgba(255,255,255,.68);box-shadow:0 9px 26px rgba(66,190,167,.1);color:#27796f;font-size:13px;font-weight:800;animation:rise .8s var(--ease) both}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(66,190,167,.13);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.25)}}
+h1{margin:16px 0 6px;font-size:clamp(38px,5.5vw,66px);line-height:.95;letter-spacing:-.06em;font-weight:950;animation:rise .9s .06s var(--ease) both}
+.gradient-text{display:inline-block;background:linear-gradient(115deg,#143244 0%,#278b7e 40%,#6387df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:660px;color:var(--muted);font-size:clamp(15px,1.7vw,18px);line-height:1.75;animation:rise 1s .14s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}.reveal.in{opacity:1;transform:none}
+
+.card{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 12px 36px rgba(57,104,130,.07);backdrop-filter:blur(14px);padding:28px 30px;margin-bottom:20px;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .32s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(66,190,167,.25)}
+.card h2{margin:0 0 20px;font-size:26px;letter-spacing:-.04em}
+.card h3{margin:24px 0 12px;font-size:19px;letter-spacing:-.03em;color:#1a4a3e}
+.section-header{padding:10px 0 20px}
+.section-header h2{margin:0;font-size:clamp(28px,3.5vw,38px);letter-spacing:-.05em}
+.section-header .num{font-size:12px;font-weight:900;color:#278b7e;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+
+table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}
+th{padding:10px 13px;text-align:left;background:rgba(223,248,239,.5);color:#366879;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:800}
+td{padding:10px 13px;border-top:1px solid var(--line);color:#315468}
+tr:hover td{background:rgba(255,255,255,.45)}
+
+.highlight-box{padding:18px 22px;border-radius:18px;margin:16px 0;font-size:14px;line-height:1.7}
+.highlight-box.green{background:rgba(223,248,239,.65);border:1px solid rgba(66,190,167,.22);color:#1a5a4a}
+.highlight-box.amber{background:rgba(255,248,235,.6);border:1px solid rgba(232,160,32,.22);color:#7a5a30}
+.highlight-box.blue{background:rgba(230,242,255,.6);border:1px solid rgba(122,167,255,.22);color:#2a4a6a}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.46)}
+.pill.hot{border-color:rgba(232,85,85,.22);color:#c04040;background:rgba(255,235,235,.5)}
+.pill.good{border-color:rgba(66,190,167,.22);color:#1a7a55;background:rgba(223,248,239,.5)}
+.pill.warn{border-color:rgba(232,160,32,.22);color:#8b6914;background:rgba(255,248,235,.5)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+.match-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid var(--line);margin:8px 0}
+.match-bar .stars{font-size:14px;letter-spacing:2px}
+.match-bar .label{font-weight:800;font-size:13px;color:var(--ink)}
+.match-bar .detail{font-size:12px;color:var(--muted);margin-left:auto}
+
+.timeline{position:relative;padding-left:24px;border-left:2px solid var(--teal);margin:16px 0}
+.timeline-item{position:relative;margin-bottom:16px;padding-left:16px}
+.timeline-item::before{content:"";position:absolute;left:-31px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(66,190,167,.15)}
+.timeline-item .date{font-size:11px;font-weight:900;color:var(--teal);text-transform:uppercase}
+.timeline-item .desc{font-size:13px;color:#315468;margin-top:3px}
+
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.risk-card{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.5);font-size:12px;line-height:1.6}
+.risk-card .label{font-weight:900;font-size:13px;margin-bottom:4px}
+
+footer{padding:36px 0 16px}
+.colophon{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;color:#7894a4;font-size:12px}
+.colophon span{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
+@media(max-width:620px){main{width:min(100% - 22px,1120px)}h1{font-size:32px}.card{padding:20px 20px}.nav-links{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+
+<nav class="top-nav">
+  <div class="nav-brand"><span class="brand-mark">🔍</span><span>网宇集团 · 标的调研</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview">概览</a></li>
+    <li><a href="#equity">股权</a></li>
+    <li><a href="#product">产品</a></li>
+    <li><a href="#market">市场</a></li>
+    <li><a href="#coop">合作</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span>网宇集团战略标的 · 深度调研</div>
+  <h1>广东中科实数<br><span class="gradient-text">科技</span></h1>
+  <p class="subtitle">中科院软件研究所孵化 · 电子数据取证全链条 · 广东中科司法鉴定所 · 奇安信生态成员。结合网宇集团「云·网·算·智·安」五线，评估业务协同与股权合作可行性。</p>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" class="reveal">
+<div class="section-header"><div class="num">COMPANY PROFILE</div><h2>公司概览</h2></div>
+<div class="card">
+  <p style="font-size:15px;line-height:1.8;color:#315468">广东中科实数科技有限公司成立于<strong>2018年4月</strong>，注册于广州南沙，由<strong>中国科学院软件研究所</strong>网络安全与电子数据取证科研团队孵化。定位为网络安全与电子数据取证领域的<strong>产学研一体化高新技术企业</strong>，集产品研发、司法鉴定、网络安全服务、认证培训于一体。</p>
+  
+  <div class="pill-row">
+    <span class="pill good">国家级高新技术企业</span>
+    <span class="pill good">广东省专精特新中小企业</span>
+    <span class="pill good">创新型中小企业</span>
+    <span class="pill">注册资本 1,212.12 万（实缴）</span>
+    <span class="pill">广州南沙</span>
+    <span class="pill hot">2026.03 北京双总部</span>
+  </div>
+</div>
+</section>
+
+<!-- CORE PERSON -->
+<section class="reveal">
+<div class="section-header"><div class="num">KEY PERSON</div><h2>核心人物 · 丁丽萍</h2></div>
+<div class="card">
+  <p style="font-size:15px;line-height:1.8;color:#315468">丁丽萍是电子数据取证领域的<strong>标志性人物</strong>。中科院软件研究所研究员出身，学术+体制双背景。2016年受命南下广州创立取证实验室，2018年转身创业。她不是那种能被轻易说服放弃控制权的创始人。</p>
+  
+  <table>
+    <tr><th style="width:120px">维度</th><th>详情</th></tr>
+    <tr><td>学术身份</td><td>中科院软件研究所基础软件国家工程研究中心研究员</td></tr>
+    <tr><td>研究方向</td><td>计算机取证、系统安全、电子证据获取/分析/司法鉴定</td></tr>
+    <tr><td>行业身份</td><td>中国电子学会计算机取证专家委员会主任、人大法学院证据学研究所兼职研究员</td></tr>
+    <tr><td>职业轨迹</td><td>山东大学→北京科技大学→中科院软件所(2008-)→广州软件所(2016-)→创立中科实数(2018)</td></tr>
+    <tr><td>近期动向</td><td>2025年入选广东省人工智能标准化技术委员会委员</td></tr>
+  </table>
+
+  <div class="highlight-box amber">
+    <strong>⏳ 对合作方的判断提示：</strong>丁丽萍是"学者型企业家"——技术极深、体制资源丰富、行业话语权强，但商业化和资本运作经验可能有限。47.65%绝对控股意味着她对控制权高度敏感。<strong>入股谈判不可操之过急</strong>，先建立业务信任是关键。
+  </div>
+</div>
+</section>
+
+<!-- EQUITY -->
+<section id="equity" class="reveal">
+<div class="section-header"><div class="num">CAP TABLE</div><h2>股权结构</h2></div>
+<div class="card">
+  <table>
+    <tr><th>股东</th><th>持股</th><th>性质</th><th>备注</th></tr>
+    <tr><td><strong>丁丽萍</strong></td><td style="color:var(--teal);font-weight:900">47.65%</td><td>自然人</td><td>实际控制人，CEO/董事长</td></tr>
+    <tr><td>广州软件应用技术研究院</td><td>16.67%</td><td>中科院系国资</td><td>孵化母体</td></tr>
+    <tr><td>广州中科实数资本管理中心(有限合伙)</td><td>10.58%</td><td>员工持股平台(推测)</td><td>核心团队绑定</td></tr>
+    <tr><td>北京中科实数企业管理中心(有限合伙)</td><td>10.10%</td><td>管理层持股平台(推测)</td><td>同上</td></tr>
+    <tr><td style="color:var(--amber);font-weight:700">北京奇安创业投资合伙企业</td><td style="color:var(--amber);font-weight:700">10.00%</td><td>产业资本</td><td>奇安信生态，2020年Pre-A进入</td></tr>
+    <tr><td>元素数智(北京)</td><td>3.00%</td><td>产业方</td><td>天使轮</td></tr>
+    <tr><td>北京安云投资管理中心</td><td>2.00%</td><td>财务投资</td><td>天使轮</td></tr>
+  </table>
+
+  <div class="highlight-box green" style="margin-top:16px">
+    <strong>🔑 关键判断：</strong>股权结构干净，无历史纠纷。中科院系国资+员工平台合计37%，丁丽萍个人47.65%——意味着她一个人说了算。奇安信10%是产业资本而非控股方，说明奇安信也选择了"参股不控股"策略。这对网宇是个好信号：<strong>产业资本进入有先例，但控股没有可能</strong>。
+  </div>
+</div>
+</section>
+
+<!-- BUSINESS & PRODUCTS -->
+<section id="product" class="reveal">
+<div class="section-header"><div class="num">BUSINESS</div><h2>主营业务与产品</h2></div>
+
+<div class="card">
+  <h3>四大业务板块</h3>
+  <div class="grid2">
+    <div class="highlight-box green"><strong>🛡 取证产品（20+款）</strong><br>覆盖基础取证、终端取证、现场取证、网络取证、云存证、信创取证等全链条。命名体系化（玄冰、流星、慧眼、霹雳、疾风等），品牌识别度高。</div>
+    <div class="highlight-box blue"><strong>⚖️ 司法鉴定</strong><br>广东中科司法鉴定所 + 北京中科实数司法鉴定所。广东所是全国唯一以电子数据司法鉴定为主营的中科系鉴定机构。出具鉴定意见全国有效——这是核心壁垒。</div>
+    <div class="highlight-box blue"><strong>🔐 网络安全服务</strong><br>等保测评、渗透测试、漏洞扫描、风险评估。与取证产品形成"检测-取证-鉴定"闭环。</div>
+    <div class="highlight-box green"><strong>📚 认证培训</strong><br>CISP-F/CISM-F 电子数据取证培训认证。中国信息安全测评中心授权运营——行业入口级资源。</div>
+  </div>
+
+  <h3>核心产品矩阵</h3>
+  <table>
+    <tr><th>产品</th><th>功能</th><th>定位</th><th>战略价值</th></tr>
+    <tr><td>玄冰</td><td>电子数据证据固定</td><td>基础取证</td><td>刚需</td></tr>
+    <tr><td>慧眼</td><td>网络取证系统</td><td>网络取证</td><td>与网宇"网"线关联</td></tr>
+    <tr><td>霹雳</td><td>手机综合取证</td><td>终端取证</td><td>最大单品</td></tr>
+    <tr><td>疾风</td><td>密码分析取证</td><td>密码破解</td><td>需要算力 → 网宇"算"线</td></tr>
+    <tr><td>繁星</td><td>多源数据综合分析</td><td>数据分析</td><td>AI可赋能 → 网宇"智"线</td></tr>
+    <tr><td>睿云</td><td>端到云智慧执法平台</td><td>SaaS</td><td>需云底座 → 网宇"云"线</td></tr>
+    <tr><td>天镜</td><td>网络巡查监管</td><td>监管</td><td>网宇"安"线协同</td></tr>
+    <tr><td>灵锋/霹雳(信创版)</td><td>信创适配</td><td>国产化</td><td>信创市场前景大</td></tr>
+    <tr><td>猎影</td><td>物联网监控取证</td><td>IoT取证</td><td>前沿方向</td></tr>
+    <tr><td>知行</td><td>取证实训演练平台</td><td>教育</td><td>政企培训市场</td></tr>
+    <tr><td>飞鸿</td><td>线上司法公证平台</td><td>司法服务</td><td>2C/2B法律服务</td></tr>
+    <tr><td>实易签</td><td>电子合同签署平台</td><td>企业服务</td><td>高频场景</td></tr>
+  </table>
+</div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="reveal">
+<div class="section-header"><div class="num">MARKET</div><h2>市场与竞争</h2></div>
+
+<div class="card">
+  <div class="grid2">
+    <div>
+      <h3>客户结构</h3>
+      <div class="match-bar"><span style="font-size:16px">🏛️</span><span class="label">G端（核心）</span><span class="detail">公安 / 检察 / 法院 / 工商 / 税务 / 海关</span></div>
+      <div class="match-bar"><span style="font-size:16px">🏢</span><span class="label">B端</span><span class="detail">企业内调 / 知识产权 / 合规审计</span></div>
+      <div class="match-bar"><span style="font-size:16px">⚖️</span><span class="label">L端</span><span class="detail">律所诉讼证据需求</span></div>
+      <div class="match-bar"><span style="font-size:16px">👤</span><span class="label">C端</span><span class="detail">易取证平台 / 实易签</span></div>
+    </div>
+    <div>
+      <h3>竞争格局</h3>
+      <div class="match-bar"><span class="label">美亚柏科（国投智能）</span><span class="detail" style="color:var(--red)">占 ~55%，龙头</span></div>
+      <div class="match-bar" style="border-color:rgba(66,190,167,.3);background:rgba(223,248,239,.4)"><span class="label" style="color:var(--teal)">中科实数</span><span class="detail">技术型中型玩家</span></div>
+      <div class="match-bar"><span class="label">奇安信（投资方）</span><span class="detail">综合网安，非直接竞品</span></div>
+    </div>
+  </div>
+
+  <h3>市场规模</h3>
+  <div class="highlight-box green">
+    电子数据取证产出量：2015年 5.05万件 → 2025年 13.64万件<br>
+    <strong>年复合增长率 10.45%</strong>。趋势：云化、AI化、信创化、移动化。<br>
+    全球数据化市场 2026年预计 4,271.8 亿美元（CAGR 12.7%）。
+  </div>
+
+  <h3>核心壁垒</h3>
+  <div class="pill-row">
+    <span class="pill good">🛡 广东中科司法鉴定所 — 全国唯一中科系电子数据司法鉴定</span>
+    <span class="pill good">📜 CISP-F 认证独家运营 — 行业入口话语权</span>
+    <span class="pill good">🏛️ 中科院软件所 — 十余年科研积累</span>
+    <span class="pill good">📦 101件软著 + 10件专利 + 20+产品</span>
+    <span class="pill good">🇨🇳 信创版取证产品已布局</span>
+  </div>
+</div>
+</section>
+
+<!-- FINANCE -->
+<section class="reveal">
+<div class="section-header"><div class="num">FINANCE</div><h2>财务与融资</h2></div>
+<div class="card">
+  <table>
+    <tr><th>轮次</th><th>时间</th><th>投资方</th><th>金额</th></tr>
+    <tr><td>天使轮</td><td>2018.06</td><td>安云资本、元素征信</td><td>未披露</td></tr>
+    <tr><td>Pre-A</td><td>2020</td><td><strong>奇安投资</strong></td><td>未披露</td></tr>
+  </table>
+
+  <div class="highlight-box amber">
+    <strong>⚠️ 注意：</strong>营收、利润、估值均未公开。从注册资本1,212万、Pre-A后机构持股15%推算，估值推测在<strong>1-3亿人民币</strong>区间。2025年年会提到"业绩稳健增长"、2026年聚焦全国布局，暗示<strong>可能已过盈亏平衡点</strong>。体量不大但质地不错。
+  </div>
+</div>
+</section>
+
+<!-- COOPERATION -->
+<section id="coop" class="reveal">
+<div class="section-header"><div class="num">RECOMMENDATION</div><h2>与网宇集团的合作建议</h2></div>
+
+<div class="card">
+  <h3>战略匹配度</h3>
+  <div class="match-bar" style="justify-content:center;gap:16px;font-size:16px;padding:16px">
+    <span style="font-weight:900">云·网·算·智·安</span>
+    <span style="color:var(--teal);font-size:24px">⟷</span>
+    <span style="font-weight:900">取证产品·司法鉴定·网安服务</span>
+  </div>
+  <div class="match-bar" style="justify-content:center;gap:8px;padding:10px">
+    <span class="stars" style="color:var(--teal)">★★★★</span><span class="stars" style="color:var(--soft)">★</span>
+    <span style="font-weight:800;color:var(--teal);font-size:15px">匹配度：高</span>
+  </div>
+
+  <table>
+    <tr><th>网宇五线</th><th>中科实数能力</th><th>协同点</th><th>热度</th></tr>
+    <tr><td><strong>安</strong></td><td>电子数据取证+司法鉴定</td><td>🔥 最强协同：取证嵌入安产品线，"检测-取证-鉴定"全流程</td><td>🔥🔥🔥🔥🔥</td></tr>
+    <tr><td><strong>智</strong></td><td>AI+取证分析</td><td>网宇AI赋能取证智能分析，中科实数提供场景+数据</td><td>🔥🔥🔥🔥</td></tr>
+    <tr><td><strong>云</strong></td><td>云存证平台/睿云SaaS</td><td>取证云平台需要云底座，网宇云边协同可承载</td><td>🔥🔥🔥</td></tr>
+    <tr><td><strong>算</strong></td><td>密码破解/大数据分析</td><td>取证对算力需求高（密码爆破、多源分析），弹性算力赋能</td><td>🔥🔥🔥</td></tr>
+    <tr><td><strong>网</strong></td><td>网络取证/天镜巡查</td><td>网宇传输网络+中科实数取证产品形成联合方案</td><td>🔥🔥</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>业务合作路线图</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="date">第一阶段 · 3-6个月</div>
+      <div class="desc"><strong>联合试点：</strong>以东莞/广州为根据地，联合投标1-2个公检法项目。网宇出云网算基础设施，中科实数出取证应用。验证协同效率和客户接受度。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">第二阶段 · 6-12个月</div>
+      <div class="desc"><strong>产品融合：</strong>中科实数取证产品正式接入网宇"安"产品线。联合发布"云智安取证一体化解决方案"白皮书。推动交叉销售——网宇政企渠道分销中科实数产品。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">第三阶段 · 12个月+</div>
+      <div class="desc"><strong>渠道互用+股权合作：</strong>业务合作稳定后，启动增资扩股谈判。中科实数司法鉴定资质为网宇增强合规背书，网宇全国渠道帮助中科实数走出广东。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>股权合作方案对比</h3>
+  <table>
+    <tr><th>路径</th><th>操作</th><th>优劣</th></tr>
+    <tr>
+      <td><strong>A·增资扩股</strong></td>
+      <td>网宇增资进入，持股<strong>10-20%</strong></td>
+      <td>✅ 资金注入公司，利好发展<br>❌ 摊薄现有股东，丁丽萍可能抵触</td>
+    </tr>
+    <tr>
+      <td><strong>B·老股转让</strong></td>
+      <td>从奇安投资/安云资本等机构受让股份</td>
+      <td>✅ 不摊薄<br>❌ 需卖方愿意出手，奇安可能不愿退</td>
+    </tr>
+    <tr>
+      <td style="color:var(--teal)"><strong>C·合资公司 ⭐推荐</strong></td>
+      <td>网宇+中科实数成立合资公司，专注取证云/企业合规</td>
+      <td>✅ 风险最低，不碰股权<br>✅ 快速落地<br>❌ 协同深度有限</td>
+    </tr>
+  </table>
+
+  <div class="highlight-box green" style="margin-top:16px">
+    <strong>💡 推荐路径：A+B 渐进式——</strong>先用 6-12 个月业务合作建立信任，验证协同效果。再谈增资扩股（目标持股 10-20%），同时试探奇安投资是否有部分退出意愿。<strong>目标不是控股，是战略参股+业务深度绑定。</strong>若股权谈判不顺，C 方案（合资公司）是最低摩擦的快速落地方式。
+  </div>
+</div>
+
+<div class="card">
+  <h3>风险提示</h3>
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="label" style="color:var(--red)">🔒 控制权僵局</div>
+      丁丽萍 47.65% 绝对控股，可能拒绝任何稀释其控股地位的交易
+    </div>
+    <div class="risk-card">
+      <div class="label" style="color:var(--amber)">⚔️ 奇安信竞争</div>
+      奇安投资已持股 10%，网宇入场可能触发奇安信加码或战略阻挠
+    </div>
+    <div class="risk-card">
+      <div class="label" style="color:var(--amber)">🏛️ 中科院国资审批</div>
+      广州软件所 16.67% 为国资，增资可能触发国资审批流程延迟
+    </div>
+    <div class="risk-card">
+      <div class="label" style="color:var(--muted)">📏 体量有限</div>
+      1-3亿估值 → 合作天花板有限，不宜预期太高回报
+    </div>
+    <div class="risk-card">
+      <div class="label" style="color:var(--muted)">📉 政策周期</div>
+      核心客户（公检法）预算受财政周期影响，增长有波动
+    </div>
+    <div class="risk-card">
+      <div class="label" style="color:var(--amber)">📊 财务不透明</div>
+      营收利润未公开，实际尽调才能验证基本面
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background:rgba(223,248,239,.55);border-color:rgba(66,190,167,.28)">
+  <h3 style="margin-top:0;color:#1a5a4a">📋 一句话结论</h3>
+  <p style="font-size:17px;line-height:1.8;color:#1a4a3e;font-weight:700">
+    中科实数是一个<strong style="color:var(--teal)">高匹配度、低风险、中等回报</strong>的合作标的。业务协同逻辑清晰（<strong>安线首当其冲</strong>），客户高度重叠（公检法政企），地理近在咫尺（南沙-东莞）。不适合控股并购，适合<strong>战略性参股 + 业务深度绑定</strong>——先合作，再入股。优先拿下 1-2 个联合项目验证协同效果，再决定投资节奏。
+  </p>
+</div>
+
+</section>
+
+<footer>
+  <div class="colophon">
+    <span>Cola Research</span>
+    <span>2026.07.02</span>
+    <span>网宇集团内部参考</span>
+    <span>⚠ 不构成投资建议 · 需尽调验证</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+const obs= new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

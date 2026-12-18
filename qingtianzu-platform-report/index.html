@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>擎天租平台深度研究报告</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --orange: #d2991d;
+    --red: #da3633;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.8em; margin-bottom: 8px; color: #f0f6fc; }
+  h2 { font-size: 1.3em; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: #f0f6fc; }
+  h3 { font-size: 1.05em; margin: 24px 0 10px; color: #e6edf3; }
+  p { margin: 10px 0; }
+  .meta { color: var(--muted); font-size: 0.85em; margin-bottom: 30px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .card h3 { margin-top: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92em;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--muted); font-weight: 500; font-size: 0.85em; text-transform: uppercase; }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78em;
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .tag-green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag-orange { background: rgba(210,153,29,0.15); color: var(--orange); }
+  .tag-red { background: rgba(218,54,51,0.15); color: var(--red); }
+  .tag-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .highlight { color: var(--accent); font-weight: 600; }
+  ul, ol { margin: 8px 0 8px 20px; }
+  li { margin: 4px 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 20px; } }
+  .big-num { font-size: 2em; font-weight: 700; color: var(--accent); }
+  .big-num-label { color: var(--muted); font-size: 0.85em; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+  .verdict { background: linear-gradient(135deg, rgba(88,166,255,0.08), rgba(63,185,80,0.08)); border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>擎天租（QingTianZu）深度研究报告</h1>
+<p class="meta">研究日期：2026-05-23 &nbsp;|&nbsp; 数据时效：截至2026年5月 &nbsp;|&nbsp; 注：用户查询名"擎元租"，实际平台名为"擎天租"</p>
+
+<!-- ====== 一、平台概况 ====== -->
+<h2>一、平台概况</h2>
+
+<div class="card">
+  <table>
+    <tr><td style="color:var(--muted);width:100px">全称</td><td>擎天租（上海）科技有限公司</td></tr>
+    <tr><td style="color:var(--muted)">定位</td><td>全球首个开放式人形机器人 RaaS 平台</td></tr>
+    <tr><td style="color:var(--muted)">成立时间</td><td>2025年12月22日，上海</td></tr>
+    <tr><td style="color:var(--muted)">发起方</td><td>智元机器人（Agibot）、飞阔科技等</td></tr>
+    <tr><td style="color:var(--muted)">入口</td><td>微信小程序"擎天租"、京东擎天租机器人租赁旗舰店</td></tr>
+  </table>
+</div>
+
+<p>擎天租不自己造机器人，而是做<strong>连接层</strong>——一端聚合智元、宇树科技、加速进化等厂商的机器人供给，另一端对接文旅、商演、零售、工业等场景的租赁需求。想做成"机器人领域的滴滴/共享充电宝"。</p>
+
+<!-- ====== 二、团队 ====== -->
+<h2>二、核心团队</h2>
+
+<div class="card">
+  <table>
+    <tr><th>角色</th><th>姓名</th><th>背景</th></tr>
+    <tr><td>董事长</td><td>姜青松</td><td>前华为、阿里，智元机器人合伙人</td></tr>
+    <tr><td>CEO</td><td>李一言</td><td>飞阔科技创始人</td></tr>
+    <tr><td>联席总裁</td><td>李立恒</td><td>原阿里"中供铁军"首任校长</td></tr>
+    <tr><td>首席战略官</td><td>王明峰</td><td>阿里"三板斧"专家</td></tr>
+    <tr><td>COO</td><td>陈艳霞</td><td>前饿了么副总裁</td></tr>
+    <tr><td>CMO</td><td>李可为</td><td>喵掌柜创始人</td></tr>
+  </table>
+</div>
+
+<p>团队标签：<span class="tag tag-blue">阿里系基因浓重</span><span class="tag tag-green">产业互联网老兵</span><span class="tag tag-orange">华为硬件背景</span>。不是纯互联网打法，带产业链整合经验。</p>
+
+<!-- ====== 三、融资 ====== -->
+<h2>三、融资与估值</h2>
+
+<div class="grid-2">
+  <div class="card" style="text-align:center;">
+    <div class="big-num">70亿</div>
+    <div class="big-num-label">人民币 · 最新估值</div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="big-num">数亿</div>
+    <div class="big-num-label">A轮+A+轮 · 2026年5月</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>融资时间线</h3>
+  <table>
+    <tr><td>2025.12</td><td>公司成立，智元等联合发起</td></tr>
+    <tr><td>2026年初</td><td>完成多轮早期融资（具体细节未公开）</td></tr>
+    <tr><td>2026.05.20</td><td>A轮及A+轮，数亿元，投后估值70亿 → <span class="tag tag-green">独角兽</span></td></tr>
+  </table>
+</div>
+
+<p><strong>投资方特征：</strong>正大机器人（正大集团旗下）、美格智能、蓝思科技——清一色<strong>产业资本</strong>，不是纯财务投资。意味着投资逻辑不是赌退出，而是赌产业链协同（设备联网、供应链、场景交付）。</p>
+
+<p><strong>资金用途：</strong>RaaS体系建设 + 场景拓展（从文旅商演→工业制造、园区运营、仓储物流）。</p>
+
+<!-- ====== 四、业务模式 ====== -->
+<h2>四、业务模式：RaaS</h2>
+
+<p>核心公式：<strong>机器人本体厂商 + 服务商 + 终端客户 → 平台调度匹配</strong></p>
+
+<div class="card">
+  <h3>收入模型</h3>
+  <table>
+    <tr><th>模式</th><th>说明</th></tr>
+    <tr><td>按时/按次租赁</td><td>客户按需下单，平台抽佣</td></tr>
+    <tr><td>按成果付费</td><td>Result-as-a-Service，如按引流人数/完成工单结算</td></tr>
+    <tr><td>加盟商分成</td><td>合伙人采购设备+平台SaaS+智能派单，平台抽成</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>基础设施层</h3>
+  <table>
+    <tr><td>合伙人SaaS</td><td>加盟商管理设备、接单、结算</td></tr>
+    <tr><td>全球化App</td><td>用户端租赁入口</td></tr>
+    <tr><td>智能派单系统</td><td>匹配供需、跨城调度</td></tr>
+    <tr><td>技能商店</td><td>机器人内容开发者的应用分发</td></tr>
+  </table>
+</div>
+
+<p><strong>关键合作伙伴：</strong></p>
+<ul>
+  <li><strong>智元机器人</strong>：本体供给核心，2025年全球人形机器人出货第一（5168台，39%份额）</li>
+  <li><strong>宇树科技</strong>：运动性能领先（H2、G1等型号），全球出货第二（4200台）</li>
+  <li><strong>加速进化</strong>：差异化本体供给</li>
+  <li><strong>京东集团</strong>：2026年5月战略合作——渠道（京东旗舰店）+ 供应链（仓储物流）+ 售后（共建维修/保养/翻新/回收体系）</li>
+  <li><strong>人保财险</strong>：全国首例具身智能机器人保险理赔，推动维修定损标准</li>
+</ul>
+
+<!-- ====== 五、运营数据 ====== -->
+<h2>五、运营数据</h2>
+
+<div class="grid-2">
+  <div class="card" style="text-align:center;">
+    <div class="big-num">20万+</div>
+    <div class="big-num-label">注册用户（上线三周内）</div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="big-num">200+</div>
+    <div class="big-num-label">日均租赁订单</div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="big-num">4000+</div>
+    <div class="big-num-label">可调度机器人</div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <div class="big-num">100+</div>
+    <div class="big-num-label">覆盖城市</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>订单结构演变</h3>
+  <p>早期依赖展会、年会等<span class="tag tag-orange">节庆型订单</span>。最新数据显示<span class="tag tag-green">常态化经营场景</span>（商业营销、门店服务、轻工业）占比已提升至 <span class="highlight">62%</span>——从"噱头"向"工具"转型的关键信号。</p>
+</div>
+
+<!-- ====== 六、竞争格局 ====== -->
+<h2>六、竞争格局</h2>
+
+<div class="card">
+  <table>
+    <tr><th>玩家</th><th>定位</th><th>状态</th></tr>
+    <tr>
+      <td><strong>擎天租</strong></td>
+      <td>智元孵化，品牌+供应链+标准化的综合平台</td>
+      <td><span class="tag tag-green">独角兽 · 70亿估值</span></td>
+    </tr>
+    <tr>
+      <td>万机易租</td>
+      <td>全品类开放联盟，轻资产共享经济模型</td>
+      <td><span class="tag tag-blue">天使轮</span></td>
+    </tr>
+    <tr>
+      <td>京东自营机器人租赁</td>
+      <td>京东自营的机器人租赁业务线</td>
+      <td><span class="tag tag-orange">大厂内部业务</span></td>
+    </tr>
+    <tr>
+      <td>1500+小型平台</td>
+      <td>2025年全年新增，区域性/垂直型</td>
+      <td><span class="tag tag-red">分散 · 质量参差</span></td>
+    </tr>
+  </table>
+</div>
+
+<p><strong>擎天租的差异化：</strong>不是最早入场，但跑得最快。优势在于：智元的本体供给壁垒 + 阿里系地推能力 + 京东履约体系。三者叠加很难复制。</p>
+
+<p><strong>万机易租的差异化：</strong>更"轻"——不绑定特定厂商，强调资产盘活和AI匹配效率。如果开放联盟策略跑通，可能比擎天租更灵活。</p>
+
+<!-- ====== 七、市场空间 ====== -->
+<h2>七、市场空间</h2>
+
+<div class="card">
+  <table>
+    <tr><th>市场</th><th>2025年规模</th><th>2026年预测</th><th>远期</th></tr>
+    <tr><td>中国RaaS</td><td>~10亿元</td><td>突破100亿（10x）</td><td>年复合20-30%</td></tr>
+    <tr><td>全球RaaS</td><td>22-59亿美元</td><td>~246亿美元</td><td>持续高增长</td></tr>
+  </table>
+</div>
+
+<p>中国市场2025→2026从10亿跳到100亿——<strong>10倍爆发</strong>。逻辑是：人形机器人量产成本下降 + 场景验证跑通 + 政策鼓励"具身智能"产业化。2026是整个赛道的起跳年。</p>
+
+<div class="card verdict">
+  <h3>关键判断</h3>
+  <p>RaaS 不是"机器人的一个销售渠道"，而是<strong>机器人产业规模化落地的核心基础设施</strong>。类似云计算把服务器从买变成租——硬件越贵、技术迭代越快，租赁模式的必要性越强。机器人恰好符合这两个条件。</p>
+</div>
+
+<!-- ====== 八、风险分析 ====== -->
+<h2>八、风险分析</h2>
+
+<div class="card">
+  <h3>1. 技术贬值风险 <span class="tag tag-red">高</span></h3>
+  <p>机器人硬件迭代速度极快。一台机器人今天租3万/月，半年后新代机出来可能腰斩。平台和加盟商都面临资产减值压力。智元/宇树半年一换代，现有库存随时可能过时。</p>
+</div>
+
+<div class="card">
+  <h3>2. 履约成本风险 <span class="tag tag-orange">中高</span></h3>
+  <p>机器人不是充电宝——运输、安装、调试、运维都需要专业人员。跨城调度的物流+人工成本吃利润。规模化可以摊薄，但在订单密度不够的区域，单均亏损概率高。</p>
+</div>
+
+<div class="card">
+  <h3>3. 加盟商风险 <span class="tag tag-orange">中高</span></h3>
+  <p>擎天租的扩张模式依赖"合伙人"加盟。但加盟商面临：设备采购投入大、回本周期不确定、故障责任划分模糊。有分析指出部分区域订单密度不足以支撑加盟模型。建议加盟方重点关注：保证金退还条款、故障维修责任、本地市场真实需求验证。</p>
+</div>
+
+<div class="card">
+  <h3>4. 竞争加剧风险 <span class="tag tag-orange">中</span></h3>
+  <p>2025年新增1500+租赁平台。行业门槛不高（小程序+几台机器人就能起步），价格战可能性存在。京东自营入局更直接——自带流量和物流，可能同时是合作伙伴又是对手。</p>
+</div>
+
+<div class="card">
+  <h3>5. 政策与合规风险 <span class="tag tag-orange">中</span></h3>
+  <p>人形机器人在公共场所运营涉及安全责任、隐私、保险等灰色地带。目前浦东等地区政策鼓励，但全国统一标准缺失。一旦出现安全事故，监管可能瞬间收紧。</p>
+</div>
+
+<div class="card">
+  <h3>6. 单一厂商依赖 <span class="tag tag-orange">中</span></h3>
+  <p>虽然擎天租标榜"开放平台"，但智元机器人是其本体供给的核心。如果智元产品出问题、或智元自建渠道与平台竞争，擎天租的供给稳定性受影响。目前平台在接入宇树等厂商试图分散风险。</p>
+</div>
+
+<!-- ====== 九、战略评估 ====== -->
+<h2>九、战略评估</h2>
+
+<div class="card verdict">
+  <h3>机会面</h3>
+  <ul>
+    <li><strong>赛道时机精准。</strong> 2026年是中国RaaS从10亿到100亿的爆发拐点，擎天租卡位最早、融资最快、估值最高</li>
+    <li><strong>产业链资源密度罕见。</strong> 智元（本体）+ 阿里系（地推运营）+ 京东（供应链）+ 正大/蓝思（产业资本），四重壁垒难以短时间复制</li>
+    <li><strong>订单结构健康化。</strong> 常态化订单占62%，说明不是一波流，有复购和场景渗透</li>
+  </ul>
+</div>
+
+<div class="card" style="border-color:var(--orange);">
+  <h3>风险面</h3>
+  <ul>
+    <li><strong>估值跑在收入前面。</strong> 日均200单、70亿估值——资本市场给的是"赛道第一"的溢价，不是业绩支撑。如果增长不达预期，估值回调空间大</li>
+    <li><strong>加盟模式是双刃剑。</strong> 加盟=快速铺网络，但质量控制、纠纷处理、退出机制都需要极强的运营能力。做得不好就是口碑崩盘</li>
+    <li><strong>京东合作有博弈风险。</strong> 京东同时是合作伙伴（供应链）和竞争者（自营租赁）。长期看，如果RaaS盘子够大，京东可能更倾向自己做</li>
+    <li><strong>行业标准化任重道远。</strong> 保险、维修、定损、安全——机器人租赁行业的基础设施还在搭。先跑的人承担"踩坑"成本</li>
+  </ul>
+</div>
+
+<!-- ====== 十、对相关业务的启示 ====== -->
+<h2>十、总结</h2>
+
+<p>擎天租是<strong>2026年中国机器人租赁赛道的绝对领跑者</strong>——第一家独角兽、最深产业链绑定、最激进的全国铺网。它本质上不是在做一个"租赁小程序"，而是在搭<strong>机器人从工厂到街头的最后一公里基础设施</strong>。</p>
+
+<p>关键变量不是"能不能做大"，而是：</p>
+<ol>
+  <li><strong>常态化订单能否从62%继续拉高</strong>——决定了平台是"活动公司"还是"生产力工具"</li>
+  <li><strong>加盟商生态能否跑正</strong>——决定了扩张是"建网络"还是"埋地雷"</li>
+  <li><strong>与智元的关系管理</strong>——孵化者变成竞争者还是长期合作者</li>
+</ol>
+
+<hr>
+<p style="color:var(--muted);font-size:0.82em;">
+  数据来源：擎天租官方披露、智元机器人公告、科创板日报、证券时报、凤凰科技、36氪、投资界、亿邦动力等公开报道。交叉验证<strong>3轮以上</strong>。<br>
+  免责：本报告基于公开信息整理，不构成投资建议。部分运营数据来自平台自披露，未经独立审计验证。
+</p>
+
+</body>
+</html>

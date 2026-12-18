@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027战略访谈 · 正式题单逐题答案</title>
+<style>
+:root{
+  --ink:#16203a; --ink2:#3d4a63; --mut:#7b879e;
+  --line:rgba(22,32,58,.10);
+  --c1:#2f6bff; --c2:#7a3cff; --c3:#00b3a4;
+  --card:rgba(255,255,255,.72);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0 20px 120px;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); font-size:15.5px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, #e8f0ff 0%, transparent 58%),
+    radial-gradient(900px 620px at 92% 4%, #f3e9ff 0%, transparent 55%),
+    radial-gradient(1000px 700px at 50% 105%, #e6fbf6 0%, transparent 60%),
+    linear-gradient(180deg,#fbfdff 0%,#f2f6fc 55%,#eef3fa 100%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(64px);opacity:.42;z-index:-1;pointer-events:none;animation:float 22s ease-in-out infinite}
+.o1{width:420px;height:420px;left:-120px;top:6%;background:#9fc2ff}
+.o2{width:360px;height:360px;right:-100px;top:22%;background:#d4b8ff;animation-delay:-7s}
+.o3{width:320px;height:320px;left:38%;bottom:-140px;background:#9ff0e2;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,-32px,0) scale(1.06)}}
+.wrap{max-width:1000px;margin:0 auto;position:relative}
+.card{
+  background:var(--card); backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 50px -22px rgba(28,48,96,.28), 0 2px 8px rgba(28,48,96,.04);
+  border-radius:22px; padding:40px 44px; margin:26px 0;
+}
+.card:first-child{margin-top:40px}
+h1{
+  font-size:31px;line-height:1.32;margin:0 0 6px;letter-spacing:-.4px;font-weight:800;
+  background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{font-size:21px;margin:44px 0 14px;padding-left:14px;position:relative;font-weight:750;letter-spacing:-.2px}
+h2::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+h2:first-child{margin-top:8px}
+h3{font-size:16.5px;margin:28px 0 10px;font-weight:700;color:#20304f}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent);margin:34px 0}
+p{margin:11px 0}
+a{color:var(--c1);text-decoration:none;border-bottom:1px solid rgba(47,107,255,.25);word-break:break-all}
+a:hover{color:var(--c2);border-bottom-color:rgba(122,60,255,.4)}
+strong{font-weight:750;color:#0f1a33}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+code{background:rgba(47,107,255,.08);color:#26409a;padding:1.5px 6px;border-radius:6px;font-size:.9em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+blockquote{margin:16px 0;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(47,107,255,.07),rgba(122,60,255,.05));
+  border-left:3px solid var(--c1);color:var(--ink2)}
+blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:18px 0;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;min-width:520px}
+th{background:linear-gradient(180deg,#eef3fd,#e7eefb);color:#1d2c4d;font-weight:700;text-align:left;
+  padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid rgba(22,32,58,.06);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(47,107,255,.035)}
+pre{background:rgba(18,26,46,.045);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.7}
+pre code{background:none;color:#22304f;padding:0}
+@media(max-width:720px){
+  body{padding:0 10px 80px;font-size:15px}
+  .card{padding:26px 20px;border-radius:18px}
+  h1{font-size:25px}
+  h2{font-size:19px}
+}
+@media print{
+  body::before,.orb{display:none}
+  .card{box-shadow:none;border:1px solid #ddd;background:#fff}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap"><div class="card">
+<h1>网宇集团2027战略访谈 · 五大模块正式题单逐题答案</h1>
+<blockquote>
+<p>被访谈人：深哥（产品和方案总监）｜窗口：10月12-16日，45分钟<br />
+依据：正式题单（5 模块 10 问 + 4 收口问）｜2026-10-16 拟稿<br />
+答题主线一句话：<strong>网宇的问题不是没有业务，是业务没有沉淀成产品。</strong></p>
+</blockquote>
+<hr />
+<h2>模块一｜产品规划</h2>
+<h3>Q1 客户最迫切、最愿意付费解决的问题是什么？</h3>
+<p><strong>直接答案：客户愿意掏钱的只有两类——"不掏会出事的"和"算得出回本的"。</strong></p>
+<ul>
+<li><strong>不掏会出事的</strong>：数据安全、等保合规、审计、数据出境类。预算单列、刚性支出、复购稳定。这是我们安全能力对准的主战场。</li>
+<li><strong>算得出回本的</strong>：工业质检、机器视觉、能效管理、行为监测。客户只问三个数——投多少、多久回本、坏了谁负责。东莞今年有算力券按 50% 补贴、有场景清单，政策把客户的回本周期直接砍半，这是 2027 年最确定的机会。</li>
+<li><strong>消耗型算力消费</strong>：游戏、设计、渲染这类按量付费场景，客户接受订阅制，复购天然。</li>
+</ul>
+<p><strong>反复被提出但没被满足的</strong>：客户普遍提"你们能不能像买云主机一样买 AI"——按月付、能退、有人管。我们目前只能给定制项目，签不下也做不快。</p>
+<p><strong>客户最终放弃我们的主要原因</strong>（按出现频次）：① 报价周期太长、同一场景不同人报出不同价；② 交付边界说不清，客户怕承诺落空；③ 只讲能力不讲收益，客户内部没法立项。<strong>选我们的原因高度一致：有真实跑着的案例。</strong></p>
+<p><strong>增长最快的需求</strong>：制造业 AI 场景（质检/行为监测）和安全合规，都在政策托底线上。</p>
+<blockquote>
+<p>话术："我接触下来，付费意愿已经从'买资源'变成'买结果'。愿意掏钱的就两类：不掏会出事的合规安全，算得出回本的质检能效。'上个大模型试试'的谈得热闹，签不下来。2027 年产品定义必须从'我们有什么能力'转成'客户省了多少钱、躲了多少风险'。"</p>
+</blockquote>
+<h3>Q2 现有产品和方案中，哪些最有竞争力，哪些最需要改进或淘汰？</h3>
+<p><strong>直接答案：竞争力在底座，不缺；缺的是把底座包装成标准品的那一层。</strong></p>
+<p><strong>最有竞争力（保留并加码）</strong>：<br />
+1. 数据中心、带宽、云联网类基础设施——有壁垒、客户迁移成本高；<br />
+2. 安全运营与数据安全能力——集团强项 + 市场刚需双叠加；<br />
+3. 边缘节点资源——差异化资产，但现在只当"资源"卖，没做成"AI 边缘推理"这类有溢价的产品。</p>
+<p><strong>最需要改进</strong>：① 方案交付高度依赖个人，人走了方案就断；② 报价与交付标准不统一，同一客户不同人两套价——这是客户流失的直接原因之一。</p>
+<p><strong>建议淘汰/合并</strong>：能力重叠的重复建设、低毛利纯占位的定制开发。它们占用的恰恰是最稀缺的售前和研发人力。</p>
+<p><strong>可以产品化/订阅化的服务</strong>：方案与标书制作（AI 辅助 + 模板化）、巡检类运维、知识库 SaaS 化输出——这三样已经具备内部原型，差一个立项决定。</p>
+<p><strong>子公司产品重复问题</strong>：AI 尝试和工具链各公司分别搭，建议集团养一套、全员用一套。</p>
+<blockquote>
+<p>话术："我们的底座真的不差，云、网、算、安都齐。问题在中间层——从能力到产品之间缺一层包装。建议 2027 年做一次产品线体检：留三类——有壁垒的底座、有刚需的安全合规、能量化 ROI 的行业品；合并或退出一类——低毛利定制开发。"</p>
+</blockquote>
+<hr />
+<h2>模块二｜市场规划</h2>
+<h3>Q3 最容易成交、最有利润、最可能复购的客户分别是哪一类？</h3>
+<p><strong>直接答案：这是三类不同的客户，销售动作完全不同，要分开设计打法。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>画像</th>
+<th>来源与关键环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最容易成交</td>
+<td><strong>存量客户的增量需求</strong>——已信任、已进场</td>
+<td>老客户转介绍与深耕；流失最严重的环节是"方案响应期"，超过两周客户就冷了</td>
+</tr>
+<tr>
+<td>最有利润</td>
+<td><strong>安全合规 + 有壁垒的基础设施</strong>客户（政企、国企、金融）</td>
+<td>不打价格战，卖合规价值；成交通常要过"技术关+合规关"两道门</td>
+</tr>
+<tr>
+<td>最可能复购</td>
+<td><strong>算力/带宽/云类消耗型订阅</strong>客户（游戏、设计、渲染）</td>
+<td>按量计费、年度框架，用得越久粘性越深</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>二次开发机会</strong>：已服务的大型制造客户是交叉销售最佳入口——从网络进、往算力和 AI 场景扩；从安全进、往数据合规扩。<strong>每一家存量大客户都值得做一张"已购/可扩"清单，这件事产品中心 2027 年可以直接做出来。</strong></p>
+<blockquote>
+<p>话术："最容易成交的是老客户的增量，最有利润的是安全合规和有壁垒的资源，最容易复购的是消耗型订阅。三类的销售动作完全不同，建议 2027 年把三类打法分开设计考核，别让一个人同时背三个目标。"</p>
+</blockquote>
+<h3>Q4 一线市场拓展中最影响业绩增长的三个问题是什么？</h3>
+<p><strong>直接答案：按影响排序——缺标准品、内部响应慢、丢单无复盘。</strong></p>
+<ol>
+<li><strong>缺标准品</strong>：手里没有一本说得清的产品目录和报价标准。客户经理不敢独立带方案见客户，每单都要拉技术资源，成交周期被拉长，且不同人报出不同的价。</li>
+<li><strong>内部响应慢</strong>：销售与产品、交付之间没有接口定义。售前答应的、交付做不了的，最后变成背锅；客户等方案超过两周，基本丢。</li>
+<li><strong>丢单无复盘</strong>：丢单原因从不进系统、不进决策。同样一个坑反复踩——竞争对手赢在哪里，永远靠传闻。</li>
+</ol>
+<p><strong>值得重点突破的渠道</strong>：① 运营商体系（采购节奏和考核指标清楚，是最快能起量的通路）；② 园区/产业平台（一签一整片企业）；行业上押制造业 AI 落地。</p>
+<p><strong>公司可为一线提供的支持</strong>：一页产品清单 + 一个标准报价模板 + 三个能参观的标杆现场。<strong>带客户去看一个跑着的案例，胜过十页方案。</strong></p>
+<blockquote>
+<p>话术："最影响成交的是我们手里没有标准品目录和报价标准，每个项目都从零组织资源。产品目录 + 报价标准 + 交付边界，这三件事 2027 年必须做完——工作量不大，对成交的杠杆最大。"</p>
+</blockquote>
+<hr />
+<h2>模块三｜资源规划</h2>
+<h3>Q5 完成 2027 年目标，最需要增加哪些资源？</h3>
+<p><strong>直接答案：不要人海，只要四样能复用的资源。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>必须还是希望</th>
+<th>带来的具体结果</th>
+<th>有效衡量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>产品经理型编制 2-3 名</strong>（懂场景、能把项目沉淀成标准品的人）</td>
+<td>必须</td>
+<td>产品目录三件套落地、标准品收入从 0 到有</td>
+<td>标准品收入占比、方案产出周期</td>
+</tr>
+<tr>
+<td><strong>内部 AI 推理算力（小规模，落内网）</strong></td>
+<td>必须</td>
+<td>知识库、方案生成、投标辅助规模化使用；涉密材料不出内网</td>
+<td>人均方案产出效率</td>
+</tr>
+<tr>
+<td><strong>跨公司数据与知识授权</strong>（文档、报价记录、案例材料）</td>
+<td>必须</td>
+<td>知识库从"建好"到"有用"；重复踩坑减少</td>
+<td>入库率、检索使用次数</td>
+</tr>
+<tr>
+<td><strong>跨公司资源调用规则</strong>（边缘节点、海外带宽的接口人和流程）</td>
+<td>内部调配即可，不要预算</td>
+<td>边缘资源包装成 AI 推理产品</td>
+<td>新产品收入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>低成本替代方案</strong>：产品经理可先从内部转岗选拔（懂客户场景优先于懂技术）；算力可用集团现有闲置资源划拨；知识授权是流程问题，零成本。</p>
+<blockquote>
+<p>话术："资源上我只要两样：第一是 2-3 个产品经理，产品化这件事靠技术做不出来；第二是打开内部数据权限，知识库已经跑起来了，卡的是材料给不进来。算力我要的不多，够内部推理就行，但必须落在内网。"</p>
+</blockquote>
+<h3>Q6 哪些资源没有被充分共享或利用？</h3>
+<p><strong>直接答案：三层沉没资产。</strong></p>
+<ol>
+<li><strong>资源层</strong>：边缘节点、带宽、海外链路——当资源卖，没包装成"AI 边缘推理 + 跨境连接"这类有溢价的产品。</li>
+<li><strong>知识层</strong>：方案、报价、案例、踩过的坑全在人脑里，同一个坑反复踩。知识库已上线，瓶颈不在技术，在材料给不进来。</li>
+<li><strong>人力层</strong>：各子公司分别试 AI、分别搭工具链——集团级养一套就够。</li>
+</ol>
+<p><strong>重复采购可整合</strong>：各公司的 AI 工具链、安全服务能力、云资源转售资质使用分散。</p>
+<p><strong>共享的最大阻力</strong>：不是技术，是<strong>没有规则</strong>——数据给不给、给到什么范围、出问题算谁的，没有制度回答。建议集团定一条：结项必须归档入库，不交文档不算结项。</p>
+<blockquote>
+<p>话术："浪费有三层：资源层，边缘节点当资源卖，没做成有溢价的产品；知识层，项目经验全在人脑里没有沉淀；人的层面，各公司分别试 AI，集团级养一套就够。共享卡的不是技术，是没规则。"</p>
+</blockquote>
+<hr />
+<h2>模块四｜组织规划</h2>
+<h3>Q7 哪些跨部门/跨公司协作问题最影响客户、效率和结果？</h3>
+<p><strong>直接答案：不是配合度问题，是接口没有定义。</strong></p>
+<ul>
+<li><strong>不知道找谁</strong>：一个项目从线索到交付要过好几个主体，没有一张图写清楚哪一步谁拍板、谁负责、出问题找谁。售前承诺与交付能力脱节是它最直接的后果。</li>
+<li><strong>最耗时的环节</strong>：报价审批——每次都要重新解释背景、重新组资源，因为标准和模板缺位。</li>
+<li><strong>信息拿不到</strong>：兄弟公司的客户在谈什么、能力边界在哪，互相不知道。双线并行推同一方向时，资源分散、对外口径不一。</li>
+<li><strong>责任认定</strong>：出问题时"谁承诺的谁负责"变成扯皮，根因是承诺环节没有交付清单做约束。</li>
+</ul>
+<p><strong>建议</strong>：设一个跨公司的立项与报价评审节点——不增加审批层级，只把"承诺什么、交付什么"一次写清。规则定下来，协作自然就顺。</p>
+<blockquote>
+<p>话术："我认为不是配合度的问题，是接口没有定义。建议设跨公司的立项与报价评审节点，规则定下来，协作自然就顺了。"</p>
+</blockquote>
+<h3>Q8 最需要补充什么人才、能力和机制？（含"近一年印象最深的做法"）</h3>
+<p><strong>直接答案：</strong></p>
+<ul>
+<li><strong>人才</strong>：懂行业场景的产品经理（非纯技术非纯销售）最缺；其次是 AI 工程化落地工程师、数据安全合规专家。</li>
+<li><strong>能力</strong>：把技术方案翻译成客户收益的表达能力——集团目前最缺；项目到产品的沉淀能力；投标与报价标准化能力。</li>
+<li><strong>机制</strong>（三条，成本都不高）：① 产品经理负责制，一个产品一个人负责到底；② 项目结项必须归档入库，不交文档不算结项——把知识库用起来的开关；③ 对外能力口径统一，涉及算力等资源以集团确认口径为准。</li>
+</ul>
+<p><strong>近一年印象最深的做法</strong>：内部 AI 知识库项目——一个小组用几个月把方案、案例、规范沉淀成全员可检索的工具，从零到上线。<strong>它证明了一件事：集团级的能力沉淀不需要大投入，需要的是两三个人 + 一条"必须入库"的制度。</strong> 值得复制到各子公司：把"个人经验"变成"集团资产"，把这个做法变成结项制度即可。</p>
+<blockquote>
+<p>话术："人的方面最缺产品经理。机制上建议加一条很小但很关键的规定：项目结项必须把文档和案例入库归档，不然不算结项。知识库已经建好了，但入库靠自觉，等于没入库。"</p>
+</blockquote>
+<hr />
+<h2>模块五｜创新建议</h2>
+<h3>Q9 最想改进一个什么流程/产品/服务环节？</h3>
+<p><strong>直接答案：改售前到交付的接口——它是所有问题的汇合点。</strong></p>
+<pre><code>现在：客户需求 → 临时拉人做方案 → 报价靠经验 → 交付按个人理解 → 无复盘
+改成：客户需求 → 匹配标准产品目录（80% 直接复用）→ 标准报价模板 → 明确交付清单 → 结项入库
+</code></pre>
+<ul>
+<li><strong>当前损失</strong>：成交周期长、报价不一致、售前人力被重复消耗。粗算每单售前投入因无标准品多花一半时间。</li>
+<li><strong>用 AI 改</strong>：知识库 + 方案生成已具备内部原型，标准目录 + AI 辅助后，方案产出周期能压掉一半以上。</li>
+<li><strong>三个月内可验证</strong>：第一个月出产品目录 v1 和报价模板；第二个月选 2 个在谈项目试用；第三个月对比成交周期与报价一致性。</li>
+<li><strong>需要的配合</strong>：2 名产品经理 + 各子公司开放案例材料，无新增大额预算。</li>
+</ul>
+<blockquote>
+<p>话术："只改一个的话，我改售前的接口。现在每来一个客户都从零开始组织方案和报价。这件事不需要大投入，做完以后成交周期、报价一致性、交付边界会一起改善。"</p>
+</blockquote>
+<h3>Q10 还没抓住的新需求、新产品或新模式？</h3>
+<p><strong>直接答案：三个机会，按"12 个月内能否出结果"排序。</strong></p>
+<ol>
+<li><strong>制造业 AI 场景化产品</strong>（工业质检、作业行为监测、能效管理）——政策与预算明确（东莞算力券 50% 补贴、场景清单），ROI 可量化。集团有网络与算力底座，缺的是把 AI 送进产线的那一层。<strong>必须做成标准品，不是项目。</strong> 客户付费意愿已验证：多家在谈客户直接问价格。最小验证：选 1 家制造客户免费诊断 → 出标准报价单 → 3 个月签约。</li>
+<li><strong>算力消费 + 成本联动</strong>：算力最大的成本是电和带宽，集团同时握有数据中心/边缘节点与网络，"算力+电力+网络"打包报价是别人给不出的组合。值得战略层面专门立项测算，此处只提方向。</li>
+<li><strong>数据要素与安全合规产品化</strong>：数据出境、跨境连接合规由政策推动，付费刚性，与集团安全能力天然衔接。</li>
+</ol>
+<p><strong>相对竞争对手的优势</strong>：本地化服务 + 全栈底座 + 运营商级交付经验。<strong>什么情况下应停止</strong>：制造业 AI 方向若 6 个月内无一家客户为标准品付费，回到项目制复盘，不硬烧。</p>
+<blockquote>
+<p>话术："三个方向：制造业 AI 场景产品，政策有托底 ROI 算得清，做成标准品；算力与电力、网络成本联动的打包报价，值得专门立项测算；数据要素合规产品化。模式上建议从项目制往订阅制走一步——签得更快，也才有复购。"</p>
+</blockquote>
+<hr />
+<h2>讨论收口（4 问）</h2>
+<h3>收口 1｜2027 年最应该解决的三个具体问题？</h3>
+<ol>
+<li><strong>产品化落地</strong>：产品目录 + 报价标准 + 交付边界"三件套"，产品中心完成从项目制到产品化的第一步。衡量：标准品收入占比、方案产出周期。</li>
+<li><strong>制造业 AI 标杆</strong>：做出 1-2 个可复制的标杆客户。衡量：客户数、复购率。</li>
+<li><strong>能力复用机制</strong>：知识资产强制入库 + 跨公司资源调用规则。衡量：入库率、跨公司调用次数。</li>
+</ol>
+<h3>收口 2｜如果您是集团负责人，第一项改革是什么？</h3>
+<p><strong>把"从零做方案"砍掉。</strong> 推行标准产品目录与报价评审，结项必须归档入库。理由：成本最低、当月见效、是其他所有改革的地基——没有标准品，多元化、规模化、AI 化都建在沙子上。</p>
+<h3>收口 3｜最希望参与哪个新项目或改善项目？</h3>
+<p><strong>制造业 AI 场景产品线，从 0 到 1。</strong> 这是政策托底最实、ROI 最能量化、且只有"懂工厂 + 懂 AI + 懂渠道"的人才能做成的方向。副线愿意参与算电协同打包报价的立项测算。</p>
+<h3>收口 4｜管理层可能没有看到的真实情况？</h3>
+<ol>
+<li><strong>售前人力的隐性消耗</strong>：管理层看到签约额，看不到为了签约重复投入的方案人天——没有标准品，每个项目都在造轮子，这笔成本不出现在任何报表上。</li>
+<li><strong>丢单原因没有回路</strong>：输的单子无复盘机制，竞争对手赢在哪里永远靠传闻，决策层拿到的市场信息是残缺的。</li>
+<li><strong>各子公司 AI 投入在重复</strong>：分散试错看着热闹，实际是三倍成本买一份经验。集团级统一一套，省下的就是利润。</li>
+<li><strong>一线真实报价与目录价的差距</strong>：没有统一价格体系，让利发生在谈判桌上，集团对真实成交价格带是盲的。</li>
+</ol>
+<hr />
+<h2>附：45 分钟节奏建议</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开场 2 分钟</td>
+<td>一句话主线："业务没沉淀成产品"</td>
+</tr>
+<tr>
+<td>模块一、二 12 分钟</td>
+<td>Q1-Q4，讲判断不讲数字</td>
+</tr>
+<tr>
+<td>模块三、四 12 分钟</td>
+<td>Q5-Q8，资源诉求只要"2-3 个产品经理 + 数据授权"</td>
+</tr>
+<tr>
+<td>模块五 8 分钟</td>
+<td>Q9-Q10，讲三个月验证路径</td>
+</tr>
+<tr>
+<td>收口 8 分钟</td>
+<td>4 问收口 = "2027 三件事"，讲完整不能被挤掉</td>
+</tr>
+<tr>
+<td>红线</td>
+<td>不背营收数字、不评价人只评机制、算力口径以集团确认为准</td>
+</tr>
+</tbody>
+</table></div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>7月3日三场世界杯预测 · v2.5 模型</title>
+<style>
+:root{--bg:#f6fbff;--paper:rgba(255,255,255,.74);--paper-strong:rgba(255,255,255,.92);--ink:#143244;--muted:#5f7d91;--soft:#dcecf3;--line:rgba(20,50,68,.12);--cyan:#47b8c4;--teal:#42bea7;--blue:#7aa7ff;--mint:#dff8ef;--sun:#ffd166;--green:#20aa79;--orange:#ff8a4c;--amber:#e8a020;--red:#e85555;--shadow:0 24px 80px rgba(57,104,130,.16);--shadow-soft:0 14px 40px rgba(57,104,130,.11);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 6%,rgba(122,167,255,.26),transparent 30rem),radial-gradient(circle at 88% 8%,rgba(66,190,167,.22),transparent 28rem),radial-gradient(circle at 50% 78%,rgba(255,209,102,.14),transparent 38rem),linear-gradient(180deg,#f6fbff 0%,#eff9f7 55%,#f9fcff 100%);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background-image:linear-gradient(rgba(20,50,68,.036) 1px,transparent 1px),linear-gradient(90deg,rgba(20,50,68,.036) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 76%)}
+body::after{content:"";position:fixed;inset:auto -10% 0 -10%;height:34vh;z-index:-3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.72))}
+.orb{position:fixed;border-radius:999px;filter:blur(34px);opacity:.34;z-index:-3;animation:drift 15s var(--ease) infinite alternate;pointer-events:none}
+.orb.one{left:-9rem;top:14rem;width:30rem;aspect-ratio:1;background:#b8ccff}
+.orb.two{right:-10rem;top:20rem;width:32rem;aspect-ratio:1;background:#a6e8de;animation-delay:-6s}
+.orb.three{left:36%;bottom:-14rem;width:28rem;aspect-ratio:1;background:#ffe5a6;animation-delay:-3s;opacity:.22}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3rem,-2rem,0) scale(1.12)}}
+.top-nav{position:sticky;top:16px;z-index:20;width:min(1160px,calc(100% - 32px));margin:16px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 10px 8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.64);box-shadow:0 12px 36px rgba(70,112,135,.10);backdrop-filter:blur(18px)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;font-size:14px}
+.brand-mark{width:36px;height:36px;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 12px 30px rgba(66,190,167,.28);animation:breathe 3.4s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(-4deg)}}
+.nav-links{display:flex;align-items:center;gap:5px;list-style:none;margin:0;padding:5px;border:1px solid rgba(20,50,68,.08);border-radius:999px;background:rgba(255,255,255,.46)}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;padding:9px 12px;border-radius:999px;transition:color .28s var(--ease),background .28s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:rgba(66,190,167,.13)}
+main{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:36px 0 64px}
+.hero{position:relative;padding:50px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;width:fit-content;padding:9px 13px;border:1px solid rgba(66,190,167,.24);border-radius:999px;background:rgba(255,255,255,.70);box-shadow:0 10px 30px rgba(66,190,167,.12);color:#27796f;font-size:14px;font-weight:800;animation:rise .8s var(--ease) both}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 7px rgba(66,190,167,.14);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.55}}
+h1{margin:18px 0 8px;font-size:clamp(40px,6vw,72px);line-height:.96;letter-spacing:-.06em;font-weight:950;animation:rise .9s .08s var(--ease) both}
+.gradient-text{display:inline-block;background:linear-gradient(115deg,#143244 0%,#278b7e 42%,#6387df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:680px;color:var(--muted);font-size:clamp(16px,1.8vw,19px);line-height:1.8;animation:rise 1s .16s var(--ease) both}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;animation:rise 1s .24s var(--ease) both}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.66);color:#3e6577;font-size:13px;font-weight:750;box-shadow:0 8px 24px rgba(57,104,130,.08)}
+section{padding:48px 0}
+.section-header{margin-bottom:24px}
+.section-header .num{font-size:12px;font-weight:900;color:#278b7e;letter-spacing:.16em;text-transform:uppercase}
+.section-header h2{margin:8px 0 0;font-size:clamp(28px,3.5vw,40px);line-height:1.05;letter-spacing:-.05em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.in{opacity:1;transform:none}
+
+.match-card{position:relative;border:1px solid var(--line);border-radius:30px;background:var(--paper);box-shadow:0 14px 40px rgba(57,104,130,.09);backdrop-filter:blur(16px);overflow:hidden;margin-bottom:22px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.match-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(66,190,167,.3)}
+.match-top{display:flex;align-items:center;gap:24px;padding:24px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.match-teams{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:950;letter-spacing:-.03em;flex-wrap:wrap}
+.match-teams .flag{font-size:28px}
+.vs{color:var(--muted);font-size:16px;font-weight:600;padding:0 4px}
+.match-info{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.match-pill{padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.5)}
+.match-body{padding:22px 28px 28px}
+.match-body .narrative{font-size:15px;color:#315468;line-height:1.8;margin-bottom:20px;padding:16px 20px;border-radius:18px;background:rgba(223,248,239,.5);border:1px solid rgba(66,190,167,.15)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+
+.score-table,.factor-table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.score-table th,.factor-table th{padding:11px 13px;text-align:left;background:rgba(223,248,239,.55);color:#366879;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.score-table td,.factor-table td{padding:11px 13px;border-top:1px solid var(--line);color:#315468}
+.score-table tr:hover td,.factor-table tr:hover td{background:rgba(255,255,255,.5)}
+.prob-bar{display:inline-block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--blue));vertical-align:middle;margin-right:8px}
+.star{color:#c8a040;font-size:12px}.star-dim{color:var(--soft)}
+
+.bet-box{position:relative;padding:24px 28px;border:2px solid rgba(66,190,167,.25);border-radius:26px;background:linear-gradient(135deg,rgba(223,248,239,.55),rgba(255,255,255,.7));margin:20px 0}
+.bet-box h3{color:#1a5a4a;font-size:18px;margin:0 0 14px}
+.bet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.bet-grid{grid-template-columns:1fr}}
+.bet-tier{padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+.bet-tier h4{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.bet-tier .amount{font-size:26px;font-weight:950;letter-spacing:-.04em;color:var(--teal)}
+.bet-tier .desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+
+.conf-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.conf-high{background:rgba(32,170,121,.12);color:#1a7a55;border:1px solid rgba(32,170,121,.25)}
+.conf-med{background:rgba(232,160,32,.12);color:#8b6914;border:1px solid rgba(232,160,32,.25)}
+.conf-low{background:rgba(232,85,85,.1);color:#a04040;border:1px solid rgba(232,85,85,.2)}
+
+.key-points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.key-points li{position:relative;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}
+.key-points li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:999px;background:var(--teal)}
+
+.risk-box{padding:14px 18px;border-radius:14px;background:rgba(255,240,230,.6);border:1px solid rgba(232,160,32,.2);font-size:13px;color:#7a5a30;line-height:1.6;margin-top:12px}
+.risk-box strong{color:#a06020}
+
+footer{padding:40px 0 18px}
+.colophon{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:#7894a4;font-size:13px}
+.colophon span{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.52)}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:620px){main{width:min(100% - 24px,1160px)}h1{font-size:34px}.match-top{padding:18px 20px}.match-body{padding:16px 20px 22px}.match-teams{font-size:18px}.nav-links{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+
+<nav class="top-nav">
+  <div class="nav-brand"><span class="brand-mark">⚽</span><span>v2.5 世界杯预测引擎</span></div>
+  <ul class="nav-links">
+    <li><a href="#spain">🇪🇸 西班牙</a></li>
+    <li><a href="#portugal">🇵🇹 葡萄牙</a></li>
+    <li><a href="#swiss">🇨🇭 瑞士</a></li>
+    <li><a href="#betting">💰 下注</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span>2026 FIFA World Cup · Round of 32</div>
+  <h1>7月3日<br><span class="gradient-text">三场联测</span></h1>
+  <p class="subtitle">v2.5 模型框架：AI/平台共识(30%) + 五大修正因子(40%) + xG泊松分布(30%)。博彩赔率、Opta模型、分析师共识三源交叉验证。</p>
+  <div class="meta-row">
+    <span class="meta-pill">🇪🇸 西班牙 vs 奥地利 03:00</span>
+    <span class="meta-pill">🇵🇹 葡萄牙 vs 克罗地亚 07:00</span>
+    <span class="meta-pill">🇨🇭 瑞士 vs 阿尔及利亚 11:00</span>
+    <span class="meta-pill">📊 500 本金 · 稳健策略</span>
+  </div>
+</section>
+
+<!-- ============ SPAIN vs AUSTRIA ============ -->
+<section id="spain" class="reveal">
+<div class="section-header"><div class="num">MATCH 1 · 03:00 BJT</div><h2>西班牙 vs 奥地利</h2></div>
+
+<div class="match-card">
+  <div class="match-top">
+    <div class="match-teams"><span class="flag">🇪🇸</span> 西班牙 <span class="vs">vs</span> 奥地利 <span class="flag">🇦🇹</span></div>
+    <div class="match-info">
+      <span class="match-pill">🕐 03:00 北京时间</span>
+      <span class="match-pill">📍 SoFi Stadium, 洛杉矶</span>
+      <span class="match-pill">🏟 32强淘汰赛</span>
+      <span class="conf-badge conf-high">置信度：高</span>
+    </div>
+  </div>
+  <div class="match-body">
+    <div class="narrative">西班牙两翼齐伤（Nico Williams + Pino），进攻宽度依赖16岁 Yamal 独撑。但防线小组赛0失球、xGA仅0.54——奥地利想进球也很难。典型「便秘式晋级」剧本。</div>
+
+    <div class="grid2">
+      <div>
+        <table class="score-table"><thead><tr><th>预测比分</th><th>概率</th><th></th></tr></thead><tbody>
+          <tr><td><strong style="color:var(--teal)">⭐ 1-0</strong></td><td>22.1%</td><td><span class="prob-bar" style="width:80px"></span></td></tr>
+          <tr><td>🥈 2-0</td><td>17.1%</td><td><span class="prob-bar" style="width:62px"></span></td></tr>
+          <tr><td>🥉 0-0</td><td>14.2%</td><td><span class="prob-bar" style="width:52px"></span></td></tr>
+          <tr><td>3-0</td><td>8.8%</td><td><span class="prob-bar" style="width:32px"></span></td></tr>
+          <tr><td>1-1</td><td>8.8%</td><td><span class="prob-bar" style="width:32px"></span></td></tr>
+        </tbody></table>
+        <div style="margin-top:12px;display:flex;gap:16px;font-size:13px">
+          <span>盘口：西班牙 1.31 / 平 4.50 / 奥 10.1</span>
+          <span style="color:var(--teal)">倾向 U2.5</span>
+        </div>
+      </div>
+      <div>
+        <table class="factor-table"><thead><tr><th>修正因子</th><th>🇪🇸</th><th>🇦🇹</th><th>权重</th></tr></thead><tbody>
+          <tr><td>联赛质量</td><td>+1.0</td><td>0</td><td>1.0</td></tr>
+          <tr><td>战术特点</td><td>+0.5</td><td>+0.5</td><td>0.8</td></tr>
+          <tr><td>赛程进程</td><td>0</td><td>+0.5</td><td>0.6</td></tr>
+          <tr><td>历史交锋</td><td>+1.0</td><td>0</td><td>0.4</td></tr>
+          <tr><td>场地因素</td><td>0</td><td>0</td><td>0.5</td></tr>
+        </tbody></table>
+        <div style="margin-top:10px;font-size:13px;color:var(--teal);font-weight:800">净优势：西班牙 +1.20</div>
+      </div>
+    </div>
+
+    <ul class="key-points" style="margin-top:16px">
+      <li>西班牙两翼伤缺（Nico Williams + Pino），进攻宽度严重受限</li>
+      <li>西班牙小组赛0失球，xGA仅0.54——32强最佳防守</li>
+      <li>奥地利xGA 1.15但实丢6球——门将或防线系统性漏洞</li>
+      <li>西班牙连续3届世界杯淘汰赛首轮出局（2018/2022/2026?）</li>
+      <li>奥地利72年来首次世界杯淘汰赛，缺乏大赛淘汰赛经验</li>
+    </ul>
+
+    <div class="risk-box"><strong>⚠ 风险：</strong>若奥地利先偷一个，西班牙破密集能力存疑（参考0-0佛得角）。加时赛体能对依赖传控的西班牙不利。奥地利定位球+Kalajdzic头球是破西班牙0失球金身的最可能方式。</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ PORTUGAL vs CROATIA ============ -->
+<section id="portugal" class="reveal">
+<div class="section-header"><div class="num">MATCH 2 · 07:00 BJT</div><h2>葡萄牙 vs 克罗地亚</h2></div>
+
+<div class="match-card">
+  <div class="match-top">
+    <div class="match-teams"><span class="flag">🇵🇹</span> 葡萄牙 <span class="vs">vs</span> 克罗地亚 <span class="flag">🇭🇷</span></div>
+    <div class="match-info">
+      <span class="match-pill">🕐 07:00 北京时间</span>
+      <span class="match-pill">📍 BMO Field, 多伦多</span>
+      <span class="match-pill">🏟 32强淘汰赛</span>
+      <span class="conf-badge conf-med">置信度：中高</span>
+    </div>
+  </div>
+  <div class="match-body">
+    <div class="narrative">Ronaldo vs Modric——两个传奇的最后一届世界杯。葡萄牙小组赛不败但进攻便秘（vs哥伦比亚xG仅0.93），克罗地亚大开大合（10球/3场）。淘汰赛经验上克罗地亚反而占优——近两届亚军+四强的DNA不是数据能衡量的。</div>
+
+    <div class="grid2">
+      <div>
+        <table class="score-table"><thead><tr><th>预测比分</th><th>概率</th><th></th></tr></thead><tbody>
+          <tr><td><strong style="color:var(--teal)">⭐ 1-0 葡萄牙</strong></td><td>14.4%</td><td><span class="prob-bar" style="width:52px"></span></td></tr>
+          <tr><td>🥈 1-1</td><td>13.0%</td><td><span class="prob-bar" style="width:47px"></span></td></tr>
+          <tr><td>🥉 0-0</td><td>11.1%</td><td><span class="prob-bar" style="width:40px"></span></td></tr>
+          <tr><td>0-1 克罗地亚</td><td>10.0%</td><td><span class="prob-bar" style="width:36px"></span></td></tr>
+          <tr><td>2-0 葡萄牙</td><td>9.4%</td><td><span class="prob-bar" style="width:34px"></span></td></tr>
+        </tbody></table>
+        <div style="margin-top:12px;display:flex;gap:16px;font-size:13px">
+          <span>盘口：葡萄牙 1.80 / 平 3.60 / 克 5.00</span>
+          <span style="color:var(--amber)">O/U 2.5 均衡</span>
+        </div>
+      </div>
+      <div>
+        <table class="factor-table"><thead><tr><th>修正因子</th><th>🇵🇹</th><th>🇭🇷</th><th>权重</th></tr></thead><tbody>
+          <tr><td>联赛质量</td><td>+1.0</td><td>+0.5</td><td>1.0</td></tr>
+          <tr><td>战术特点</td><td>+0.5</td><td>+0.5</td><td>0.8</td></tr>
+          <tr><td>赛程进程</td><td>0</td><td>+0.5</td><td>0.6</td></tr>
+          <tr><td>历史交锋</td><td>+1.0</td><td>0</td><td>0.4</td></tr>
+          <tr><td>场地因素</td><td>0</td><td>0</td><td>0.5</td></tr>
+        </tbody></table>
+        <div style="margin-top:10px;font-size:13px;color:var(--amber);font-weight:800">净优势：葡萄牙 +0.85 — 差距不大</div>
+      </div>
+    </div>
+
+    <ul class="key-points" style="margin-top:16px">
+      <li>Ronaldo 世界杯淘汰赛 0 进球（8场）——破咒时刻？</li>
+      <li>Modric 40 岁最后一舞，克罗地亚黄金一代谢幕战</li>
+      <li>葡萄牙小组赛 2 场平局（vs刚果1-1、vs哥伦比亚0-0），进攻效率存疑</li>
+      <li>克罗地亚近两届世界杯：亚军(2018) + 四强(2022)，淘汰赛韧性强于纸面实力</li>
+      <li>历史首次世界杯交锋，近3次交手各1胜1平1负</li>
+    </ul>
+
+    <div class="risk-box"><strong>⚠ 风险：</strong>葡萄牙攻击线若持续低迷，克罗地亚淘汰赛韧性可能拖入加时甚至点球。Ronaldo关键战表现两极分化——可能天神下凡，也可能隐身。平局概率高达24%，这是三场中最可能爆冷的一场。</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ SWITZERLAND vs ALGERIA ============ -->
+<section id="swiss" class="reveal">
+<div class="section-header"><div class="num">MATCH 3 · 11:00 BJT</div><h2>瑞士 vs 阿尔及利亚</h2></div>
+
+<div class="match-card">
+  <div class="match-top">
+    <div class="match-teams"><span class="flag">🇨🇭</span> 瑞士 <span class="vs">vs</span> 阿尔及利亚 <span class="flag">🇩🇿</span></div>
+    <div class="match-info">
+      <span class="match-pill">🕐 11:00 北京时间</span>
+      <span class="match-pill">📍 BC Place, 温哥华</span>
+      <span class="match-pill">🏟 32强淘汰赛</span>
+      <span class="conf-badge conf-med">置信度：中高</span>
+    </div>
+  </div>
+  <div class="match-body">
+    <div class="narrative">瑞士教练 Petkovic 曾执教瑞士7年，现在执掌阿尔及利亚——知己知彼是他最大的武器。但阿尔及利亚防线是32强最差之一（7场无零封），Manzambi 状态火热(3G1A)。瑞士的纪律性能压制阿尔及利亚的混乱节奏。</div>
+
+    <div class="grid2">
+      <div>
+        <table class="score-table"><thead><tr><th>预测比分</th><th>概率</th><th></th></tr></thead><tbody>
+          <tr><td><strong style="color:var(--teal)">⭐ 1-0 瑞士</strong></td><td>17.8%</td><td><span class="prob-bar" style="width:65px"></span></td></tr>
+          <tr><td>🥈 2-0 瑞士</td><td>12.9%</td><td><span class="prob-bar" style="width:47px"></span></td></tr>
+          <tr><td>🥉 0-0</td><td>12.2%</td><td><span class="prob-bar" style="width:44px"></span></td></tr>
+          <tr><td>1-1</td><td>11.5%</td><td><span class="prob-bar" style="width:42px"></span></td></tr>
+          <tr><td>2-1 瑞士</td><td>8.4%</td><td><span class="prob-bar" style="width:30px"></span></td></tr>
+        </tbody></table>
+        <div style="margin-top:12px;display:flex;gap:16px;font-size:13px">
+          <span>盘口：瑞士 1.85 / 平 3.61 / 阿 4.06</span>
+          <span style="color:var(--teal)">倾向 U2.5</span>
+        </div>
+      </div>
+      <div>
+        <table class="factor-table"><thead><tr><th>修正因子</th><th>🇨🇭</th><th>🇩🇿</th><th>权重</th></tr></thead><tbody>
+          <tr><td>联赛质量</td><td>+0.5</td><td>+0.5</td><td>1.0</td></tr>
+          <tr><td>战术特点</td><td>+1.0</td><td>0</td><td>0.8</td></tr>
+          <tr><td>赛程进程</td><td>+0.5</td><td>0</td><td>0.6</td></tr>
+          <tr><td>历史交锋</td><td>+0.5</td><td>0</td><td>0.4</td></tr>
+          <tr><td>场地因素</td><td>0</td><td>0</td><td>0.5</td></tr>
+        </tbody></table>
+        <div style="margin-top:10px;font-size:13px;color:var(--teal);font-weight:800">净优势：瑞士 +1.30</div>
+      </div>
+    </div>
+
+    <ul class="key-points" style="margin-top:16px">
+      <li>Petkovic 知己知彼——执教瑞士7年后执掌阿尔及利亚</li>
+      <li>阿尔及利亚连续7场世界杯无零封，防线32强最差</li>
+      <li>瑞士 Manzambi 3球1助，本届世界杯状态最火球员之一</li>
+      <li>瑞士连续4届进淘汰赛，但88年未赢过淘汰赛（上次是1938年）</li>
+      <li>Mahrez 35岁仍是阿尔及利亚最关键爆点——个人能力可瞬间改变比分</li>
+    </ul>
+
+    <div class="risk-box"><strong>⚠ 风险：</strong>Petkovic 对瑞士体系了如指掌，可能设计针对性战术克制 Xhaka-Freuler 双后腰。Mahrez 个人能力在任何时刻都能制造进球。瑞士淘汰赛不胜魔咒（88年）是心理包袱。阿尔及利亚的混乱风格恰好是瑞士纪律性的克星。</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BETTING STRATEGY ============ -->
+<section id="betting" class="reveal">
+<div class="section-header"><div class="num">MONEY</div><h2>下注策略 · 500 本金</h2></div>
+
+<div class="bet-box">
+  <h3>💰 三层仓位 · 稳健策略（单日限额 20% = 100）</h3>
+  <div class="bet-grid">
+    <div class="bet-tier" style="border-color:rgba(32,170,121,.3);background:rgba(223,248,239,.7)">
+      <h4>🏛 核心仓位 60%</h4>
+      <div class="amount">60</div>
+      <div class="desc">
+        <strong>西班牙胜</strong> @1.31 × 40<br>
+        赔率低但确定性最强——0失球防线+淘汰赛经验碾压<br>
+        <strong>瑞士胜</strong> @1.85 × 20<br>
+        基本面+盘口都有价值，阿尔及利亚防线不可靠
+      </div>
+    </div>
+    <div class="bet-tier" style="border-color:rgba(232,160,32,.3);background:rgba(255,248,235,.7)">
+      <h4>🛰 卫星仓位 30%</h4>
+      <div class="amount" style="color:var(--amber)">30</div>
+      <div class="desc">
+        <strong>西班牙 1-0</strong> @~2.36 × 10<br>
+        泊松模型最高概率比分<br>
+        <strong>葡萄牙晋级</strong> @~1.50 × 10<br>
+        含加时/点球，更安全<br>
+        <strong>瑞士 U2.5</strong> @~1.75 × 10<br>
+        三场中最偏小的比赛
+      </div>
+    </div>
+    <div class="bet-tier" style="border-color:rgba(232,85,85,.2);background:rgba(255,240,240,.5)">
+      <h4>🎲 彩票仓位 10%</h4>
+      <div class="amount" style="color:var(--red)">10</div>
+      <div class="desc">
+        <strong>奥地利不败</strong> @~4.50 × 5<br>
+        西班牙伤病+淘汰赛魔咒的极端场景<br>
+        <strong>葡萄牙 2-1</strong> @~3.24 × 5<br>
+        赔率有价值，双方都有进球能力
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+  <div class="match-pill" style="justify-content:center;padding:10px">✅ 单场 ≤ 40（8%）</div>
+  <div class="match-pill" style="justify-content:center;padding:10px">✅ 单日 = 100（20%）</div>
+  <div class="match-pill" style="justify-content:center;padding:10px">✅ 单组合最大亏损 50（10%）</div>
+</div>
+</section>
+
+<footer>
+  <div class="colophon">
+    <span>⚽ v2.5 预测模型</span>
+    <span>2026.07.02</span>
+    <span>Cola Research</span>
+    <span>⚠ 仅供参考 · 不构成投注建议</span>
+  </div>
+</footer>
+</main>
+
+<script>
+const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

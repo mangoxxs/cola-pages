@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云端竞速 · 网宇×电信 云电竞产品发布会 | 清爽动态版</title>
+<style>
+:root{
+  --bg:#f6fbff;
+  --paper:rgba(255,255,255,.74);
+  --paper-strong:rgba(255,255,255,.92);
+  --ink:#143244;
+  --muted:#5f7d91;
+  --soft:#dcecf3;
+  --line:rgba(20,50,68,.12);
+  --cyan:#47b8c4;
+  --teal:#42bea7;
+  --blue:#7aa7ff;
+  --mint:#dff8ef;
+  --sun:#ffd166;
+  --green:#20aa79;
+  --orange:#ff8a4c;
+  --shadow:0 24px 80px rgba(57,104,130,.16);
+  --shadow-soft:0 14px 40px rgba(57,104,130,.11);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 6%,rgba(122,167,255,.30),transparent 30rem),
+    radial-gradient(circle at 88% 8%,rgba(66,190,167,.25),transparent 28rem),
+    radial-gradient(circle at 50% 78%,rgba(255,209,102,.16),transparent 38rem),
+    linear-gradient(180deg,#f6fbff 0%,#eff9f7 55%,#f9fcff 100%);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(20,50,68,.036) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,50,68,.036) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 76%);
+}
+body::after{
+  content:"";
+  position:fixed;inset:auto -10% 0 -10%;height:34vh;z-index:-3;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.72));
+}
+.orb{position:fixed;width:30rem;aspect-ratio:1;border-radius:999px;filter:blur(34px);opacity:.36;z-index:-3;animation:drift 15s var(--ease) infinite alternate;pointer-events:none}
+.orb.one{left:-9rem;top:14rem;background:#a6e8de}
+.orb.two{right:-10rem;top:20rem;background:#b8ccff;animation-delay:-6s}
+.orb.three{left:36%;bottom:-14rem;background:#ffe5a6;animation-delay:-3s;opacity:.24}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3rem,-2rem,0) scale(1.12)}}
+
+.top-nav{
+  position:sticky;top:16px;z-index:20;
+  width:min(1160px,calc(100% - 32px));
+  margin:16px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:8px 10px 8px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(255,255,255,.64);
+  box-shadow:0 12px 36px rgba(70,112,135,.10);
+  backdrop-filter:blur(18px);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.brand-mark{width:36px;height:36px;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 12px 30px rgba(66,190,167,.28);animation:breathe 3.4s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(-4deg)}}
+.nav-links{display:flex;align-items:center;gap:5px;list-style:none;margin:0;padding:5px;border:1px solid rgba(20,50,68,.08);border-radius:999px;background:rgba(255,255,255,.46)}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;padding:9px 12px;border-radius:999px;transition:color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease)}
+.nav-links a:hover{color:var(--ink);background:rgba(66,190,167,.13);transform:translateY(-1px)}
+.nav-links .idx{font-size:11px;color:#8fa8b6;margin-right:4px}
+
+main{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:36px 0 64px}
+.hero{position:relative;min-height:650px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(34px,6vw,76px);padding:34px 0 54px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;width:fit-content;padding:9px 13px;border:1px solid rgba(66,190,167,.24);border-radius:999px;background:rgba(255,255,255,.70);box-shadow:0 10px 30px rgba(66,190,167,.12);color:#27796f;font-size:14px;font-weight:800;animation:rise .8s var(--ease) both}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 7px rgba(66,190,167,.14);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.55}}
+h1{margin:22px 0 0;font-size:clamp(52px,8vw,104px);line-height:.92;letter-spacing:-.08em;font-weight:950;animation:rise .9s .08s var(--ease) both}
+.gradient-text{display:inline-block;background:linear-gradient(115deg,#143244 0%,#278b7e 42%,#6387df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:24px 0 0;max-width:620px;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.82;animation:rise 1s .16s var(--ease) both}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;animation:rise 1s .24s var(--ease) both}
+.meta-pill{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.66);color:#3e6577;font-size:14px;font-weight:750;box-shadow:0 8px 24px rgba(57,104,130,.08);transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .28s var(--ease)}
+.meta-pill:hover{transform:translateY(-3px);background:white;box-shadow:var(--shadow-soft)}
+.hero-visual{position:relative;min-height:520px;animation:rise 1s .2s var(--ease) both}
+.cloud-card{position:absolute;inset:34px 0 auto auto;width:min(470px,100%);padding:28px;border:1px solid var(--line);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.54));box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.cloud-card:hover{transform:translateY(-8px) rotate(.4deg);box-shadow:0 34px 90px rgba(57,104,130,.20)}
+.cloud-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 18% 12%,rgba(66,190,167,.22),transparent 12rem),radial-gradient(circle at 88% 10%,rgba(122,167,255,.18),transparent 12rem);pointer-events:none}
+.visual-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.visual-kicker{font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.visual-score{font-size:58px;line-height:1;font-weight:950;letter-spacing:-.08em;margin-top:10px}.visual-score span{font-size:19px;color:var(--muted);letter-spacing:-.02em}
+.signal{width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:white;font-size:38px;box-shadow:0 18px 42px rgba(82,143,208,.28);animation:float 4.4s var(--ease) infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rings{position:relative;margin-top:26px;height:178px;border-radius:28px;border:1px solid rgba(20,50,68,.10);background:rgba(255,255,255,.44);overflow:hidden}
+.rings span{position:absolute;border-radius:999px;border:1px solid rgba(66,190,167,.26);animation:ripple 4s linear infinite}.rings span:nth-child(1){width:48px;height:48px;left:50%;top:50%;margin:-24px 0 0 -24px}.rings span:nth-child(2){width:98px;height:98px;left:50%;top:50%;margin:-49px 0 0 -49px;animation-delay:-1s}.rings span:nth-child(3){width:154px;height:154px;left:50%;top:50%;margin:-77px 0 0 -77px;animation-delay:-2s}
+@keyframes ripple{0%{transform:scale(.9);opacity:.88}100%{transform:scale(1.25);opacity:.12}}
+.node{position:absolute;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);font-size:12px;font-weight:850;color:#3d6b7a;box-shadow:0 12px 24px rgba(57,104,130,.10)}
+.node.a{left:22px;top:28px}.node.b{right:22px;top:34px}.node.c{left:48px;bottom:26px}.node.d{right:44px;bottom:24px}
+.float-note{position:absolute;left:0;bottom:36px;width:250px;padding:18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.74);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px);animation:float 4.8s var(--ease) infinite reverse}.float-note strong{display:block;font-size:22px;letter-spacing:-.04em}.float-note p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+
+section{padding:54px 0}.section-header{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}.section-header .num{font-size:12px;font-weight:900;color:#278b7e;letter-spacing:.16em;text-transform:uppercase}.section-header h2{margin:8px 0 0;font-size:clamp(30px,4vw,46px);line-height:1.04;letter-spacing:-.06em}.section-header p{margin:0;max-width:440px;color:var(--muted);font-size:16px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.in{opacity:1;transform:none}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat-card,.guest-card,.info-block,.plan-card{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 12px 34px rgba(57,104,130,.08);backdrop-filter:blur(16px);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);overflow:hidden}.stat-card:hover,.guest-card:hover,.info-block:hover,.plan-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);border-color:rgba(66,190,167,.34);background:var(--paper-strong)}.stat-card{padding:24px}.stat-card::after,.plan-card::after,.guest-card::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:90px;background:radial-gradient(ellipse at center,rgba(66,190,167,.16),transparent 68%);transition:transform .45s var(--ease)}.stat-card:hover::after,.plan-card:hover::after,.guest-card:hover::after{transform:translateY(-18px)}.label{font-size:12px;color:#7d98a8;font-weight:900;text-transform:uppercase;letter-spacing:.10em}.value{font-size:clamp(36px,4.6vw,58px);font-weight:950;letter-spacing:-.07em;margin:8px 0 2px}.note{color:var(--muted);font-size:13px;line-height:1.55}
+.timeline{display:grid;gap:11px}.timeline-item{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;padding:17px 18px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.62);box-shadow:0 10px 28px rgba(57,104,130,.06);transition:transform .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease),box-shadow .28s var(--ease)}.timeline-item:hover{transform:translateX(6px);border-color:rgba(66,190,167,.35);background:white;box-shadow:var(--shadow-soft)}.timeline-item.highlight{background:linear-gradient(90deg,rgba(223,248,239,.86),rgba(255,255,255,.66));border-color:rgba(66,190,167,.30)}.timeline-item.break{opacity:.72}.time{font-variant-numeric:tabular-nums;font-weight:950;color:#278b7e;font-size:15px}.title{font-weight:900;letter-spacing:-.02em}.desc{margin-top:3px;color:var(--muted);font-size:13px;line-height:1.65}
+.compare-wrap{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.66);box-shadow:var(--shadow-soft);backdrop-filter:blur(16px)}.compare-table{width:100%;border-collapse:collapse;font-size:14px}.compare-table th{padding:16px 18px;text-align:left;background:rgba(223,248,239,.7);color:#366879;font-size:12px;text-transform:uppercase;letter-spacing:.09em}.compare-table td{padding:16px 18px;border-top:1px solid var(--line);color:#315468}.compare-table tr{transition:background .24s var(--ease)}.compare-table tbody tr:hover{background:rgba(255,255,255,.68)}.compare-table .save{color:var(--green);font-weight:950}.compare-table .total-row td{background:linear-gradient(90deg,rgba(66,190,167,.16),rgba(122,167,255,.10));font-weight:950;color:var(--ink)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.plan-card{padding:28px;display:flex;flex-direction:column;gap:17px}.plan-card.featured{background:linear-gradient(180deg,rgba(223,248,239,.94),rgba(255,255,255,.72));border-color:rgba(66,190,167,.42);transform:translateY(-10px)}.plan-card.featured:hover{transform:translateY(-16px)}.badge{position:absolute;right:22px;top:18px;padding:7px 10px;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--blue));color:white;font-size:12px;font-weight:950;box-shadow:0 12px 24px rgba(66,190,167,.20)}.plan-name{font-weight:900;color:#3a6578}.plan-price{font-size:54px;line-height:1;font-weight:950;letter-spacing:-.08em}.unit{font-size:18px;color:var(--muted);letter-spacing:-.02em}.plan-features{list-style:none;margin:0;padding:0;display:grid;gap:11px;flex:1}.plan-features li{display:flex;gap:9px;color:var(--muted);font-size:14px}.check{color:var(--green);font-weight:950}.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:13px 16px;border-radius:16px;font-weight:900;transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .28s var(--ease)}.btn:hover{transform:translateY(-2px)}.btn-primary{color:white;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 16px 34px rgba(66,190,167,.22)}.btn-outline{color:#286071;border:1px solid var(--line);background:rgba(255,255,255,.56)}.btn-outline:hover{background:white;box-shadow:var(--shadow-soft)}
+.guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guest-card{padding:24px}.g-count{font-size:34px;font-weight:950;letter-spacing:-.06em}.g-label{margin-top:4px;font-weight:900}.g-detail{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.62}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-block{padding:28px}.info-block h3{margin:0 0 14px;font-size:22px;letter-spacing:-.04em}.info-block ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}.info-block li{position:relative;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.6}.info-block li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:999px;background:var(--teal);box-shadow:0 0 0 5px rgba(66,190,167,.10)}
+footer{padding:42px 0 18px}.colophon{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#7894a4;font-size:13px}.colophon span{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.52)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:960px){.top-nav{top:10px}.nav-links{display:none}.hero{grid-template-columns:1fr;min-height:auto}.hero-visual{min-height:430px}.cloud-card{inset:0 0 auto auto}.stats-grid{grid-template-columns:repeat(2,1fr)}.plan-grid,.guest-grid,.two-col{grid-template-columns:1fr}.plan-card.featured{transform:none}.section-header{display:block}.section-header p{margin-top:12px}.compare-wrap{overflow-x:auto}.compare-table{min-width:720px}}
+@media(max-width:620px){main{width:min(100% - 28px,1160px)}.top-nav{width:calc(100% - 22px)}h1{font-size:46px}.hero{padding-top:20px}.hero-visual{min-height:390px}.float-note{width:210px;bottom:18px}.stats-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:68px 1fr;padding:15px}.section-header h2{font-size:30px}.cloud-card{padding:20px;border-radius:26px}.visual-score{font-size:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+<nav class="top-nav">
+  <div class="nav-brand"><span class="brand-mark">竞</span><span>云端竞速 · MiMo Plan</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview"><span class="idx">01</span>概览</a></li>
+    <li><a href="#agenda"><span class="idx">02</span>议程</a></li>
+    <li><a href="#compare"><span class="idx">03</span>算账</a></li>
+    <li><a href="#plan"><span class="idx">04</span>政策</a></li>
+    <li><a href="#guests"><span class="idx">05</span>嘉宾</a></li>
+  </ul>
+</nav>
+<main>
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>MiMo Event Plan · 2026.06.30</div>
+      <h1>云端<br><span class="gradient-text">竞速</span></h1>
+      <p class="subtitle">网宇集团 × 东莞电信 云电竞产品联合发布会。算力下沉，电竞上云——东莞网吧行业的范式转移。</p>
+      <div class="meta-row">
+        <span class="meta-pill">📍 东莞信息大厦</span>
+        <span class="meta-pill">📅 2026.06.30 Tue</span>
+        <span class="meta-pill">👥 180–220人</span>
+        <span class="meta-pill">🕐 13:30–17:30</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cloud-card">
+        <div class="visual-top">
+          <div><div class="visual-kicker">Cloud Gaming Launch</div><div class="visual-score">140<span>万节省 / 3年</span></div></div>
+          <div class="signal">☁</div>
+        </div>
+        <div class="rings"><span></span><span></span><span></span><b class="node a">算力池</b><b class="node b">低延迟</b><b class="node c">统一镜像</b><b class="node d">弹性扩容</b></div>
+      </div>
+      <div class="float-note"><strong>10+ 现场签约</strong><p>30 天转化 30 家，先让老板看得懂、玩得到、算得清。</p></div>
+    </div>
+  </section>
+
+  <section id="overview" class="reveal">
+    <div class="section-header"><div><div class="num">01 · OVERVIEW</div><h2>活动核心指标</h2></div><p>半天时间，四个目标，一张答卷。</p></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">目标触达</div><div class="value">80+</div><div class="note">网吧 / 电竞酒店业主</div></div>
+      <div class="stat-card"><div class="label">现场签约</div><div class="value" style="color:var(--teal)">10+</div><div class="note">意向签约目标 · 30 天转化 30 家</div></div>
+      <div class="stat-card"><div class="label">三年节省</div><div class="value" style="color:var(--green)">140万</div><div class="note">100 台规模 · 传统方案 vs 云电竞</div></div>
+      <div class="stat-card"><div class="label">活动预算</div><div class="value">8万</div><div class="note">预估中位数 · 含体验区 + 物料 + 茶歇</div></div>
+    </div>
+  </section>
+
+  <section id="agenda" class="reveal">
+    <div class="section-header"><div><div class="num">02 · AGENDA</div><h2>议程设计</h2></div><p>不是“领导念稿子”，是看得到、玩得到、算得清。</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="time">13:00</div><div><div class="title">签到 + 体验区开放</div><div class="desc">自由体验云电竞 Demo 区，6 台机器覆盖 3A 大作与竞技网游</div></div></div>
+      <div class="timeline-item"><div class="time">13:35</div><div><div class="title">电信致辞</div><div class="desc">东莞电信副总：云网融合战略，电竞是重要场景</div></div></div>
+      <div class="timeline-item"><div class="time">13:45</div><div><div class="title">网宇致辞</div><div class="desc">王宇杰董事长：网宇算力底座，赋能东莞数字娱乐</div></div></div>
+      <div class="timeline-item highlight"><div class="time">13:55</div><div><div class="title">⭐ 产品发布 — 深哥主讲</div><div class="desc">技术架构 + 产品矩阵 + 商业模式，15 分钟核心演讲</div></div></div>
+      <div class="timeline-item"><div class="time">14:10</div><div><div class="title">联合启动仪式</div><div class="desc">网宇 × 电信领导共同启动 + 首批 3–5 家种子客户签约仪式</div></div></div>
+      <div class="timeline-item highlight"><div class="time">14:25</div><div><div class="title">💰 算账环节</div><div class="desc">100 台规模旧方案 vs 云电竞，三年 TCO 现场演示</div></div></div>
+      <div class="timeline-item break"><div class="time">14:45</div><div><div class="title">茶歇 + 深度体验</div><div class="desc">自由交流，15 分钟</div></div></div>
+      <div class="timeline-item"><div class="time">15:00</div><div><div class="title">标杆案例分享</div><div class="desc">已落地云电竞客户现场证言或视频连线</div></div></div>
+      <div class="timeline-item"><div class="time">15:20</div><div><div class="title">监管政策解读</div><div class="desc">市文广旅体局 / 工信局致辞，行业规范 + 政策支持</div></div></div>
+      <div class="timeline-item"><div class="time">15:35</div><div><div class="title">生态伙伴分享</div><div class="desc">硅基大陆（硬件）+ 顺网 / 安士维（软件）</div></div></div>
+      <div class="timeline-item highlight"><div class="time">15:55</div><div><div class="title">🎙 圆桌论坛</div><div class="desc">「云电竞：是噱头还是趋势？」深哥主持，四方对话</div></div></div>
+      <div class="timeline-item"><div class="time">16:25</div><div><div class="title">政策发布 + 签约通道</div><div class="desc">首批合作网吧专属政策发布，限时优惠</div></div></div>
+      <div class="timeline-item"><div class="time">16:45</div><div><div class="title">抽奖 + 闭幕</div><div class="desc">电竞椅 / 半年免服务费 / 显卡 + 合影</div></div></div>
+    </div>
+  </section>
+
+  <section id="compare" class="reveal">
+    <div class="section-header"><div><div class="num">03 · TCO COMPARISON</div><h2>一笔账，算给老板听</h2></div><p>100 台规模网吧，传统自建 vs 网宇×电信云电竞，三年总账。</p></div>
+    <div class="compare-wrap"><table class="compare-table"><thead><tr><th>对比项</th><th>传统自建</th><th>云电竞方案</th><th>差额</th></tr></thead><tbody>
+      <tr><td>硬件首期投入（100台）</td><td>80–120 万</td><td>15–25 万</td><td class="save">省 60–95 万</td></tr>
+      <tr><td>硬件三年折旧</td><td>60–80 万</td><td>0</td><td class="save">省 60–80 万</td></tr>
+      <tr><td>年电费（100台×15h）</td><td>8–12 万</td><td>2–3 万</td><td class="save">省 5–9 万</td></tr>
+      <tr><td>年运维人力</td><td>1–2 人专职网管</td><td>0.5 人（远程运维）</td><td class="save">省 4–8 万</td></tr>
+      <tr><td>游戏更新 / 系统维护</td><td>每月 2–3 次全盘</td><td>统一镜像推送</td><td class="save">零运维窗口</td></tr>
+      <tr><td>硬件升级周期</td><td>18–24 个月</td><td>0（算力池按需扩容）</td><td class="save">弹性</td></tr>
+      <tr class="total-row"><td>三年总成本</td><td>≈ 200–280 万</td><td>≈ 100–140 万</td><td class="save">省 100–140 万</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="plan" class="reveal">
+    <div class="section-header"><div><div class="num">04 · TOKEN PLAN</div><h2>首批合作政策</h2></div><p>限时优惠，7 月 15 日截止。选一个方案，今天签约。</p></div>
+    <div class="plan-grid">
+      <div class="plan-card"><div class="plan-name">试点优惠</div><div class="plan-price">7<span class="unit">折</span></div><ul class="plan-features"><li><span class="check">✓</span>首年服务费 7 折</li><li><span class="check">✓</span>云终端买 10 送 1</li><li><span class="check">✓</span>签约截止 7 月 15 日</li></ul><a class="btn btn-outline" href="#top">了解详情</a></div>
+      <div class="plan-card featured"><div class="badge">推荐</div><div class="plan-name">免费试用</div><div class="plan-price">30<span class="unit">天</span></div><ul class="plan-features"><li><span class="check">✓</span>前 30 天免服务费</li><li><span class="check">✓</span>电信宽带免费提速</li><li><span class="check">✓</span>专属技术经理 1 对 1</li><li><span class="check">✓</span>签约截止 7 月 15 日</li></ul><a class="btn btn-primary" href="#top">立即签约</a></div>
+      <div class="plan-card"><div class="plan-name">标杆补贴</div><div class="plan-price">10<span class="unit">家</span></div><ul class="plan-features"><li><span class="check">✓</span>首年服务费 7 折</li><li><span class="check">✓</span>额外服务器资源赠送</li><li><span class="check">✓</span>首批 10 家名额</li><li><span class="check">✓</span>联合品牌推广支持</li></ul><a class="btn btn-outline" href="#top">了解详情</a></div>
+    </div>
+  </section>
+
+  <section id="guests" class="reveal">
+    <div class="section-header"><div><div class="num">05 · GUESTS</div><h2>嘉宾构成</h2></div><p>180–220 人规模，五类核心群体。</p></div>
+    <div class="guest-grid">
+      <div class="guest-card"><div class="g-count">80–100</div><div class="g-label">网吧 / 电竞酒店业主</div><div class="g-detail">电信各区分公司定向邀请，重点长安 · 虎门 · 东城 · 南城</div></div>
+      <div class="guest-card"><div class="g-count">10–15</div><div class="g-label">东莞电信领导</div><div class="g-detail">市公司副总 + 政企部 + 云中台 + 各区县经理</div></div>
+      <div class="guest-card"><div class="g-count">5–8</div><div class="g-label">行业监管单位</div><div class="g-detail">市文广旅体局 · 市工信局 · 省通管局东莞办</div></div>
+      <div class="guest-card"><div class="g-count">15–20</div><div class="g-label">设备 / 方案厂家</div><div class="g-detail">硅基大陆 · 顺网 / 安士维 · GPU 厂商 · 外设厂商</div></div>
+      <div class="guest-card"><div class="g-count">10–15</div><div class="g-label">网宇集团</div><div class="g-detail">董事长王宇杰 + 副总裁 + 产品中心 + 市场部</div></div>
+      <div class="guest-card"><div class="g-count">5–10</div><div class="g-label">媒体 / 自媒体</div><div class="g-detail">东莞日报 · 东莞电视台 · B 站电竞垂类 UP 主</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-header"><div><div class="num">06 · TIMELINE</div><h2>倒排计划</h2></div><p>26 天倒计时，每天有动作。</p></div>
+    <div class="two-col">
+      <div class="info-block"><h3>筹备期</h3><ul><li>6/5 — 与电信确认联合主办框架</li><li>6/6 — 向王宇杰汇报，确认预算</li><li>6/10 — H5 邀请函上线分发</li><li>6/12 — 演讲 Keynote 初稿</li><li>6/15 — 向监管单位发正式邀请函</li><li>6/18 — 嘉宾名单第一轮确认</li><li>6/20 — 主持人确认 + 物料定稿</li></ul></div>
+      <div class="info-block"><h3>冲刺期</h3><ul><li>6/22 — 圆桌嘉宾确认 + 话题对稿</li><li>6/25 — Keynote 终稿 + 手册送印</li><li>6/27 — 签约政策内部审批完成</li><li>6/28 — 全场流程彩排</li><li>6/29 — 场地搭建 + 设备调试</li><li>6/30 — 🚀 活动日 12:00 全员就位</li><li>7/1–3 — 新闻稿发布 + 客户回访</li></ul></div>
+    </div>
+  </section>
+  <footer><div class="colophon"><span>网宇集团 × 东莞电信</span><span>产品中心 · 深哥</span><span>EVENT-PLAN · 2026.06 · V1.0</span></div></footer>
+</main>
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{ if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach((el)=>io.observe(el));
+</script>
+</body>
+</html>
